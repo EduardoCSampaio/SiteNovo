@@ -13,7 +13,6 @@ import {
   X,
   Check,
   Star,
-  ArrowRight,
   Users,
   ShieldCheck,
   Sparkles,
@@ -22,7 +21,6 @@ import {
   Maximize2,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
   Globe,
   Calendar,
   Info,
@@ -64,8 +62,7 @@ const BRAND_CONFIG = {
   instagramHandle: '@2rturismo_foz',
   instagramUrl: 'https://instagram.com/2rturismo_foz',
   googleReviewUrl:
-    'https://www.google.com/maps/place/2R+Turismo+Foz/@-35.2465779,-84.8424529,4z/data=!4m8!3m7!1s0xa91bcecf8af6e10d:0x12ead75650646c6b!8m2!3d-37.2048565!4d-63.5989752!9m1!1b1!16s%2Fg%2F11zx6pqfkq?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D',
-  institutoOncaUrl: 'https://www.jaguar.org.br/'
+    'https://www.google.com/maps/place/2R+Turismo+Foz/@-35.2465779,-84.8424529,4z/data=!4m8!3m7!1s0xa91bcecf8af6e10d:0x12ead75650646c6b!8m2!3d-37.2048565!4d-63.5989752!9m1!1b1!16s%2Fg%2F11zx6pqfkq?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D'
 };
 
 // Componente de Imagem Inteligente com múltiplos fallbacks + ilustração cênica de segurança
@@ -713,7 +710,6 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [travelDate, setTravelDate] = useState('');
   const [travelersCount, setTravelersCount] = useState('4 pessoas');
-  const [showOncaModal, setShowOncaModal] = useState(false);
   const [showReviewsModal, setShowReviewsModal] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
 
@@ -899,6 +895,7 @@ export default function App() {
           margin: 0 !important;
           padding: 0 !important;
           display: block !important;
+          text-align: left !important;
           background-color: #FAF7F2 !important;
           overflow-x: hidden;
         }
@@ -1719,43 +1716,9 @@ export default function App() {
       </section>
 
       {/* ================================================================== */}
-      {/* BANNER INSTITUTO ONÇA-PINTADA (VERDE FLORESTA)                     */}
-      {/* ================================================================== */}
-      <section className="w-full relative bg-[#142E25] text-white overflow-hidden">
-        <SmartImage
-          src="https://images.unsplash.com/photo-1575550959106-5a7defe28b56?auto=format&fit=crop&w=1800&q=80"
-          alt="Onça-pintada - Conservação da biodiversidade"
-          className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#142E25] via-[#142E25]/85 to-transparent" />
-
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 flex items-center justify-between gap-4">
-          <div>
-            <p className="text-[11px] font-extrabold tracking-[0.22em] text-[#7CD992] uppercase mb-1">
-              UMA CAUSA QUE MERECE SEU APOIO
-            </p>
-            <h3 className="font-display text-2xl sm:text-4xl font-bold tracking-tight">
-              Instituto Onça-Pintada
-            </h3>
-            <p className="text-xs sm:text-sm text-white/85 mt-1">
-              Conheça o trabalho e ajude a conservar a espécie
-            </p>
-          </div>
-
-          <button
-            onClick={() => setShowOncaModal(true)}
-            aria-label="Saiba mais sobre o Instituto Onça-Pintada"
-            className="w-11 h-11 rounded-full bg-white/10 hover:bg-[#7CD992] hover:text-[#142E25] flex items-center justify-center transition shrink-0 cursor-pointer"
-          >
-            <ArrowRight className="w-5 h-5" />
-          </button>
-        </div>
-      </section>
-
-      {/* ================================================================== */}
       {/* SEÇÃO: ATENDIMENTO PERSONALIZADO (AZUL MARINHO + PARTÍCULAS)       */}
       {/* ================================================================== */}
-      <section className="w-full relative bg-[#162847] text-white pt-16 sm:pt-20 pb-36 sm:pb-40 overflow-hidden">
+      <section className="w-full relative bg-[#162847] text-white py-16 sm:py-20 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           {[
             { top: '20%', left: '12%', dur: '6s', delay: '0s' },
@@ -1777,7 +1740,7 @@ export default function App() {
         </div>
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 text-left">
             <p className="text-xs font-extrabold tracking-[0.22em] text-[#F59331] uppercase mb-2">
               ATENDIMENTO PERSONALIZADO · (45) 92000-5513
             </p>
@@ -1833,17 +1796,17 @@ export default function App() {
       {/* ================================================================== */}
       {/* CARD AVALIAÇÕES NO GOOGLE + RODAPÉ COM LOGO 2R TURISMO             */}
       {/* ================================================================== */}
-      <footer className="w-full bg-[#FAF7F2] pb-12 px-4 sm:px-6 relative">
-        <div className="max-w-5xl mx-auto -mt-24 sm:-mt-28 relative z-20">
-          <div className="rounded-2xl bg-gradient-to-r from-[#285272] via-[#316388] to-[#3B739C] text-white p-6 sm:p-8 shadow-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div className="flex items-start gap-4">
+      <footer className="w-full bg-[#FAF7F2] pt-14 sm:pt-16 pb-12 px-4 sm:px-6 relative">
+        <div className="max-w-5xl mx-auto relative z-20">
+          <div className="rounded-2xl bg-gradient-to-r from-[#285272] via-[#316388] to-[#3B739C] text-white p-6 sm:p-8 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div className="flex items-start gap-4 text-left">
               <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shrink-0 shadow-md">
                 <span className="font-extrabold text-2xl bg-gradient-to-tr from-[#4285F4] via-[#EA4335] to-[#FBBC05] bg-clip-text text-transparent">
                   G
                 </span>
               </div>
 
-              <div>
+              <div className="text-left">
                 <p className="text-[10px] font-extrabold tracking-[0.2em] text-white/80 uppercase">
                   SOMOS 5 ESTRELAS NO GOOGLE
                 </p>
@@ -2220,53 +2183,6 @@ export default function App() {
                 </button>
               </div>
             )}
-          </div>
-        </div>
-      )}
-
-      {/* ================================================================== */}
-      {/* MODAL INSTITUTO ONÇA-PINTADA                                       */}
-      {/* ================================================================== */}
-      {showOncaModal && (
-        <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setShowOncaModal(false)}
-        >
-          <div
-            className="bg-[#142E25] text-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-white/15 space-y-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold tracking-widest uppercase text-[#7CD992]">
-                CONSERVAÇÃO DA BIODIVERSIDADE
-              </span>
-              <button
-                onClick={() => setShowOncaModal(false)}
-                className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <h3 className="font-display text-3xl font-bold">
-              Instituto Onça-Pintada (IOP)
-            </h3>
-            <p className="text-sm text-white/85 leading-relaxed">
-              A região do Parque Nacional do Iguaçu é um dos últimos grandes
-              refúgios da onça-pintada na Mata Atlântica. A {BRAND_CONFIG.name}{' '}
-              apoia a divulgação científica e a preservação da fauna silvestre
-              brasileira.
-            </p>
-            <div className="pt-2 flex justify-end gap-3">
-              <a
-                href={BRAND_CONFIG.institutoOncaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-full bg-[#7CD992] text-[#142E25] text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-1.5"
-              >
-                Visitar Site Oficial
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
           </div>
         </div>
       )}
