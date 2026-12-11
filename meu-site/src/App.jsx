@@ -56,10 +56,10 @@ const BRAND_CONFIG = {
   subtitleTitle: 'Tríplice Fronteira',
   subtitleRole: 'RECEPTIVO & PASSEIOS PRIVATIVOS',
   logoPath: '/fotos/logo-2r.jpg',
-  whatsappNumber: '5545999999999', // Substitua pelo número real com DDI + DDD
-  instagramHandle: '@2rturismo',
-  instagramUrl: 'https://instagram.com/',
-  googleReviewUrl: 'https://google.com',
+  whatsappNumber: '5545920005513', // Substitua pelo número real com DDI + DDD
+  instagramHandle: '@2rturismo_foz',
+  instagramUrl: 'https://instagram.com/2rturismo_foz',
+  googleReviewUrl: 'https://www.google.com/maps/place/2R+Turismo+Foz/@-35.2465779,-84.8424529,4z/data=!4m8!3m7!1s0xa91bcecf8af6e10d:0x12ead75650646c6b!8m2!3d-37.2048565!4d-63.5989752!9m1!1b1!16s%2Fg%2F11zx6pqfkq?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D',
   institutoOncaUrl: 'https://www.jaguar.org.br/'
 };
 
