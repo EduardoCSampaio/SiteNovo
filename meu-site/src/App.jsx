@@ -25,7 +25,8 @@ import {
   ExternalLink,
   Globe,
   Calendar,
-  Info
+  Info,
+  BadgeCheck
 } from 'lucide-react';
 
 // Ícone SVG do Instagram
@@ -161,19 +162,18 @@ function BrandLogo({ sizeClass = 'w-12 h-12', imgError, onImgError }) {
 }
 
 // ============================================================================
-// DADOS DO CATÁLOGO (PASSEIOS, INGRESSOS, TRANSFERS, GASTRONOMIA)
+// DADOS DO CATÁLOGO OFICIAL 2R TURISMO (PRECIFICAÇÃO ATUALIZADA)
 // ============================================================================
 const CATALOG_ITEMS = [
-  // PASSEIOS
   {
-    id: 'cataratas-br',
-    category: 'passeios',
+    id: 'cataratas-brasileiras',
+    categories: ['passeios', 'transfers'],
     country: 'BRASIL',
     countryFlag: '🇧🇷',
-    tag: 'PRIVATIVO',
-    title: 'CATARATAS BRASILEIRAS COM GUIA',
-    priceCar: 500,
-    priceVan: 850,
+    tag: 'PROMOÇÃO',
+    title: 'CATARATAS BRASILEIRAS – UMA DAS 7 MARAVILHAS',
+    priceCar: 200.0,
+    oldPriceCar: 299.0,
     duration: '4h a 5h',
     image:
       'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80',
@@ -181,49 +181,24 @@ const CATALOG_ITEMS = [
       'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80'
     ],
     shortDesc:
-      'Passeio guiado pelo Parque Nacional do Iguaçu com acompanhamento personalizado e paradas nos melhores mirantes.',
+      'Cataratas do Iguaçu – Lado Brasileiro. Encante-se com uma das 7 Maravilhas da Natureza com transporte privativo porta a porta.',
     highlights: [
       'Busca e retorno no seu hotel ou Airbnb em Foz do Iguaçu',
-      'Acompanhamento de equipe credenciada (Cadastur)',
-      'Suporte na compra de ingressos e organização de horários',
-      'Opção de combinar com Parque das Aves ou Macuco Safari'
+      'Transporte privativo climatizado com equipe credenciada (Cadastur)',
+      'Suporte na compra antecipada de ingressos e horários',
+      'Opção de combinar com Parque das Aves ou Macuco Safári'
     ],
-    notes: 'Ingressos do Parque Nacional não estão incluídos no valor do transporte.'
+    notes: 'Valor referente ao transporte privativo por grupo (até 6 pessoas). Ingressos não inclusos.'
   },
   {
-    id: 'city-tour-foz',
-    category: 'passeios',
-    country: 'BRASIL',
-    countryFlag: '🇧🇷',
-    tag: 'PRIVATIVO',
-    title: 'CITY TOUR FOZ DO IGUAÇU',
-    priceCar: 400,
-    priceVan: 700,
-    duration: '4h',
-    image:
-      'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1000&q=80',
-    fallbackImages: [
-      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80'
-    ],
-    shortDesc:
-      'Conheça os principais pontos culturais e históricos de Foz: Marco das Três Fronteiras, Mesquita Omar Ibn Al-Khattab e Templo Budista.',
-    highlights: [
-      'Roteiro flexível adaptado ao ritmo da sua família ou grupo',
-      'Paradas estratégicas para fotos e explicação histórica local',
-      'Dicas exclusivas de gastronomia e comércio na cidade',
-      'Veículo climatizado à disposição durante todo o trajeto'
-    ],
-    notes: 'Taxa de entrada no Marco das Três Fronteiras não inclusa.'
-  },
-  {
-    id: 'cataratas-ar',
-    category: 'passeios',
+    id: 'cataratas-argentinas',
+    categories: ['passeios'],
     country: 'ARGENTINA',
     countryFlag: '🇦🇷',
-    tag: 'PRIVATIVO',
-    title: 'CATARATAS ARGENTINA COM GUIA',
-    priceCar: 600,
-    priceVan: 980,
+    tag: 'PROMOÇÃO',
+    title: 'CATARATAS ARGENTINAS – VISTA DA GARGANTA DO DIABO',
+    priceCar: 500.0,
+    oldPriceCar: 700.0,
     duration: '6h a 7h',
     image:
       'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80',
@@ -231,214 +206,294 @@ const CATALOG_ITEMS = [
       'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80'
     ],
     shortDesc:
-      'Explore os circuitos Superior, Inferior e a impressionante Garganta do Diabo no Parque Nacional Iguazú com total tranquilidade na aduana.',
+      'Cataratas do Iguaçu – Lado Argentino. Experiência completa pelos circuitos Superior, Inferior e a impressionante Garganta do Diabo.',
     highlights: [
-      'Auxílio completo nos trâmites de imigração Brasil / Argentina',
+      'Auxílio completo nos trâmites de aduana Brasil / Argentina',
       'Roteiro otimizado para aproveitar os três circuitos do parque',
-      'Equipe experiente com conhecimento das trilhas e horários de trem',
-      'Conforto porta a porta sem espera por ônibus ou filas de táxi'
+      'Conforto porta a porta sem espera por ônibus ou filas de táxi',
+      'Veículo exclusivo aguardando seu grupo durante todo o passeio'
     ],
     notes: 'Obrigatório portar RG original (emitido há menos de 10 anos) ou Passaporte válido.'
   },
   {
-    id: 'argentina-by-night',
-    category: 'passeios',
+    id: 'transporte-cataratas-ar-jantar-comercio',
+    categories: ['passeios', 'gastronomia'],
     country: 'ARGENTINA',
     countryFlag: '🇦🇷',
-    tag: 'PRIVATIVO',
-    title: 'ARGENTINA BY NIGHT',
-    priceCar: 480,
-    priceVan: 820,
+    tag: 'COMBO COMPLETO',
+    title: 'TRANSPORTE CATARATAS ARGENTINA, JANTAR E COMÉRCIO',
+    priceCar: 700.0,
+    oldPriceCar: 850.0,
+    duration: 'Dia inteiro + Noite',
+    image:
+      'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80'
+    ],
+    shortDesc:
+      'Transporte Cataratas Argentina + Almoço/Jantar e Comércio em Puerto Iguazú em um roteiro completo sem pressa.',
+    highlights: [
+      'Passeio nas Cataratas Argentinas durante o dia',
+      'Parada no comércio local e Feirinha de Puerto Iguazú',
+      'Curadoria e reserva para almoço ou jantar típico argentino',
+      'Assistência completa na fronteira ida e volta'
+    ],
+    notes: 'Documentação internacional obrigatória. Ingressos e refeições pagos à parte.'
+  },
+  {
+    id: 'by-night-argentina',
+    categories: ['passeios', 'gastronomia'],
+    country: 'ARGENTINA',
+    countryFlag: '🇦🇷',
+    tag: 'PROMOÇÃO',
+    title: 'BY NIGHT NA ARGENTINA',
+    priceCar: 399.99,
+    oldPriceCar: 650.0,
     duration: '4h a 5h',
     image:
       'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80',
     shortDesc:
-      'Noite especial em Puerto Iguazú com parada na Feirinha, degustação de azeites e queijos, Duty Free Shop e jantar típico argentino.',
+      'Duty Free Argentina + Feirinha de Puerto Iguazú + passeio noturno gastronômico com degustação de vinhos, queijos e alfajores.',
     highlights: [
-      'Visita à famosa Feirinha de Puerto Iguazú (picadas, vinhos e alfajores)',
-      'Indicação e reserva nos melhores restaurantes de carnes argentinas',
-      'Parada opcional no Duty Free Shop Puerto Iguazú',
-      'Retorno seguro ao hotel no horário combinado com o grupo'
+      'Parada no Duty Free Shop Puerto Iguazú',
+      'Visita à tradicional Feirinha de Puerto Iguazú (azeites, picadas e vinhos)',
+      'Indicação dos melhores restaurantes de carnes e massas argentinas',
+      'Retorno seguro ao seu hotel em Foz do Iguaçu'
     ],
-    notes: 'Documentação internacional obrigatória para travessia da fronteira.'
+    notes: 'Obrigatório RG original (menos de 10 anos) ou Passaporte válido.'
   },
   {
-    id: 'compras-paraguai',
-    category: 'passeios',
+    id: 'city-tour-paraguai-compras',
+    categories: ['passeios'],
     country: 'PARAGUAI',
     countryFlag: '🇵🇾',
-    tag: 'PRIVATIVO',
-    title: 'COMPRAS NO PARAGUAI',
-    priceCar: 450,
-    priceVan: 780,
+    tag: 'PROMOÇÃO',
+    title: 'CITY TOUR PARAGUAI (COMPRAS)',
+    priceCar: 400.0,
+    oldPriceCar: 600.0,
     duration: '5h a 6h',
     image:
       'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1000&q=80',
     shortDesc:
-      'Vá às compras em Ciudad del Este com segurança, orientação sobre lojas oficiais e suporte completo durante todo o período.',
+      'Tour de compras no Paraguai (Ciudad del Este) nas melhores lojas oficiais com segurança, orientação e veículo à disposição.',
     highlights: [
-      'Orientação sobre lojas confiáveis (Cellshop, Shopping China, Nissei, etc.)',
-      'Guarda segura das compras no veículo climatizado entre uma loja e outra',
-      'Acompanhamento na travessia da Ponte da Amizade',
-      'Dicas sobre cota de isenção alfandegária'
+      'Roteiro pelas lojas confiáveis (Cellshop, Shopping China, Nissei, etc.)',
+      'Guarda segura das compras no veículo climatizado entre uma parada e outra',
+      'Travessia tranquila pela Ponte Internacional da Amizade',
+      'Dicas práticas sobre cota de isenção alfandegária'
     ],
     notes: 'Obrigatório documento oficial com foto (RG recente, CNH física/digital ou Passaporte).'
   },
   {
-    id: 'city-tour-paraguai',
-    category: 'passeios',
-    country: 'PARAGUAI',
-    countryFlag: '🇵🇾',
-    tag: 'PRIVATIVO',
-    title: 'CITY TOUR PARAGUAI',
-    priceCar: 750,
-    priceVan: 1150,
-    duration: '6h',
-    image:
-      'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80',
-    shortDesc:
-      'Descubra além das compras: Saltos del Monday, Usina de Itaipu lado paraguaio, Lago de la República e Catedral San Blas.',
-    highlights: [
-      'Visita às quedas dos Saltos del Monday em Presidente Franco',
-      'Roteiro cultural por Ciudad del Este e Hernandarias',
-      'Transporte exclusivo com paradas para fotos e almoço típico',
-      'Atendimento bilíngue com total domínio da região'
-    ],
-    notes: 'Ingressos nos atrativos do Paraguai não estão incluídos.'
-  },
-
-  // INGRESSOS
-  {
-    id: 'ingresso-parque-aves',
-    category: 'ingressos',
+    id: 'city-tour-foz-iguacu',
+    categories: ['passeios'],
     country: 'BRASIL',
     countryFlag: '🇧🇷',
-    tag: 'FACILITADO',
-    title: 'PARQUE DAS AVES + ASSESSORIA',
-    priceCar: 90,
-    priceVan: 90,
-    perPerson: true,
-    duration: '2h',
+    tag: 'PRIVATIVO',
+    title: 'CITY TOUR FOZ DO IGUAÇU',
+    priceCar: 349.99,
+    oldPriceCar: null,
+    duration: '4h',
+    image:
+      'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1000&q=80',
+    shortDesc:
+      'Conheça as belezas da região trinacional com a 2R Turismo em um roteiro panorâmico pelos principais cartões-postais de Foz.',
+    highlights: [
+      'Roteiro privativo adaptado ao ritmo da sua família ou grupo',
+      'Paradas estratégicas para fotos e dicas locais exclusivas',
+      'Busca e retorno no hotel ou Airbnb',
+      'Veículo climatizado credenciado COOP-IGU'
+    ],
+    notes: 'Ingressos nos atrativos pagos diretamente nas bilheterias, quando aplicável.'
+  },
+  {
+    id: 'roteiro-city-tour-cultura-fe',
+    categories: ['passeios'],
+    country: 'BRASIL',
+    countryFlag: '🇧🇷',
+    tag: 'CULTURAL',
+    title: 'ROTEIRO CITY TOUR: CULTURA E FÉ',
+    priceCar: 400.0,
+    oldPriceCar: null,
+    duration: '4h',
+    image:
+      'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1000&q=80'
+    ],
+    shortDesc:
+      'Roteiro City Tour: Cultura e Fé passando pelo Templo Budista Chen Tien, Mesquita Omar Ibn Al-Khattab e Catedral Nossa Senhora de Guadalupe.',
+    highlights: [
+      'Visita ao Templo Budista Chen Tien com vista panorâmica do Rio Paraná',
+      'Conhecimento cultural na Mesquita Omar Ibn Al-Khattab',
+      'Visita à imponente Catedral Nossa Senhora de Guadalupe',
+      'Acompanhamento privativo com paradas tranquilas para visitação'
+    ],
+    notes: 'Recomenda-se vestimenta adequada para entrada nos templos religiosos.'
+  },
+  {
+    id: 'parque-das-aves',
+    categories: ['passeios', 'transfers'],
+    country: 'BRASIL',
+    countryFlag: '🇧🇷',
+    tag: 'PROMOÇÃO',
+    title: 'PARQUE DAS AVES – CONTATO DIRETO COM A NATUREZA',
+    priceCar: 200.0,
+    oldPriceCar: 300.0,
+    duration: '2h a 3h',
     image:
       'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=1000&q=80',
     shortDesc:
-      'Emissão antecipada sem fila para o maior parque de aves da América Latina, bem em frente às Cataratas.',
+      'Transporte privativo ida e volta para o Parque das Aves. Um verdadeiro paraíso natural com viveiros de imersão da Mata Atlântica.',
     highlights: [
-      'Entrada com horário agendado sem filas na bilheteria',
-      'Viveiros de imersão com araras, tucanos e flamingos',
-      'Combina perfeitamente com o passeio das Cataratas Brasileiras'
+      'Transporte privativo porta a porta sem preocupação com estacionamento',
+      'Viveiros de imersão com araras, tucanos, flamingos e harpias',
+      'Pode ser combinado no mesmo dia das Cataratas Brasileiras',
+      'Assessoria na compra antecipada dos ingressos'
     ],
-    notes: 'Valor por pessoa (consulte tarifas reduzidas para estudantes, crianças e 60+).'
+    notes: 'Valor referente ao transporte privativo por grupo. Ingressos não inclusos.'
   },
   {
-    id: 'ingresso-marco-fronteiras',
-    category: 'ingressos',
+    id: 'dreams-park-show',
+    categories: ['passeios', 'transfers'],
     country: 'BRASIL',
     countryFlag: '🇧🇷',
-    tag: 'FACILITADO',
-    title: 'MARCO DAS TRÊS FRONTEIRAS',
-    priceCar: 55,
-    priceVan: 55,
-    perPerson: true,
+    tag: 'PROMOÇÃO',
+    title: 'DREAMS PARK SHOW – DIVERSÃO PARA TODA A FAMÍLIA',
+    priceCar: 200.0,
+    oldPriceCar: 300.0,
+    duration: '3h',
+    image:
+      'https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?auto=format&fit=crop&w=1000&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1000&q=80'
+    ],
+    shortDesc:
+      'Transporte privativo para o Complexo Dreams Park Show: Museu de Cera, Vale dos Dinossauros, Maravilhas do Mundo, Ice Bar e Motor Show.',
+    highlights: [
+      'Transporte exclusivo ida e volta para toda a família',
+      'Acesso prático às 5 atrações do complexo na Av. das Cataratas',
+      'Horário flexível combinado diretamente com o motorista',
+      'Conforto e ar-condicionado na ida e no retorno'
+    ],
+    notes: 'Valor referente ao transporte privativo por grupo. Ingressos do complexo à parte.'
+  },
+  {
+    id: 'movie-cars-entertainment',
+    categories: ['passeios', 'transfers'],
+    country: 'BRASIL',
+    countryFlag: '🇧🇷',
+    tag: 'PROMOÇÃO',
+    title: 'MOVIE CARS ENTERTAINMENT – CARROS DE FILMES',
+    priceCar: 200.99,
+    oldPriceCar: 300.99,
     duration: '2h30',
+    image:
+      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=80',
+    shortDesc:
+      'Transporte até o Movie Cars Foz do Iguaçu. Cenários cinematográficos com mais de 50 veículos icônicos de filmes, séries e desenhos.',
+    highlights: [
+      'Transporte privativo ida e volta do seu hotel até o parque temático',
+      'Cenários imersivos de De Volta para o Futuro, Caça-Fantasmas, Velozes e Furiosos e mais',
+      'Ideal para fotos em família e fãs de cinema',
+      'Suporte na reserva de combos com Wonder Park / Show das Águas'
+    ],
+    notes: 'Valor referente ao transporte privativo por grupo. Ingressos não inclusos.'
+  },
+  {
+    id: 'itaipu-binacional-panoramico',
+    categories: ['passeios', 'transfers'],
+    country: 'BRASIL',
+    countryFlag: '🇧🇷',
+    tag: 'PROMOÇÃO',
+    title: 'ITAIPU BINACIONAL (PANORÂMICO)',
+    priceCar: 200.0,
+    oldPriceCar: 300.0,
+    duration: '3h',
+    image:
+      'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80'
+    ],
+    shortDesc:
+      'Transporte privativo até a Usina Hidrelétrica de Itaipu para realizar o passeio Panorâmico e conhecer uma das maiores obras de engenharia do mundo.',
+    highlights: [
+      'Busca no hotel e traslado direto ao Centro de Visitantes de Itaipu',
+      'Auxílio no agendamento do horário do Passeio Panorâmico ou Especial',
+      'Motorista aguardando para retorno confortável após a visita',
+      'Possibilidade de combinar com Templo Budista na região norte'
+    ],
+    notes: 'Valor referente ao transporte privativo por grupo. Ingressos Itaipu não inclusos.'
+  },
+  {
+    id: 'marco-tres-fronteiras',
+    categories: ['passeios', 'transfers'],
+    country: 'BRASIL',
+    countryFlag: '🇧🇷',
+    tag: 'PROMOÇÃO',
+    title: 'MARCO DAS TRÊS FRONTEIRAS – PÔR DO SOL E SHOW',
+    priceCar: 200.0,
+    oldPriceCar: 300.0,
+    duration: '3h',
     image:
       'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',
     shortDesc:
-      'Pôr do sol inesquecível no encontro dos rios Iguaçu e Paraná com apresentações culturais típicas.',
+      'Transporte privativo para um dos pontos mais encantadores de Foz: pôr do sol no encontro dos rios Iguaçu e Paraná com apresentações culturais.',
     highlights: [
-      'Show cultural das três nações ao entardecer',
-      'Vista panorâmica para Argentina e Paraguai',
-      'Estrutura completa com restaurante Cabeza de Vaca'
+      'Chegada no horário ideal para apreciar o pôr do sol trinacional',
+      'Shows culturais típicos de Brasil, Argentina e Paraguai à noite',
+      'Retorno garantido após o encerramento das apresentações',
+      'Sem espera por transporte por aplicativo no fim da noite'
     ],
-    notes: 'Valor por pessoa.'
+    notes: 'Valor referente ao transporte privativo por grupo. Ingresso de entrada não incluso.'
   },
-
-  // TRANSFERS
   {
-    id: 'transfer-aeroporto-igu',
-    category: 'transfers',
+    id: 'macuco-safari-cataratas',
+    categories: ['ingressos', 'passeios'],
+    country: 'BRASIL',
+    countryFlag: '🇧🇷',
+    tag: 'INGRESSO / EXPERIÊNCIA',
+    title: 'MACUCO SAFÁRI CATARATAS',
+    priceCar: 386.0,
+    oldPriceCar: null,
+    perPerson: true,
+    duration: '2h',
+    image:
+      'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80'
+    ],
+    shortDesc:
+      'Um dos cartões-postais mais emocionantes de Foz do Iguaçu: trilha ecológica pela selva e passeio de barco bimotor até bem perto das quedas.',
+    highlights: [
+      'Trilha interpretativa de 2 km em veículo elétrico pela Mata Atlântica',
+      'Navegação emocionante no Rio Iguaçu com banho nas quedas das Cataratas',
+      'Emissão facilitada com suporte da equipe 2R Turismo',
+      'Realizado dentro do Parque Nacional do Iguaçu'
+    ],
+    notes: 'Valor por pessoa (R$ 386,00). Ingresso de acesso ao Parque Nacional adquirido à parte.'
+  },
+  {
+    id: 'transfer-aeroporto-hotel',
+    categories: ['transfers'],
     country: 'BRASIL',
     countryFlag: '🇧🇷',
     tag: 'PRIVATIVO',
-    title: 'TRANSFER AEROPORTO FOZ (IGU)',
-    priceCar: 160,
-    priceVan: 320,
-    duration: '30 a 45 min',
+    title: 'TRANSFER AEROPORTO ⇄ HOTEL – CONFORTO E PONTUALIDADE',
+    priceCar: 0,
+    consultPrice: true,
+    duration: '30 a 50 min',
     image:
       'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=80',
     shortDesc:
-      'Recepção personalizada no desembarque do Aeroporto Internacional de Foz do Iguaçu direto para seu hotel.',
+      'Serviço de transfer privativo Aeroporto (Foz IGU ou Puerto Iguazú IGR) ⇄ Hotel com monitoramento de voo e recepção personalizada.',
     highlights: [
-      'Monitoramento em tempo real do horário do seu voo',
-      'Recepção com placa nominal 2R Turismo no saguão de desembarque',
-      'Veículo amplo para bagagens e ar-condicionado'
+      'Recepção nominal no desembarque com placa 2R Turismo',
+      'Monitoramento em tempo real para atrasos ou adiantamentos de voo',
+      'Veículo amplo para acomodar todas as malas com conforto',
+      'Atendimento para hotéis em Foz do Iguaçu, Puerto Iguazú e resorts'
     ],
-    notes: 'Valor por trecho para hotéis na região central ou Av. das Cataratas.'
-  },
-  {
-    id: 'transfer-aeroporto-igr',
-    category: 'transfers',
-    country: 'ARGENTINA',
-    countryFlag: '🇦🇷',
-    tag: 'PRIVATIVO',
-    title: 'TRANSFER AEROPORTO PUERTO IGUAZÚ (IGR)',
-    priceCar: 340,
-    priceVan: 580,
-    duration: '50 min',
-    image:
-      'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80',
-    shortDesc:
-      'Traslado internacional seguro entre o Aeroporto Cataratas del Iguazú (Argentina) e hotéis em Foz do Iguaçu.',
-    highlights: [
-      'Assistência completa na aduana argentina e brasileira',
-      'Sem troca de carro na fronteira: viagem direta porta a porta',
-      'Pontualidade garantida para voos nacionais e internacionais'
-    ],
-    notes: 'Necessário documento válido para travessia internacional.'
-  },
-
-  // GASTRONOMIA
-  {
-    id: 'noite-italiana-rafain',
-    category: 'gastronomia',
-    country: 'BRASIL',
-    countryFlag: '🇧🇷',
-    tag: 'EXPERIÊNCIA',
-    title: 'JANTAR COM SHOW LATINO-AMERICANO',
-    priceCar: 240,
-    priceVan: 420,
-    duration: '3h30',
-    image:
-      'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=80',
-    shortDesc:
-      'Transporte privativo ida e volta com reserva garantida para uma das noites gastronômicas mais tradicionais de Foz.',
-    highlights: [
-      'Reserva de mesa bem posicionada sem preocupação com horário',
-      'Motorista aguardando para retorno imediato após o show',
-      'Ideal para casais, famílias e grupos'
-    ],
-    notes: 'Valor referente ao transporte privativo + assessoria de reserva.'
-  },
-  {
-    id: 'rota-parrilla-puerto',
-    category: 'gastronomia',
-    country: 'ARGENTINA',
-    countryFlag: '🇦🇷',
-    tag: 'EXPERIÊNCIA',
-    title: 'ROTA DA PARRILLA & VINHOS EM PUERTO IGUAZÚ',
-    priceCar: 460,
-    priceVan: 790,
-    duration: '4h',
-    image:
-      'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80',
-    shortDesc:
-      'Curadoria dos melhores cortes argentinos (Bife de Chorizo e Ojo de Bife) harmonizados com rótulos Mendoza.',
-    highlights: [
-      'Curadoria entre El Quincho del Tío Querido, Aqva ou La Rueda',
-      'Parada em vinoteca selecionada para compras de rótulos',
-      'Travessia de fronteira tranquila e motorista dedicado'
-    ],
-    notes: 'Consumo no restaurante pago diretamente no local.'
+    notes: 'Valor sob consulta conforme aeroporto (IGU ou IGR), hotel de destino e número de passageiros.'
   }
 ];
 
@@ -453,7 +508,7 @@ const FLEET_DATA = [
     subtitle: 'Ideal para casais, famílias e pequenos grupos com agilidade nas fronteiras',
     capacity: 6,
     luggage: 'Até 4 malas grandes',
-    basePrice: 400,
+    basePrice: 200,
     specs: [
       { icon: Users, label: 'Até 6 passageiros + guia' },
       { icon: Snowflake, label: 'Ar-condicionado integral' },
@@ -477,8 +532,8 @@ const FLEET_DATA = [
             id: 2,
             x: 68,
             y: 44,
-            title: 'Registro Legalizado',
-            desc: 'Identificação fiscal e autorização turística visível para fiscalização rápida nas aduanas.'
+            title: 'Registro Legalizado Cadastur',
+            desc: 'Empresa autorizada com registro turístico em Foz do Iguaçu para fiscalização rápida nas aduanas.'
           },
           {
             id: 3,
@@ -519,7 +574,7 @@ const FLEET_DATA = [
     subtitle: 'Perfeita para famílias grandes, grupos de amigos e excursões privativas',
     capacity: 15,
     luggage: 'Bagageiro amplo para o grupo',
-    basePrice: 700,
+    basePrice: 400,
     specs: [
       { icon: Users, label: 'Até 15 passageiros com conforto' },
       { icon: Snowflake, label: 'Ar-condicionado de teto central' },
@@ -587,23 +642,23 @@ const REVIEWS = [
   {
     name: 'Mariana & Rodrigo S.',
     origin: 'São Paulo, SP',
-    tour: 'Cataratas Brasil + Argentina',
+    tour: 'Cataratas Brasileiras + Argentinas',
     rating: 5,
     text: 'A equipe da 2R Turismo foi impecável nos dois dias! Conhecem todos os horários estratégicos das Cataratas e facilitaram demais nossa passagem pela aduana argentina. Carro super limpo e pontualidade britânica.'
   },
   {
     name: 'Carlos Eduardo M.',
     origin: 'Curitiba, PR',
-    tour: 'Compras no Paraguai + City Tour',
+    tour: 'City Tour Paraguai (Compras) + Cultura e Fé',
     rating: 5,
     text: 'Viajamos em 9 pessoas de van. Fez toda diferença ter um receptivo de confiança indicando as lojas certas em Ciudad del Este e cuidando das nossas compras no carro. Recomendo de olhos fechados!'
   },
   {
     name: 'Fernanda Oliveira',
     origin: 'Belo Horizonte, MG',
-    tour: 'Argentina By Night',
+    tour: 'By Night na Argentina',
     rating: 5,
-    text: 'Atendimento nota 10 desde o primeiro contato no WhatsApp. Nos levaram na Feirinha, indicaram um restaurante maravilhoso em Puerto Iguazú e ainda nos ajudaram com os ingressos do Parque das Aves.'
+    text: 'Atendimento nota 10 desde o primeiro contato no WhatsApp. Nos levaram no Duty Free, na Feirinha de Puerto Iguazú, indicaram um restaurante maravilhoso e ainda nos ajudaram com o Macuco Safári.'
   }
 ];
 
@@ -651,7 +706,7 @@ export default function App() {
   // Filtragem de itens do catálogo
   const filteredItems = useMemo(() => {
     return CATALOG_ITEMS.filter((item) => {
-      const matchCat = item.category === activeCategory;
+      const matchCat = item.categories.includes(activeCategory);
       const matchCountry = countryFilter === 'TODOS' || item.country === countryFilter;
       const matchSearch =
         !searchQuery.trim() ||
@@ -688,18 +743,26 @@ export default function App() {
     }
   };
 
+  const formatBRL = (value) =>
+    `R$ ${value.toFixed(2).replace('.', ',')}`;
+
   // Gerenciamento do Carrinho
   const addToCart = (item, vehicleType = 'car') => {
-    const price = item.perPerson
+    const isConsult = item.consultPrice || vehicleType === 'van';
+    const price = item.consultPrice
+      ? 0
+      : item.perPerson
       ? item.priceCar
       : vehicleType === 'van'
-      ? item.priceVan
+      ? 0
       : item.priceCar;
 
-    const vehicleLabel = item.perPerson
+    const vehicleLabel = item.consultPrice
+      ? 'Sob consulta'
+      : item.perPerson
       ? 'Por pessoa'
       : vehicleType === 'van'
-      ? 'Van (até 15 pessoas)'
+      ? 'Van (7 a 15 pessoas · Sob consulta)'
       : 'Carro (até 6 pessoas)';
 
     const cartKey = `${item.id}-${vehicleType}`;
@@ -718,12 +781,13 @@ export default function App() {
           country: item.country,
           vehicleLabel,
           price,
+          isConsult,
           qty: 1
         }
       ];
     });
 
-    triggerToast(`"${item.title}" adicionado ao carrinho!`);
+    triggerToast(`"${item.title}" adicionado ao roteiro!`);
   };
 
   const removeFromCart = (cartKey) => {
@@ -735,18 +799,27 @@ export default function App() {
     [cart]
   );
 
+  const hasConsultItems = useMemo(
+    () => cart.some((item) => item.isConsult),
+    [cart]
+  );
+
   const sendCartToWhatsApp = () => {
     if (cart.length === 0) return;
-    const lines = cart.map(
-      (item, idx) =>
-        `${idx + 1}. *${item.title}* (${item.vehicleLabel}) — ${item.qty}x R$ ${item.price.toFixed(2).replace('.', ',')}`
-    );
+    const lines = cart.map((item, idx) => {
+      const priceText = item.isConsult
+        ? 'Sob consulta'
+        : `${item.qty}x ${formatBRL(item.price)}`;
+      return `${idx + 1}. *${item.title}* (${item.vehicleLabel}) — ${priceText}`;
+    });
     const msg =
       `Olá equipe *${BRAND_CONFIG.name}*! Montei um roteiro pelo site e gostaria de verificar disponibilidade:\n\n` +
       `${lines.join('\n')}\n\n` +
       `📅 *Data prevista:* ${travelDate || 'A definir'}\n` +
       `👥 *Grupo:* ${travelersCount}\n` +
-      `💰 *Estimativa total:* R$ ${cartTotal.toFixed(2).replace('.', ',')}`;
+      `💰 *Estimativa parcial:* ${formatBRL(cartTotal)}${
+        hasConsultItems ? ' (+ itens sob consulta)' : ''
+      }`;
 
     openWhatsApp(msg);
   };
@@ -770,9 +843,6 @@ export default function App() {
       setActiveHotspot(1);
     }
   };
-
-  const formatBRL = (value) =>
-    `R$ ${value.toFixed(2).replace('.', ',')}`;
 
   const scrollToSection = (id, category) => {
     if (category) setActiveCategory(category);
@@ -1050,7 +1120,13 @@ export default function App() {
               : 'Passeios privativos no Brasil, Argentina e Paraguai, do seu jeito.'}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          {/* Selo de Confiança Cadastur */}
+          <div className="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-xs font-semibold text-white/95">
+            <BadgeCheck className="w-4 h-4 text-[#F3C669]" />
+            <span>Empresa autorizada com registro Cadastur & COOP-IGU</span>
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() => scrollToSection('catalogo', 'passeios')}
               className="px-6 py-3 rounded-full bg-[#F59331] hover:bg-[#E07E1E] text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase shadow-lg hover:shadow-xl transition cursor-pointer"
@@ -1079,14 +1155,14 @@ export default function App() {
               </p>
               <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#162847] uppercase tracking-tight">
                 {activeCategory === 'passeios' && 'NOSSOS PASSEIOS'}
-                {activeCategory === 'ingressos' && 'INGRESSOS FACILITADOS'}
+                {activeCategory === 'ingressos' && 'INGRESSOS & EXPERIÊNCIAS'}
                 {activeCategory === 'transfers' && 'TRANSFERS PRIVATIVOS'}
                 {activeCategory === 'gastronomia' && 'EXPERIÊNCIAS GASTRONÔMICAS'}
               </h2>
               <p className="text-sm sm:text-base text-stone-600 max-w-2xl mt-2 leading-relaxed">
                 Escolha sua experiência. O transporte é privativo e os valores são por
                 veículo/grupo: <strong>carro até 6 pessoas</strong> ou{' '}
-                <strong>van até 15</strong>.
+                <strong>van de 7 a 15 pessoas</strong> (sob consulta).
               </p>
             </div>
 
@@ -1151,7 +1227,7 @@ export default function App() {
                       alt={item.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E1E2F]/85 via-[#0E1E2F]/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E1E2F]/90 via-[#0E1E2F]/25 to-transparent" />
 
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-1.5">
                       <div className="flex items-center gap-1.5">
@@ -1159,7 +1235,11 @@ export default function App() {
                           <span>{item.countryFlag}</span>
                           {item.country}
                         </span>
-                        <span className="px-2.5 py-1 rounded-full bg-[#162847]/85 backdrop-blur-xs text-white text-[10px] font-extrabold tracking-wider">
+                        <span
+                          className={`px-2.5 py-1 rounded-full backdrop-blur-xs text-white text-[10px] font-extrabold tracking-wider ${
+                            item.oldPriceCar ? 'bg-[#E07E1E]' : 'bg-[#162847]/85'
+                          }`}
+                        >
                           {item.tag}
                         </span>
                       </div>
@@ -1176,38 +1256,71 @@ export default function App() {
                       </button>
                     </div>
 
-                    <h3 className="absolute bottom-3 left-4 right-4 font-display text-xl sm:text-2xl font-bold text-white uppercase tracking-tight leading-tight drop-shadow">
+                    <h3 className="absolute bottom-3 left-4 right-4 font-display text-lg sm:text-xl font-bold text-white uppercase tracking-tight leading-snug drop-shadow">
                       {item.title}
                     </h3>
                   </div>
 
                   <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-                    <div className="flex items-end justify-between border-b border-stone-100 pb-3.5 mb-3.5">
-                      <div>
-                        <span className="block text-[10px] font-bold tracking-wider text-stone-400 uppercase">
-                          A PARTIR DE
-                        </span>
-                        <span className="text-xl sm:text-2xl font-extrabold text-[#162847]">
-                          {formatBRL(item.priceCar)}
-                        </span>
-                      </div>
+                    <div>
+                      <p className="text-xs text-stone-600 line-clamp-2 mb-3.5 leading-relaxed">
+                        {item.shortDesc}
+                      </p>
 
-                      <div className="text-right text-[11px] text-stone-500 leading-tight">
-                        {item.perPerson ? (
-                          <>
-                            <span className="block font-semibold text-stone-700">
-                              por pessoa
-                            </span>
-                            <span>ingresso facilitado</span>
-                          </>
-                        ) : (
-                          <>
-                            <span className="block font-semibold text-stone-700">
-                              por grupo
-                            </span>
-                            <span>até 6 pessoas</span>
-                          </>
-                        )}
+                      <div className="flex items-end justify-between border-t border-b border-stone-100 py-3 mb-3.5">
+                        <div>
+                          {item.consultPrice ? (
+                            <>
+                              <span className="block text-[10px] font-bold tracking-wider text-stone-400 uppercase">
+                                TARIFA PERSONALIZADA
+                              </span>
+                              <span className="text-xl font-extrabold text-[#162847]">
+                                Sob consulta
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <div className="flex items-center gap-1.5">
+                                <span className="text-[10px] font-bold tracking-wider text-stone-400 uppercase">
+                                  {item.perPerson ? 'VALOR' : 'A PARTIR DE'}
+                                </span>
+                                {item.oldPriceCar && (
+                                  <span className="text-xs font-semibold text-stone-400 line-through">
+                                    {formatBRL(item.oldPriceCar)}
+                                  </span>
+                                )}
+                              </div>
+                              <span className="text-xl sm:text-2xl font-extrabold text-[#162847]">
+                                {formatBRL(item.priceCar)}
+                              </span>
+                            </>
+                          )}
+                        </div>
+
+                        <div className="text-right text-[11px] text-stone-500 leading-tight">
+                          {item.consultPrice ? (
+                            <>
+                              <span className="block font-semibold text-stone-700">
+                                IGU ou IGR
+                              </span>
+                              <span>aeroporto ⇄ hotel</span>
+                            </>
+                          ) : item.perPerson ? (
+                            <>
+                              <span className="block font-semibold text-stone-700">
+                                por pessoa
+                              </span>
+                              <span>ingresso facilitado</span>
+                            </>
+                          ) : (
+                            <>
+                              <span className="block font-semibold text-stone-700">
+                                por grupo
+                              </span>
+                              <span>até 6 pessoas</span>
+                            </>
+                          )}
+                        </div>
                       </div>
                     </div>
 
@@ -1217,7 +1330,9 @@ export default function App() {
                           onClick={() =>
                             handleShare(
                               `${item.title} - ${BRAND_CONFIG.name}`,
-                              `${item.title} em Foz do Iguaçu a partir de ${formatBRL(item.priceCar)}`
+                              item.consultPrice
+                                ? `${item.title} com a ${BRAND_CONFIG.name}`
+                                : `${item.title} em Foz do Iguaçu por ${formatBRL(item.priceCar)}`
                             )
                           }
                           title="Compartilhar passeio"
@@ -1229,13 +1344,13 @@ export default function App() {
                         <button
                           onClick={() =>
                             openWhatsApp(
-                              `Olá equipe ${BRAND_CONFIG.name}! Gostaria de reservar o passeio *${item.title}* (${item.country}).`
+                              `Olá equipe ${BRAND_CONFIG.name}! Gostaria de reservar/cotar *${item.title}* (${item.country}).`
                             )
                           }
                           className="flex-1 h-10 px-4 rounded-full bg-[#F59331] hover:bg-[#E07E1E] text-white text-[11px] font-extrabold tracking-wider uppercase inline-flex items-center justify-center gap-1.5 shadow-xs transition cursor-pointer"
                         >
                           <MessageCircle className="w-3.5 h-3.5" />
-                          RESERVAR PELO WHATSAPP
+                          {item.consultPrice ? 'COTAR NO WHATSAPP' : 'RESERVAR PELO WHATSAPP'}
                         </button>
                       </div>
 
@@ -1254,8 +1369,9 @@ export default function App() {
           )}
 
           <div className="mt-8 bg-white/90 border border-stone-200/90 rounded-xl px-5 py-3.5 text-xs text-stone-500 text-center sm:text-left shadow-2xs">
-            Valores por grupo. Ingressos, alimentação e despesas pessoais não estão
-            incluídos, salvo quando expressamente informado.
+            Valores promocionais válidos para transporte privativo por grupo (carro até 6
+            pessoas). Ingressos, alimentação e despesas pessoais não estão incluídos, salvo
+            quando expressamente informado.
           </div>
         </div>
       </section>
@@ -1271,14 +1387,14 @@ export default function App() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div>
               <p className="text-xs font-extrabold tracking-[0.22em] text-[#B8864B] uppercase mb-1.5">
-                SEGURANÇA · CONFORTO · CREDENCIAMENTO COOP-IGU
+                CONFIANÇA É FUNDAMENTAL · CADASTUR & COOP-IGU
               </p>
               <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#162847] uppercase tracking-tight">
                 NOSSA FROTA PRIVATIVA
               </h2>
               <p className="text-sm sm:text-base text-stone-600 max-w-2xl mt-2">
-                Clique nos pontos numerados sobre as fotos para explorar os detalhes
-                dos veículos ou simule o tamanho do seu grupo.
+                Empresa autorizada e com registro turístico em Foz do Iguaçu. Clique
+                nos pontos numerados sobre as fotos para explorar os veículos.
               </p>
             </div>
 
@@ -1497,10 +1613,12 @@ export default function App() {
 
                 <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
                   <span className="text-stone-500">
-                    Média estimada por pessoa (passeio base):
+                    Média estimada por pessoa (passeio a partir de R$ 200):
                   </span>
                   <span className="font-extrabold text-[#162847] text-sm">
-                    {formatBRL(currentVehicle.basePrice / groupSize)}
+                    {groupSize <= 6
+                      ? formatBRL(200 / groupSize)
+                      : 'Sob consulta'}
                   </span>
                 </div>
               </div>
@@ -1648,7 +1766,7 @@ export default function App() {
 
               <div>
                 <p className="text-[10px] font-extrabold tracking-[0.2em] text-white/80 uppercase">
-                  AVALIAÇÕES NO GOOGLE
+                  SOMOS 5 ESTRELAS NO GOOGLE
                 </p>
                 <h3 className="text-lg sm:text-xl font-extrabold mt-0.5">
                   Quem viaja com a {BRAND_CONFIG.name} recomenda
@@ -1671,9 +1789,9 @@ export default function App() {
                   </span>
                 </div>
                 <p className="text-xs text-white/85 max-w-xl mt-2 leading-relaxed">
-                  Fez um passeio conosco? Sua avaliação ajuda outros viajantes a
-                  escolher um receptivo de confiança em Foz do Iguaçu e na
-                  Tríplice Fronteira.
+                  Sua viagem termina aqui, mas sua experiência pode ajudar outros
+                  viajantes a escolher um receptivo de confiança em Foz do Iguaçu
+                  e na Tríplice Fronteira.
                 </p>
               </div>
             </div>
@@ -1788,7 +1906,7 @@ export default function App() {
                 </ul>
               </div>
 
-              {!selectedTour.perPerson && (
+              {!selectedTour.perPerson && !selectedTour.consultPrice && (
                 <div className="bg-[#FAF7F2] p-3.5 rounded-2xl border border-stone-200">
                   <span className="block text-[11px] font-extrabold uppercase tracking-wider text-stone-500 mb-2">
                     Selecione o porte do grupo:
@@ -1805,8 +1923,15 @@ export default function App() {
                       <div className="text-xs font-extrabold">
                         Carro (até 6 pessoas)
                       </div>
-                      <div className="text-sm font-bold text-[#F59331] mt-0.5">
-                        {formatBRL(selectedTour.priceCar)}
+                      <div className="flex items-center gap-1.5 mt-0.5">
+                        <span className="text-sm font-bold text-[#F59331]">
+                          {formatBRL(selectedTour.priceCar)}
+                        </span>
+                        {selectedTour.oldPriceCar && (
+                          <span className="text-[11px] line-through opacity-60">
+                            {formatBRL(selectedTour.oldPriceCar)}
+                          </span>
+                        )}
                       </div>
                     </button>
 
@@ -1819,10 +1944,10 @@ export default function App() {
                       }`}
                     >
                       <div className="text-xs font-extrabold">
-                        Van (até 15 pessoas)
+                        Van (7 a 15 pessoas)
                       </div>
                       <div className="text-sm font-bold text-[#F59331] mt-0.5">
-                        {formatBRL(selectedTour.priceVan)}
+                        Sob consulta
                       </div>
                     </button>
                   </div>
@@ -1846,13 +1971,15 @@ export default function App() {
                 </button>
                 <button
                   onClick={() => {
-                    const chosenLabel = selectedTour.perPerson
-                      ? 'Ingresso'
+                    const chosenLabel = selectedTour.consultPrice
+                      ? 'Transfer Privativo'
+                      : selectedTour.perPerson
+                      ? 'Por pessoa'
                       : modalVehicleType === 'van'
-                      ? 'Van (até 15 pessoas)'
+                      ? 'Van (7 a 15 pessoas)'
                       : 'Carro (até 6 pessoas)';
                     openWhatsApp(
-                      `Olá equipe ${BRAND_CONFIG.name}! Quero reservar *${selectedTour.title}* na opção *${chosenLabel}*.`
+                      `Olá equipe ${BRAND_CONFIG.name}! Quero reservar/cotar *${selectedTour.title}* na opção *${chosenLabel}*.`
                     );
                   }}
                   className="flex-1 py-3 px-4 rounded-full bg-[#F59331] hover:bg-[#E07E1E] text-white text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer"
@@ -1924,7 +2051,9 @@ export default function App() {
                           {item.title}
                         </h4>
                         <p className="text-sm font-extrabold text-[#F59331] mt-1">
-                          {item.qty}x {formatBRL(item.price)}
+                          {item.isConsult
+                            ? 'Sob consulta'
+                            : `${item.qty}x ${formatBRL(item.price)}`}
                         </p>
                       </div>
                       <button
@@ -1976,9 +2105,16 @@ export default function App() {
                   <span className="text-xs font-bold text-stone-500 uppercase">
                     Estimativa Total
                   </span>
-                  <span className="text-xl font-extrabold text-[#162847]">
-                    {formatBRL(cartTotal)}
-                  </span>
+                  <div className="text-right">
+                    <span className="text-xl font-extrabold text-[#162847] block">
+                      {formatBRL(cartTotal)}
+                    </span>
+                    {hasConsultItems && (
+                      <span className="text-[10px] font-semibold text-stone-500">
+                        + itens sob consulta
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <button
                   onClick={sendCartToWhatsApp}
