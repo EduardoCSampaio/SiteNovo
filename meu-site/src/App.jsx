@@ -717,8 +717,9 @@ export default function App() {
   const [showReviewsModal, setShowReviewsModal] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
 
-  // Efeito de scroll suave e detecção de barra fixa
+  // Efeito de scroll suave, título da aba e detecção de barra fixa
   useEffect(() => {
+    document.title = '2R Turismo · Agência de Turismo | Foz do Iguaçu e Tríplice Fronteira';
     document.documentElement.style.scrollBehavior = 'smooth';
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', onScroll);
