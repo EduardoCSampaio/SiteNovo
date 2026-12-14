@@ -703,8 +703,8 @@ const CATALOG_ITEMS = [
     categories: ['passeios', 'transfers'],
     country: 'BRASIL',
     countryFlag: '🇧🇷',
-    priceCar: 200.0,
-    priceVan: 299.0,
+    priceCar: 449.99,
+    priceVan: 599.99,
     installments: true,
     image:
       'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80',
@@ -713,49 +713,110 @@ const CATALOG_ITEMS = [
     ],
     i18n: {
       PT: {
-        tag: 'PRIVATIVO · ATÉ 10X',
-        title: 'CATARATAS BRASILEIRAS – UMA DAS 7 MARAVILHAS',
-        duration: '4h a 5h · Horário a combinar',
+        tag: 'COMBO · ATÉ 10X',
+        title: 'CATARATAS BRASILEIRAS, PARQUE DAS AVES E HELICÓPTERO',
+        duration: 'Aprox. 7 horas (hora adicional R$ 80,00)',
         shortDesc:
-          'Cataratas do Iguaçu – Lado Brasileiro. Transporte privativo ida e volta com conforto porta a porta. Não cobramos por pessoa!',
+          'Cataratas do Iguaçu – Lado Brasileiro, Parque das Aves e Helicóptero! Transporte ida e volta e orientação local (sem guia). Não cobramos por pessoa!',
         highlights: [
-          'Valor fechado do veículo (não cobramos por pessoa): R$ 200 até 6 pessoas | R$ 299 até 10 pessoas',
-          'Busca e retorno direto no seu hotel ou Airbnb em Foz do Iguaçu',
-          'Suporte na compra antecipada de ingressos e organização de horários',
-          'Opção de combinar no mesmo dia com Parque das Aves ou Macuco Safári'
+          'Valor fechado do veículo (não cobramos por pessoa): R$ 449,99 até 6 passageiros | R$ 599,99 até 10 passageiros',
+          'Transporte privativo para Cataratas BR, Parque das Aves e Helicóptero com orientação local (sem guia)',
+          'Aproximadamente 7 horas de passeio (após 7h, taxa de R$ 80,00 por hora adicional)',
+          'Opção de parcelamento em até 10x'
         ],
         notes:
-          'Valor referente ao transporte privativo. Ingressos do parque não inclusos. Parcelamento em até 10x.'
+          'Ingressos e despesas pessoais não inclusos. Parcelamento em até 10x.'
       },
       ES: {
-        tag: 'PRIVADO · HASTA 10X',
-        title: 'CATARATAS BRASILEÑAS – UNA DE LAS 7 MARAVILLAS',
-        duration: '4h a 5h · Horario a convenir',
+        tag: 'COMBO · HASTA 10X',
+        title: 'CATARATAS BRASILEÑAS, PARQUE DE LAS AVES Y HELICÓPTERO',
+        duration: 'Aprox. 7 horas (hora adicional R$ 80,00)',
         shortDesc:
-          'Cataratas del Iguazú – Lado Brasileño. Traslado privado de ida y vuelta con comodidad puerta a puerta. ¡No cobramos por persona!',
+          '¡Cataratas del Iguazú – Lado Brasileño, Parque de las Aves y Helicóptero! Traslado ida y vuelta y orientación local (sin guía). ¡No cobramos por persona!',
         highlights: [
-          'Tarifa cerrada del vehículo (no cobramos por persona): R$ 200 hasta 6 personas | R$ 299 hasta 10 personas',
-          'Recogida y regreso directo en tu hotel o Airbnb en Foz do Iguaçu',
-          'Asistencia en la compra anticipada de entradas y organización de horarios',
-          'Opción de combinar el mismo día con el Parque de las Aves o Macuco Safari'
+          'Tarifa cerrada del vehículo (no cobramos por persona): R$ 449,99 hasta 6 pasajeros | R$ 599,99 hasta 10 pasajeros',
+          'Transporte privado para Cataratas BR, Parque de las Aves y Helicóptero con orientación local (sin guía)',
+          'Aproximadamente 7 horas de paseo (pasadas las 7h, tarifa de R$ 80,00 por hora adicional)',
+          'Opción de pago en hasta 10 cuotas'
         ],
         notes:
-          'Tarifa correspondiente al transporte privado. Entradas al parque no incluidas. Pago en hasta 10 cuotas.'
+          'Entradas y gastos personales no incluidos. Pago en hasta 10 cuotas.'
       },
       EN: {
-        tag: 'PRIVATE · UP TO 10X',
-        title: 'BRAZILIAN FALLS – ONE OF THE 7 WONDERS',
-        duration: '4h to 5h · Flexible schedule',
+        tag: 'COMBO · UP TO 10X',
+        title: 'BRAZILIAN FALLS, BIRD PARK & HELICOPTER',
+        duration: 'Approx. 7 hours (extra hour R$ 80.00)',
         shortDesc:
-          'Iguazu Falls – Brazilian Side. Round-trip private transportation with door-to-door comfort. We do not charge per person!',
+          'Iguazu Falls – Brazilian Side, Bird Park, and Helicopter! Round-trip transport and local orientation (without guide). No per-person charge!',
         highlights: [
-          'Flat vehicle rate (no per-person charge): R$ 200 up to 6 people | R$ 299 up to 10 people',
-          'Direct pickup and drop-off at your hotel or Airbnb in Foz do Iguaçu',
-          'Assistance with advance ticket booking and schedule planning',
-          'Option to combine on the same day with Bird Park (Parque das Aves) or Macuco Safari'
+          'Flat vehicle rate (no per-person charge): R$ 449.99 up to 6 passengers | R$ 599.99 up to 10 passengers',
+          'Private transport for Brazilian Falls, Bird Park, and Helicopter with local orientation (no guide)',
+          'Approx. 7 hours tour duration (after 7h, R$ 80.00 per additional hour)',
+          'Up to 10x installment payment option'
         ],
         notes:
-          'Rate covers private transportation only. Park admission tickets are not included. Up to 10x installments.'
+          'Admission tickets and personal expenses not included. Up to 10x installments.'
+      }
+    }
+  },
+  {
+    id: 'cataratas-brasileiras-com-guia',
+    categories: ['passeios'],
+    country: 'BRASIL',
+    countryFlag: '🇧🇷',
+    priceCar: 500.0,
+    priceVan: null,
+    installments: true,
+    image:
+      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80'
+    ],
+    i18n: {
+      PT: {
+        tag: 'COM GUIA · ENTRADA PRIVATIVA',
+        title: 'CATARATAS BRASILEIRA COM GUIA',
+        duration: 'Horário a combinar · Até 6 passageiros',
+        shortDesc:
+          'Transporte guiado nas Cataratas Brasileiras com entrada privativa com veículo, sem a necessidade de utilizar o ônibus interno do parque!',
+        highlights: [
+          'Preço fechado de R$ 500,00 para até 6 passageiros (não cobramos por pessoa)',
+          'Transporte Guiado acompanhado por guia credenciado',
+          'Entrada privativa com veículo dentro do parque, sem a necessidade de fila/ônibus do parque',
+          'Conforto total porta a porta a partir do seu hotel ou Airbnb'
+        ],
+        notes:
+          'Ingressos do parque não inclusos. Para grupos maiores (van), consulte pelo WhatsApp.'
+      },
+      ES: {
+        tag: 'CON GUÍA · ENTRADA PRIVADA',
+        title: 'CATARATAS BRASILEÑAS CON GUÍA',
+        duration: 'Horario a convenir · Hasta 6 pasajeros',
+        shortDesc:
+          '¡Transporte guiado en las Cataratas Brasileñas con entrada privada en vehículo, sin necesidad de usar el autobús interno del parque!',
+        highlights: [
+          'Tarifa cerrada de R$ 500,00 para hasta 6 pasajeros (no cobramos por persona)',
+          'Transporte Guiado acompañado por guía acreditado',
+          'Entrada privada con vehículo dentro del parque, sin necesidad del autobús interno',
+          'Comodidad total puerta a puerta desde tu hotel o Airbnb'
+        ],
+        notes:
+          'Entradas al parque no incluidas. Para grupos más grandes (van), consulta por WhatsApp.'
+      },
+      EN: {
+        tag: 'GUIDED · PRIVATE PARK ACCESS',
+        title: 'BRAZILIAN FALLS WITH GUIDE',
+        duration: 'Flexible schedule · Up to 6 passengers',
+        shortDesc:
+          'Guided tour at the Brazilian Falls featuring private vehicle entry inside the park — no need to wait for or ride the park shuttle buses!',
+        highlights: [
+          'Flat rate of R$ 500.00 for up to 6 passengers (no per-person charge)',
+          'Guided Transport accompanied by a licensed tour guide',
+          'Private vehicle entry inside the park without needing the park buses',
+          'Door-to-door comfort from your hotel or Airbnb'
+        ],
+        notes:
+          'Park admission tickets not included. For larger groups (van), contact us on WhatsApp.'
       }
     }
   },
@@ -764,8 +825,8 @@ const CATALOG_ITEMS = [
     categories: ['passeios'],
     country: 'ARGENTINA',
     countryFlag: '🇦🇷',
-    priceCar: 500.0,
-    priceVan: 700.0,
+    priceCar: 600.0,
+    priceVan: 800.0,
     installments: true,
     image:
       'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80',
@@ -775,46 +836,46 @@ const CATALOG_ITEMS = [
     docWarning: ARGENTINA_DOC_WARNING,
     i18n: {
       PT: {
-        tag: 'PRIVATIVO · ATÉ 10X',
+        tag: 'COM GUIA · ATÉ 10X',
         title: 'CATARATAS ARGENTINAS – VISTA DA GARGANTA DO DIABO',
-        duration: '6h a 7h · Horário a combinar',
+        duration: 'Aprox. 6 horas (hora adicional R$ 80,00)',
         shortDesc:
-          'Cataratas do Iguaçu – Lado Argentino pelos circuitos Superior, Inferior e Garganta do Diabo. Valor fechado por veículo.',
+          'Cataratas do Iguaçu – Lado Argentino com guia! Trilhas, passarelas e vista da Garganta do Diabo. Não cobramos por pessoa.',
         highlights: [
-          'Valor fechado do veículo: R$ 500 até 6 pessoas | R$ 700 até 10 pessoas (não cobramos por pessoa)',
-          'Auxílio completo nos trâmites de aduana Brasil / Argentina',
-          'Veículo privativo climatizado aguardando seu grupo durante todo o passeio',
-          'Ingresso do parque argentino (aprox. 60.000 pesos inteira; crianças até 5 anos não pagam) pago à parte'
+          'Valor fechado com guia: R$ 600,00 para até 6 passageiros | R$ 800,00 para até 10 passageiros (não cobramos por pessoa)',
+          'Transporte e apoio completo com guia durante o passeio e na aduana Brasil / Argentina',
+          'Aproximadamente 6 horas de passeio (após 6h, taxa de R$ 80,00 por hora adicional)',
+          'Ingresso do parque (60 mil pesos inteira; crianças até 5 anos não pagam) NÃO incluso'
         ],
-        notes: 'Ingressos não inclusos. Parcelamento em até 10x.'
+        notes: 'Ingressos não inclusos. Opção de parcelamento em até 10x.'
       },
       ES: {
-        tag: 'PRIVADO · HASTA 10X',
+        tag: 'CON GUÍA · HASTA 10X',
         title: 'CATARATAS ARGENTINAS – VISTA DE LA GARGANTA DEL DIABLO',
-        duration: '6h a 7h · Horario a convenir',
+        duration: 'Aprox. 6 horas (hora adicional R$ 80,00)',
         shortDesc:
-          'Cataratas del Iguazú – Lado Argentino por los circuitos Superior, Inferior y Garganta del Diablo. Tarifa cerrada por vehículo.',
+          '¡Cataratas del Iguazú – Lado Argentino con guía! Senderos, pasarelas y vista de la Garganta del Diablo. No cobramos por persona.',
         highlights: [
-          'Tarifa cerrada del vehículo: R$ 500 hasta 6 personas | R$ 700 hasta 10 personas (no cobramos por persona)',
-          'Asistencia completa en los trámites de aduana Brasil / Argentina',
-          'Vehículo privado con aire acondicionado esperando a tu grupo durante todo el paseo',
-          'Entrada al parque argentino (aprox. 60.000 pesos tarifa general; niños hasta 5 años gratis) se abona aparte'
+          'Tarifa cerrada con guía: R$ 600,00 hasta 6 pasajeros | R$ 800,00 hasta 10 pasajeros (no cobramos por persona)',
+          'Transporte y asistencia completa con guía durante el paseo y en la aduana Brasil / Argentina',
+          'Aproximadamente 6 horas de paseo (pasadas las 6h, tarifa de R$ 80,00 por hora adicional)',
+          'Entrada al parque (60 mil pesos general; niños hasta 5 años gratis) NO incluida'
         ],
-        notes: 'Entradas no incluidas. Pago en hasta 10 cuotas.'
+        notes: 'Entradas no incluidas. Opción de pago en hasta 10 cuotas.'
       },
       EN: {
-        tag: 'PRIVATE · UP TO 10X',
+        tag: 'WITH GUIDE · UP TO 10X',
         title: 'ARGENTINE FALLS – DEVIL’S THROAT VIEWPOINT',
-        duration: '6h to 7h · Flexible schedule',
+        duration: 'Approx. 6 hours (extra hour R$ 80.00)',
         shortDesc:
-          'Iguazu Falls – Argentine Side covering the Upper, Lower, and Devil’s Throat trails. Flat rate per vehicle.',
+          'Iguazu Falls – Argentine Side with guide! Jungle trails, walkways, and Devil’s Throat viewpoint. No per-person charge.',
         highlights: [
-          'Flat vehicle rate: R$ 500 up to 6 people | R$ 700 up to 10 people (no per-person charge)',
-          'Full assistance with Brazil / Argentina border customs procedures',
-          'Private air-conditioned vehicle waiting for your group throughout the entire tour',
-          'Argentine park ticket (approx. 60,000 ARS general admission; children up to 5 enter free) paid separately'
+          'Flat rate with guide: R$ 600.00 up to 6 passengers | R$ 800.00 up to 10 passengers (no per-person charge)',
+          'Private transport and full support with guide during the tour and Brazil / Argentina customs',
+          'Approx. 6 hours tour duration (after 6h, R$ 80.00 per additional hour)',
+          'Park ticket (60,000 ARS general admission; children up to 5 enter free) NOT included'
         ],
-        notes: 'Park tickets not included. Up to 10x installments.'
+        notes: 'Park tickets not included. Up to 10x installments available.'
       }
     }
   },
@@ -885,7 +946,7 @@ const CATALOG_ITEMS = [
     categories: ['passeios', 'gastronomia'],
     country: 'ARGENTINA',
     countryFlag: '🇦🇷',
-    priceCar: 390.0,
+    priceCar: 399.99,
     priceVan: 650.0,
     installments: true,
     image:
@@ -902,7 +963,7 @@ const CATALOG_ITEMS = [
           'Saídas a partir das 14:30 com 5 horas e meia de duração (taxa de R$ 80,00 por hora adicional)',
           'Visite o Duty Free Shop Puerto Iguazú, Feirinha e os melhores restaurantes argentinos',
           'As paradas são combinadas antecipadamente com o motorista para criar um roteiro bem legal',
-          'Valor fechado do carro: R$ 390 até 6 pessoas | R$ 650 até 10 pessoas (não cobramos por pessoa)'
+          'Valor fechado do carro: R$ 399,99 até 6 pessoas | R$ 650,00 até 10 pessoas (não cobramos por pessoa)'
         ],
         notes:
           'Parcelamento em até 10x. Consuma vinhos, alfajores e gastronomia local com retorno seguro.'
@@ -917,7 +978,7 @@ const CATALOG_ITEMS = [
           'Salidas a partir de las 14:30 con 5 horas y media de duración (tarifa de R$ 80,00 por hora adicional)',
           'Visita el Duty Free Shop Puerto Iguazú, la Feria y los mejores restaurantes argentinos',
           'Las paradas se acuerdan previamente con el conductor para armar un itinerario a tu medida',
-          'Tarifa cerrada del vehículo: R$ 390 hasta 6 personas | R$ 650 hasta 10 personas (no cobramos por persona)'
+          'Tarifa cerrada del vehículo: R$ 399,99 hasta 6 personas | R$ 650,00 hasta 10 personas (no cobramos por persona)'
         ],
         notes:
           'Pago en hasta 10 cuotas. Disfruta vinos, alfajores y gastronomía local con regreso seguro.'
@@ -932,7 +993,7 @@ const CATALOG_ITEMS = [
           'Departures from 2:30 PM lasting 5.5 hours (R$ 80.00 fee per additional hour)',
           'Visit Duty Free Shop Puerto Iguazú, the local street market, and top Argentine restaurants',
           'Stops are arranged in advance with your driver to create a great custom evening itinerary',
-          'Flat vehicle rate: R$ 390 up to 6 people | R$ 650 up to 10 people (no per-person charge)'
+          'Flat vehicle rate: R$ 399.99 up to 6 people | R$ 650.00 up to 10 people (no per-person charge)'
         ],
         notes:
           'Up to 10x installments. Enjoy Argentine wines, alfajores, and steaks with a safe return.'
@@ -1234,8 +1295,8 @@ const CATALOG_ITEMS = [
     categories: ['passeios', 'transfers'],
     country: 'BRASIL',
     countryFlag: '🇧🇷',
-    priceCar: 200.0,
-    priceVan: 300.0,
+    priceCar: 200.99,
+    priceVan: 300.99,
     installments: true,
     image:
       'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=80',
@@ -1248,7 +1309,7 @@ const CATALOG_ITEMS = [
           'Museu temático com carros de filmes e séries famosas! Transporte ida e volta + tempo livre para fotos e passeio. Não cobramos por pessoa.',
         highlights: [
           'Transporte privativo até o Movie Cars Foz do Iguaçu + tempo livre para fotos e passeio',
-          'Valor fechado do veículo: R$ 200 até 6 pessoas | R$ 300 até 10 pessoas (não cobramos por pessoa)',
+          'Valor fechado do veículo: R$ 200,99 até 6 pessoas | R$ 300,99 até 10 pessoas (não cobramos por pessoa)',
           'Diversão garantida para todas as idades em cenários cinematográficos',
           'Horário a combinar'
         ],
@@ -1262,7 +1323,7 @@ const CATALOG_ITEMS = [
           '¡Museo temático con autos de películas y series famosas! Traslado ida y vuelta + tiempo libre para fotos y recorrido. No cobramos por persona.',
         highlights: [
           'Transporte privado hasta Movie Cars Foz do Iguaçu + tiempo libre para fotos y paseo',
-          'Tarifa cerrada del vehículo: R$ 200 hasta 6 personas | R$ 300 hasta 10 personas (no cobramos por persona)',
+          'Tarifa cerrada del vehículo: R$ 200,99 hasta 6 personas | R$ 300,99 hasta 10 personas (no cobramos por persona)',
           'Diversión garantizada para todas las edades en escenarios cinematográficos',
           'Horario a convenir'
         ],
@@ -1276,7 +1337,7 @@ const CATALOG_ITEMS = [
           'Themed museum featuring iconic cars from movies and TV shows! Round-trip transport + free time for photos and touring. No per-person charge.',
         highlights: [
           'Private transport to Movie Cars Foz do Iguaçu + free time for photos and touring',
-          'Flat vehicle rate: R$ 200 up to 6 people | R$ 300 up to 10 people (no per-person charge)',
+          'Flat vehicle rate: R$ 200.99 up to 6 people | R$ 300.99 up to 10 people (no per-person charge)',
           'Guaranteed fun for all ages across cinematic movie sets',
           'Flexible schedule'
         ],
@@ -1289,8 +1350,8 @@ const CATALOG_ITEMS = [
     categories: ['passeios', 'transfers'],
     country: 'BRASIL',
     countryFlag: '🇧🇷',
-    priceCar: 200.0,
-    priceVan: 300.0,
+    priceCar: 250.0,
+    priceVan: 380.0,
     installments: true,
     image:
       'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80',
@@ -1306,7 +1367,7 @@ const CATALOG_ITEMS = [
           'Conheça uma das maiores hidrelétricas do mundo! Tour panorâmico com vistas incríveis da barragem e do lago. Não cobramos por pessoa.',
         highlights: [
           'Transporte ida e volta até a Usina Hidrelétrica de Itaipu com conforto e segurança',
-          'Valor fechado do veículo: R$ 200 até 6 pessoas | R$ 300 até 10 pessoas (não cobramos por pessoa)',
+          'Valor fechado do veículo: R$ 250,00 até 6 pessoas | R$ 380,00 até 10 pessoas (não cobramos por pessoa)',
           'Tour panorâmico com vistas incríveis da barragem e do reservatório',
           'Horário a combinar'
         ],
@@ -1320,7 +1381,7 @@ const CATALOG_ITEMS = [
           '¡Conoce una de las centrales hidroeléctricas más grandes del mundo! Tour panorámico con vistas increíbles de la represa y el lago. No cobramos por persona.',
         highlights: [
           'Transporte ida y vuelta hasta la Represa Hidroeléctrica de Itaipú con comodidad y seguridad',
-          'Tarifa cerrada del vehículo: R$ 200 hasta 6 personas | R$ 300 hasta 10 personas (no cobramos por persona)',
+          'Tarifa cerrada del vehículo: R$ 250,00 hasta 6 personas | R$ 380,00 hasta 10 personas (no cobramos por persona)',
           'Tour panorámico con vistas increíbles de la represa y el embalse',
           'Horario a convenir'
         ],
@@ -1334,7 +1395,7 @@ const CATALOG_ITEMS = [
           'Visit one of the world’s largest hydroelectric dams! Panoramic tour with breathtaking views of the dam and reservoir. No per-person charge.',
         highlights: [
           'Round-trip transport to the Itaipu Hydroelectric Power Plant in comfort and safety',
-          'Flat vehicle rate: R$ 200 up to 6 people | R$ 300 up to 10 people (no per-person charge)',
+          'Flat vehicle rate: R$ 250.00 up to 6 people | R$ 380.00 up to 10 people (no per-person charge)',
           'Panoramic tour with sweeping views of the dam structure and lake',
           'Flexible schedule'
         ],
@@ -1347,8 +1408,8 @@ const CATALOG_ITEMS = [
     categories: ['passeios', 'transfers'],
     country: 'BRASIL',
     countryFlag: '🇧🇷',
-    priceCar: 200.0,
-    priceVan: 300.0,
+    priceCar: 250.0,
+    priceVan: 380.0,
     installments: true,
     image:
       'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',
@@ -1361,7 +1422,7 @@ const CATALOG_ITEMS = [
           'Show cultural, pôr do sol e vista do encontro de Brasil, Paraguai e Argentina! Transporte com horário flexível para o passeio noturno.',
         highlights: [
           'Transporte com horário flexível para curtir o pôr do sol e os shows culturais à noite',
-          'Valor fechado do veículo: R$ 200 até 6 pessoas | R$ 300 até 10 pessoas',
+          'Valor fechado do veículo: R$ 250,00 até 6 pessoas | R$ 380,00 até 10 pessoas',
           'Duração aproximada de 03 horas de passeio',
           'Hora adicional: R$ 50,00 na Spin | R$ 80,00 na Van'
         ],
@@ -1375,7 +1436,7 @@ const CATALOG_ITEMS = [
           '¡Show cultural, atardecer y vista del encuentro de Brasil, Paraguay y Argentina! Transporte con horario flexible para el paseo nocturno.',
         highlights: [
           'Transporte con horario flexible para disfrutar del atardecer y los shows culturales por la noche',
-          'Tarifa cerrada del vehículo: R$ 200 hasta 6 personas | R$ 300 hasta 10 personas',
+          'Tarifa cerrada del vehículo: R$ 250,00 hasta 6 personas | R$ 380,00 hasta 10 personas',
           'Duración aproximada de 3 horas de paseo',
           'Hora adicional: R$ 50,00 en Spin | R$ 80,00 en Van'
         ],
@@ -1389,7 +1450,7 @@ const CATALOG_ITEMS = [
           'Cultural show, sunset, and views where Brazil, Paraguay, and Argentina meet! Flexible-schedule transport for the evening experience.',
         highlights: [
           'Flexible-schedule transport to enjoy the sunset and evening cultural performances',
-          'Flat vehicle rate: R$ 200 up to 6 people | R$ 300 up to 10 people',
+          'Flat vehicle rate: R$ 250.00 up to 6 people | R$ 380.00 up to 10 people',
           'Approx. 3 hours tour duration',
           'Additional hour: R$ 50.00 in Spin | R$ 80.00 in Van'
         ],
