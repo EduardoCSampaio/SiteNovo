@@ -704,7 +704,7 @@ const CATALOG_ITEMS = [
     country: 'BRASIL',
     countryFlag: '🇧🇷',
     priceCar: 449.99,
-    priceVan: 599.99,
+    priceVan: 699.99,
     installments: true,
     image:
       'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80',
@@ -719,7 +719,7 @@ const CATALOG_ITEMS = [
         shortDesc:
           'Cataratas do Iguaçu – Lado Brasileiro, Parque das Aves e Helicóptero! Transporte ida e volta e orientação local (sem guia). Não cobramos por pessoa!',
         highlights: [
-          'Valor fechado do veículo (não cobramos por pessoa): R$ 449,99 até 6 passageiros | R$ 599,99 até 10 passageiros',
+          'Valor fechado do veículo (não cobramos por pessoa): R$ 449,99 até 6 passageiros | R$ 699,99 até 10 passageiros',
           'Transporte privativo para Cataratas BR, Parque das Aves e Helicóptero com orientação local (sem guia)',
           'Aproximadamente 7 horas de passeio (após 7h, taxa de R$ 80,00 por hora adicional)',
           'Opção de parcelamento em até 10x'
@@ -734,7 +734,7 @@ const CATALOG_ITEMS = [
         shortDesc:
           '¡Cataratas del Iguazú – Lado Brasileño, Parque de las Aves y Helicóptero! Traslado ida y vuelta y orientación local (sin guía). ¡No cobramos por persona!',
         highlights: [
-          'Tarifa cerrada del vehículo (no cobramos por persona): R$ 449,99 hasta 6 pasajeros | R$ 599,99 hasta 10 pasajeros',
+          'Tarifa cerrada del vehículo (no cobramos por persona): R$ 449,99 hasta 6 pasajeros | R$ 699,99 hasta 10 pasajeros',
           'Transporte privado para Cataratas BR, Parque de las Aves y Helicóptero con orientación local (sin guía)',
           'Aproximadamente 7 horas de paseo (pasadas las 7h, tarifa de R$ 80,00 por hora adicional)',
           'Opción de pago en hasta 10 cuotas'
@@ -749,7 +749,7 @@ const CATALOG_ITEMS = [
         shortDesc:
           'Iguazu Falls – Brazilian Side, Bird Park, and Helicopter! Round-trip transport and local orientation (without guide). No per-person charge!',
         highlights: [
-          'Flat vehicle rate (no per-person charge): R$ 449.99 up to 6 passengers | R$ 599.99 up to 10 passengers',
+          'Flat vehicle rate (no per-person charge): R$ 449.99 up to 6 passengers | R$ 699.99 up to 10 passengers',
           'Private transport for Brazilian Falls, Bird Park, and Helicopter with local orientation (no guide)',
           'Approx. 7 hours tour duration (after 7h, R$ 80.00 per additional hour)',
           'Up to 10x installment payment option'
@@ -885,7 +885,7 @@ const CATALOG_ITEMS = [
     country: 'ARGENTINA',
     countryFlag: '🇦🇷',
     priceCar: 700.0,
-    priceVan: 850.0,
+    priceVan: 1000.0,
     installments: true,
     image:
       'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80',
@@ -907,7 +907,7 @@ const CATALOG_ITEMS = [
           'Ingresso do parque NÃO incluso (60.000 pesos inteira + 2.000 pesos taxa turística; crianças até 5 anos não pagam)'
         ],
         notes:
-          'Valor fechado do veículo (R$ 700 até 6 pessoas | R$ 850 até 10 pessoas). Parcelamento em até 10x.'
+          'Valor fechado do veículo (R$ 700 até 6 pessoas | R$ 1.000 até 10 pessoas). Parcelamento em até 10x.'
       },
       ES: {
         tag: 'COMBO 8H · HASTA 10X',
@@ -922,7 +922,7 @@ const CATALOG_ITEMS = [
           'Entrada al parque NO incluida (60.000 pesos general + 2.000 pesos tasa turística; niños hasta 5 años gratis)'
         ],
         notes:
-          'Tarifa cerrada del vehículo (R$ 700 hasta 6 personas | R$ 850 hasta 10 personas). Pago en hasta 10 cuotas.'
+          'Tarifa cerrada del vehículo (R$ 700 hasta 6 personas | R$ 1.000 hasta 10 personas). Pago en hasta 10 cuotas.'
       },
       EN: {
         tag: '8H COMBO · UP TO 10X',
@@ -937,7 +937,7 @@ const CATALOG_ITEMS = [
           'Park admission NOT included (60,000 ARS general + 2,000 ARS tourist tax; children up to 5 free)'
         ],
         notes:
-          'Flat vehicle rate (R$ 700 up to 6 people | R$ 850 up to 10 people). Up to 10x installments.'
+          'Flat vehicle rate (R$ 700 up to 6 people | R$ 1,000 up to 10 people). Up to 10x installments.'
       }
     }
   },
@@ -2177,8 +2177,8 @@ export default function App() {
 
   const formatBRL = (value) =>
     lang === 'EN'
-      ? `R$ ${value.toFixed(2)}`
-      : `R$ ${value.toFixed(2).replace('.', ',')}`;
+      ? `R$ ${value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+      : `R$ ${value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   // Gerenciamento do Carrinho com preços reais e localização dinâmica
   const addToCart = (item, vehicleType = 'car') => {
