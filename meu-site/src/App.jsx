@@ -56,7 +56,47 @@ function InstagramIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export default function App() {
+class SafeBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error, info) {
+    console.error('Erro capturado na aplicação:', error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen bg-[#FAF7F2] text-[#162847] flex flex-col items-center justify-center p-6 text-center">
+          <h2 className="font-display text-2xl font-bold uppercase mb-2">
+            Ops! Algo interrompeu a exibição
+          </h2>
+          <p className="text-sm text-stone-600 max-w-md mb-5">
+            Clique abaixo para recarregar a página e continuar montando seu
+            roteiro.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="px-5 py-2.5 rounded-full bg-[#0D5C46] text-white text-xs font-extrabold uppercase cursor-pointer"
+          >
+            Recarregar página
+          </button>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
+function AppContent() {
   const [activeCategory, setActiveCategory] = useState('passeios');
   const [countryFilter, setCountryFilter] = useState('TODOS');
   const [searchQuery, setSearchQuery] = useState('');
@@ -104,20 +144,20 @@ export default function App() {
   }, []);
 
   const triggerToast = (msg) => {
-    setToastMsg(msg);
+    setToastMsg(String(msg || ''));
     setTimeout(() => setToastMsg(''), 3200);
   };
 
   const getLocalizedTour = (item) => {
-    const loc = item.i18n[lang] || item.i18n.PT;
+    const loc = (item.i18n && (item.i18n[lang] || item.i18n.PT)) || {};
     return {
       ...item,
-      tag: loc.tag,
-      title: loc.title,
-      duration: loc.duration,
-      shortDesc: loc.shortDesc,
-      highlights: loc.highlights,
-      notes: loc.notes,
+      tag: loc.tag || '',
+      title: loc.title || '',
+      duration: loc.duration || '',
+      shortDesc: loc.shortDesc || '',
+      highlights: Array.isArray(loc.highlights) ? loc.highlights : [],
+      notes: loc.notes || '',
       countryLabel: t.catalog.countries[item.country] || item.country,
       docWarningText: item.docWarning
         ? item.docWarning[lang] || item.docWarning.PT
@@ -129,7 +169,7 @@ export default function App() {
     if (!selectedTourId) return null;
     const raw = CATALOG_ITEMS.find((item) => item.id === selectedTourId);
     return raw ? getLocalizedTour(raw) : null;
-  }, [selectedTourId, lang]);
+  }, [selectedTourId, lang, t]);
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -139,16 +179,16 @@ export default function App() {
         countryFilter === 'TODOS' || item.country === countryFilter;
       if (!q) return matchCat && matchCountry;
 
-      const locActive = item.i18n[lang] || item.i18n.PT;
-      const locPt = item.i18n.PT;
+      const locActive = (item.i18n && (item.i18n[lang] || item.i18n.PT)) || {};
+      const locPt = (item.i18n && item.i18n.PT) || {};
       const matchSearch =
-        locActive.title.toLowerCase().includes(q) ||
-        locActive.shortDesc.toLowerCase().includes(q) ||
-        locPt.title.toLowerCase().includes(q) ||
-        locPt.shortDesc.toLowerCase().includes(q);
+        (locActive.title || '').toLowerCase().includes(q) ||
+        (locActive.shortDesc || '').toLowerCase().includes(q) ||
+        (locPt.title || '').toLowerCase().includes(q) ||
+        (locPt.shortDesc || '').toLowerCase().includes(q);
       return matchCat && matchCountry && matchSearch;
     }).map(getLocalizedTour);
-  }, [activeCategory, countryFilter, searchQuery, lang]);
+  }, [activeCategory, countryFilter, searchQuery, lang, t]);
 
   const openWhatsApp = (text) => {
     const url = `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(
@@ -178,18 +218,21 @@ export default function App() {
     }
   };
 
-  const formatBRL = (value) =>
-    lang === 'EN'
-      ? `R$ ${value.toLocaleString('en-US', {
+  const formatBRL = (value) => {
+    const num = Number(value) || 0;
+    return lang === 'EN'
+      ? `R$ ${num.toLocaleString('en-US', {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2
         })}`
-      : `R$ ${value.toLocaleString('pt-BR', {
+      : `R$ ${num.toLocaleString('pt-BR', {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2
         })}`;
+  };
 
   const addToCart = (item, vehicleType = 'car') => {
+    if (!item) return;
     const locItem = item.i18n ? getLocalizedTour(item) : item;
     const cartKey = `${item.id}-${vehicleType}`;
 
@@ -212,11 +255,14 @@ export default function App() {
       ];
     });
 
-    triggerToast(t.addedToCartToast(locItem.title));
+    triggerToast(t.addedToCartToast(locItem.title || item.title || 'Item'));
   };
 
   const addTicketToCart = (attraction, option) => {
-    const cartKey = `ticket-${attraction.id}-${option.id}`;
+    if (!attraction || !option) return;
+    const safeOptionId = option.id || 'default';
+    const cartKey = `ticket-${attraction.id}-${safeOptionId}`;
+
     setCart((prev) => {
       const existing = prev.find((c) => c.cartKey === cartKey);
       if (existing) {
@@ -230,13 +276,17 @@ export default function App() {
           cartKey,
           kind: 'ticket',
           attractionId: attraction.id,
-          optionId: option.id,
+          optionId: safeOptionId,
           qty: 1
         }
       ];
     });
 
-    triggerToast(t.addedToCartToast(`${attraction.title} (${option.label})`));
+    const optLabel = option.label || option.display || '';
+    const displayLabel = optLabel
+      ? `${attraction.title} (${optLabel})`
+      : attraction.title;
+    triggerToast(t.addedToCartToast(displayLabel));
   };
 
   const updateCartQty = (cartKey, delta) => {
@@ -261,16 +311,31 @@ export default function App() {
             (a) => a.id === entry.attractionId
           );
           if (!attr) return null;
-          const loc = attr.i18n[lang] || attr.i18n.PT;
+          const loc = (attr.i18n && (attr.i18n[lang] || attr.i18n.PT)) || {};
+          const availableOptions = Array.isArray(loc.options)
+            ? loc.options
+            : Array.isArray(attr.options)
+            ? attr.options
+            : [];
           const opt =
-            loc.options.find((o) => o.id === entry.optionId) || loc.options[0];
+            availableOptions.find((o) => o && o.id === entry.optionId) ||
+            availableOptions[0] || {
+              label: loc.priceCaption || attr.priceCaption || attr.title,
+              display:
+                loc.priceDisplay ||
+                attr.priceDisplay ||
+                t.catalog.consultPrice,
+              brlPrice: 0,
+              consult: Boolean(attr.consultPrice || attr.seasonalRate)
+            };
+
           return {
             ...entry,
             title: attr.title,
             countryLabel: t.catalog.countries[attr.country] || attr.country,
-            vehicleLabel: opt.label,
-            price: opt.brlPrice || 0,
-            priceDisplayOverride: opt.display,
+            vehicleLabel: opt.label || opt.display || attr.title,
+            price: Number(opt.brlPrice) || 0,
+            priceDisplayOverride: opt.display || '',
             isConsult: Boolean(opt.consult)
           };
         }
@@ -453,7 +518,10 @@ export default function App() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
-          <a href="#topo" className="flex items-center gap-3 group focus:outline-none">
+          <a
+            href="#topo"
+            className="flex items-center gap-3 group focus:outline-none"
+          >
             <div className="group-hover:scale-105 transition-transform">
               <BrandLogo
                 sizeClass="w-11 h-11 sm:w-12 sm:h-12"
@@ -677,7 +745,10 @@ export default function App() {
       </section>
 
       {/* CATÁLOGO / INGRESSOS */}
-      <section id="catalogo" className="w-full py-16 sm:py-20 bg-topo-pattern relative">
+      <section
+        id="catalogo"
+        className="w-full py-16 sm:py-20 bg-topo-pattern relative"
+      >
         {activeCategory === 'ingressos' ? (
           <TicketsSection
             t={t}
@@ -739,7 +810,9 @@ export default function App() {
 
             {filteredItems.length === 0 ? (
               <div className="bg-white rounded-2xl p-10 text-center border border-stone-200">
-                <p className="text-stone-600 font-medium">{t.catalog.emptyText}</p>
+                <p className="text-stone-600 font-medium">
+                  {t.catalog.emptyText}
+                </p>
                 <button
                   onClick={() => {
                     setCountryFilter('TODOS');
@@ -755,7 +828,9 @@ export default function App() {
                 {filteredItems.map((item) => {
                   const selectedType = cardVehicles[item.id] || 'car';
                   const hasVanPrice =
-                    !item.perPerson && !item.consultPrice && item.priceVan !== null;
+                    !item.perPerson &&
+                    !item.consultPrice &&
+                    item.priceVan !== null;
                   const activePrice =
                     selectedType === 'van' && hasVanPrice
                       ? item.priceVan
@@ -1207,7 +1282,9 @@ export default function App() {
                 </div>
                 <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
                   <span className="text-stone-600">
-                    {t.fleet.estimatedSplit(formatBRL(currentVehicle.basePrice))}
+                    {t.fleet.estimatedSplit(
+                      formatBRL(currentVehicle.basePrice)
+                    )}
                   </span>
                   <span className="font-extrabold text-[#162847] text-sm">
                     {formatBRL(currentVehicle.basePrice / groupSize)}
@@ -1254,9 +1331,7 @@ export default function App() {
             </button>
 
             <button
-              onClick={() =>
-                handleShare(BRAND_CONFIG.name, t.shareCardText)
-              }
+              onClick={() => handleShare(BRAND_CONFIG.name, t.shareCardText)}
               className="px-6 py-3.5 rounded-full bg-white hover:bg-stone-50 border border-stone-300 text-[#162847] text-xs sm:text-sm font-extrabold tracking-wider uppercase inline-flex items-center gap-2 transition cursor-pointer"
             >
               <Share2 className="w-4 h-4" />
@@ -1280,7 +1355,10 @@ export default function App() {
             <div className="inline-flex flex-wrap items-center justify-center gap-2 mt-3 bg-white px-4 py-2 rounded-full border border-stone-200/80 shadow-2xs">
               <div className="flex items-center gap-0.5 text-[#F59331]">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-[#F59331] text-[#F59331]" />
+                  <Star
+                    key={i}
+                    className="w-4 h-4 fill-[#F59331] text-[#F59331]"
+                  />
                 ))}
               </div>
               <span className="text-sm font-extrabold text-[#162847]">
@@ -1772,5 +1850,13 @@ export default function App() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <SafeBoundary>
+      <AppContent />
+    </SafeBoundary>
   );
 }

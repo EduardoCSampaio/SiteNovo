@@ -11,6 +11,7 @@ import { TICKET_ATTRACTIONS } from '../data/tickets';
 
 export default function TicketsSection({
   t,
+  lang = 'PT',
   brandName,
   onShare,
   onAddTicketToCart,
@@ -31,16 +32,88 @@ export default function TicketsSection({
     return countryOrder
       .filter((c) => ticketCountryFilter === 'TODOS' || ticketCountryFilter === c)
       .map((countryKey) => {
-        const items = TICKET_ATTRACTIONS.filter((attr) => {
-          if (attr.country !== countryKey) return false;
-          if (!q) return true;
-          return (
-            attr.title.toLowerCase().includes(q) ||
-            (attr.subtitle && attr.subtitle.toLowerCase().includes(q)) ||
-            (attr.priceCaption && attr.priceCaption.toLowerCase().includes(q)) ||
-            attr.options.some((opt) => opt.label.toLowerCase().includes(q))
-          );
-        });
+        const items = (TICKET_ATTRACTIONS || [])
+          .filter((attr) => {
+            if (!attr || attr.country !== countryKey) return false;
+            const locActive =
+              (attr.i18n && (attr.i18n[lang] || attr.i18n.PT)) || {};
+            const locPt = (attr.i18n && attr.i18n.PT) || {};
+            const optsActive = Array.isArray(locActive.options)
+              ? locActive.options
+              : Array.isArray(attr.options)
+              ? attr.options
+              : [];
+            const optsPt = Array.isArray(locPt.options)
+              ? locPt.options
+              : Array.isArray(attr.options)
+              ? attr.options
+              : [];
+
+            if (!q) return true;
+            const title = (attr.title || '').toLowerCase();
+            const subtitle = (
+              locActive.subtitle ||
+              attr.subtitle ||
+              ''
+            ).toLowerCase();
+            const caption = (
+              locActive.priceCaption ||
+              attr.priceCaption ||
+              ''
+            ).toLowerCase();
+
+            return (
+              title.includes(q) ||
+              subtitle.includes(q) ||
+              caption.includes(q) ||
+              optsActive.some((opt) =>
+                (opt?.label || '').toLowerCase().includes(q)
+              ) ||
+              optsPt.some((opt) =>
+                (opt?.label || '').toLowerCase().includes(q)
+              )
+            );
+          })
+          .map((attr) => {
+            const loc =
+              (attr.i18n && (attr.i18n[lang] || attr.i18n.PT)) || {};
+            const rawOptions = Array.isArray(loc.options)
+              ? loc.options
+              : Array.isArray(attr.options)
+              ? attr.options
+              : [];
+
+            const safeOptions =
+              rawOptions.length > 0
+                ? rawOptions
+                : [
+                    {
+                      id: 'default',
+                      label:
+                        loc.priceCaption || attr.priceCaption || attr.title,
+                      display:
+                        loc.priceDisplay ||
+                        attr.priceDisplay ||
+                        t.tickets.consultLabel,
+                      brlPrice: 0,
+                      consult: Boolean(
+                        attr.consultPrice || attr.seasonalRate
+                      )
+                    }
+                  ];
+
+            return {
+              ...attr,
+              subtitle: loc.subtitle ?? attr.subtitle ?? '',
+              priceCaption: loc.priceCaption ?? attr.priceCaption ?? '',
+              priceDisplay: loc.priceDisplay ?? attr.priceDisplay ?? '',
+              oldPriceDisplay:
+                loc.oldPriceDisplay ?? attr.oldPriceDisplay ?? '',
+              approxBrlDisplay:
+                loc.approxBrlDisplay ?? attr.approxBrlDisplay ?? '',
+              options: safeOptions
+            };
+          });
 
         return {
           countryKey,
@@ -49,7 +122,7 @@ export default function TicketsSection({
         };
       })
       .filter((group) => group.items.length > 0);
-  }, [ticketCountryFilter, ticketSearchQuery, t]);
+  }, [ticketCountryFilter, ticketSearchQuery, lang, t]);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -241,7 +314,9 @@ export default function TicketsSection({
                               onShare(
                                 `${attr.title} - ${brandName}`,
                                 `${attr.title} ${
-                                  attr.priceDisplay ? `(${attr.priceDisplay})` : ''
+                                  attr.priceDisplay
+                                    ? `(${attr.priceDisplay})`
+                                    : ''
                                 } · ${brandName}`
                               )
                             }
@@ -274,51 +349,68 @@ export default function TicketsSection({
                             <p className="text-[11px] font-semibold text-stone-500">
                               {t.tickets.selectOptionHint}
                             </p>
-                            {attr.options.map((opt) => (
-                              <div
-                                key={opt.id}
-                                className="p-2.5 rounded-xl bg-[#FAF7F2] border border-stone-200/80 flex items-center justify-between gap-2"
-                              >
-                                <div className="min-w-0">
-                                  <p className="text-xs font-bold text-[#162847] leading-snug">
-                                    {opt.label}
-                                  </p>
-                                  <p className="text-xs font-extrabold text-[#B45309] mt-0.5">
-                                    {opt.display}
-                                  </p>
-                                </div>
+                            {attr.options.map((opt, optIdx) => {
+                              const optId = opt?.id || `opt-${optIdx}`;
+                              const optLabel =
+                                opt?.label || opt?.display || attr.title;
+                              const optDisplay =
+                                opt?.display || t.tickets.consultLabel;
 
-                                <div className="flex items-center gap-1.5 shrink-0">
-                                  {opt.consult ? (
-                                    <button
-                                      type="button"
-                                      onClick={() =>
-                                        onOpenWhatsApp(
-                                          t.whatsapp.ticketQuote(
-                                            attr.title,
-                                            opt.label,
-                                            opt.display
+                              return (
+                                <div
+                                  key={optId}
+                                  className="p-2.5 rounded-xl bg-[#FAF7F2] border border-stone-200/80 flex items-center justify-between gap-2"
+                                >
+                                  <div className="min-w-0">
+                                    <p className="text-xs font-bold text-[#162847] leading-snug">
+                                      {optLabel}
+                                    </p>
+                                    <p className="text-xs font-extrabold text-[#B45309] mt-0.5">
+                                      {optDisplay}
+                                    </p>
+                                  </div>
+
+                                  <div className="flex items-center gap-1.5 shrink-0">
+                                    {opt?.consult ? (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          onOpenWhatsApp(
+                                            t.whatsapp.ticketQuote(
+                                              attr.title,
+                                              optLabel,
+                                              optDisplay
+                                            )
                                           )
-                                        )
-                                      }
-                                      className="px-3 py-1.5 rounded-full bg-[#F59331] hover:bg-[#E07E1E] text-white text-[11px] font-extrabold inline-flex items-center gap-1 cursor-pointer"
-                                    >
-                                      <MessageCircle className="w-3 h-3" />
-                                      {t.tickets.quoteWhatsappBtn}
-                                    </button>
-                                  ) : (
-                                    <button
-                                      type="button"
-                                      onClick={() => onAddTicketToCart(attr, opt)}
-                                      className="px-3 py-1.5 rounded-full bg-[#0D5C46] hover:bg-[#094433] text-white text-[11px] font-extrabold inline-flex items-center gap-1 cursor-pointer"
-                                    >
-                                      <Plus className="w-3 h-3" />
-                                      {t.tickets.addOptionBtn}
-                                    </button>
-                                  )}
+                                        }
+                                        className="px-3 py-1.5 rounded-full bg-[#F59331] hover:bg-[#E07E1E] text-white text-[11px] font-extrabold inline-flex items-center gap-1 cursor-pointer"
+                                      >
+                                        <MessageCircle className="w-3 h-3" />
+                                        {t.tickets.quoteWhatsappBtn}
+                                      </button>
+                                    ) : (
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          if (typeof onAddTicketToCart === 'function') {
+                                            onAddTicketToCart(attr, {
+                                              ...opt,
+                                              id: optId,
+                                              label: optLabel,
+                                              display: optDisplay
+                                            });
+                                          }
+                                        }}
+                                        className="px-3 py-1.5 rounded-full bg-[#0D5C46] hover:bg-[#094433] text-white text-[11px] font-extrabold inline-flex items-center gap-1 cursor-pointer"
+                                      >
+                                        <Plus className="w-3 h-3" />
+                                        {t.tickets.addOptionBtn}
+                                      </button>
+                                    )}
+                                  </div>
                                 </div>
-                              </div>
-                            ))}
+                              );
+                            })}
                           </div>
                         )}
                       </div>
