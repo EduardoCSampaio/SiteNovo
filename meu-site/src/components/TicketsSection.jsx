@@ -11,7 +11,6 @@ import { TICKET_ATTRACTIONS } from '../data/tickets';
 
 export default function TicketsSection({
   t,
-  lang,
   brandName,
   onShare,
   onAddTicketToCart,
@@ -35,23 +34,12 @@ export default function TicketsSection({
         const items = TICKET_ATTRACTIONS.filter((attr) => {
           if (attr.country !== countryKey) return false;
           if (!q) return true;
-          const locActive = attr.i18n[lang] || attr.i18n.PT;
-          const locPt = attr.i18n.PT;
           return (
             attr.title.toLowerCase().includes(q) ||
-            (locActive.subtitle && locActive.subtitle.toLowerCase().includes(q)) ||
-            (locActive.priceCaption && locActive.priceCaption.toLowerCase().includes(q)) ||
-            locActive.options.some((opt) => opt.label.toLowerCase().includes(q)) ||
-            locPt.options.some((opt) => opt.label.toLowerCase().includes(q))
+            (attr.subtitle && attr.subtitle.toLowerCase().includes(q)) ||
+            (attr.priceCaption && attr.priceCaption.toLowerCase().includes(q)) ||
+            attr.options.some((opt) => opt.label.toLowerCase().includes(q))
           );
-        }).map((attr) => {
-          const loc = attr.i18n[lang] || attr.i18n.PT;
-          return {
-            ...attr,
-            subtitle: loc.subtitle,
-            priceCaption: loc.priceCaption,
-            options: loc.options
-          };
         });
 
         return {
@@ -61,10 +49,11 @@ export default function TicketsSection({
         };
       })
       .filter((group) => group.items.length > 0);
-  }, [ticketCountryFilter, ticketSearchQuery, lang, t]);
+  }, [ticketCountryFilter, ticketSearchQuery, t]);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      {/* Cabeçalho */}
       <div className="mb-6">
         <h2 className="text-2xl sm:text-4xl font-extrabold text-[#162847] tracking-tight">
           {t.tickets.title}
@@ -88,6 +77,7 @@ export default function TicketsSection({
         <p className="text-xs text-stone-500 mt-3">{t.tickets.fxNote}</p>
       </div>
 
+      {/* Campo de busca */}
       <div className="mb-4">
         <label
           htmlFor="ticket-search-input"
@@ -119,6 +109,7 @@ export default function TicketsSection({
         </div>
       </div>
 
+      {/* Filtros por país */}
       <div className="flex flex-wrap items-center gap-2 mb-8">
         {[
           { key: 'TODOS', label: t.tickets.filterAll },
@@ -144,6 +135,7 @@ export default function TicketsSection({
         })}
       </div>
 
+      {/* Listagem agrupada por país */}
       {groupedTickets.length === 0 ? (
         <div className="bg-white rounded-2xl p-10 text-center border border-stone-200">
           <p className="text-stone-600 font-medium">{t.tickets.emptyText}</p>
@@ -179,6 +171,7 @@ export default function TicketsSection({
                       key={attr.id}
                       className="bg-white rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs hover:shadow-md transition-all flex flex-col"
                     >
+                      {/* Foto + Título */}
                       <div className="relative h-40 overflow-hidden bg-[#0E2439]">
                         <img
                           src={attr.image}
@@ -198,6 +191,7 @@ export default function TicketsSection({
                         </div>
                       </div>
 
+                      {/* Preço, Compartilhar e Expansão */}
                       <div className="p-4 flex flex-col gap-3">
                         <div className="flex items-center justify-between gap-2">
                           <div className="min-w-0">
@@ -219,8 +213,11 @@ export default function TicketsSection({
                                     {attr.priceDisplay}
                                   </span>
                                   {attr.oldPriceDisplay && (
-                                    <span className="text-xs text-stone-400 line-through">
-                                      {t.tickets.ofPrice} {attr.oldPriceDisplay}
+                                    <span className="text-xs text-stone-400">
+                                      {t.tickets.ofPrice}{' '}
+                                      <span className="line-through">
+                                        {attr.oldPriceDisplay}
+                                      </span>
                                     </span>
                                   )}
                                   {attr.approxBrlDisplay && (
