@@ -560,7 +560,6 @@ export const UI_TRANSLATIONS = {
       vanUpTo10Label: 'VAN UP TO 10 PASSENGERS',
       carUpTo6Label: 'CAR UP TO 6 PASSENGERS',
       seats6or10: '6 or 10 seats',
-      noPer-personCharge: 'no per-person charge',
       noPerPersonCharge: 'no per-person charge',
       ticketIncluded: 'ticket included',
       parkHoursShort: '9 AM to 4 PM',
