@@ -1,62 +1,58 @@
-import { ARGENTINA_DOC_WARNING } from '../config/brand';
-
 export const CATALOG_ITEMS = [
   {
     id: 'cataratas-brasileiras',
-    categories: ['passeios', 'transfers'],
+    categories: ['passeios'],
     country: 'BRASIL',
     countryFlag: '🇧🇷',
-    priceCar: 449.99,
-    priceVan: 699.99,
-    installments: true,
     image:
-      'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80',
     fallbackImages: [
-      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80'
+      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80'
     ],
+    originalPriceCar: 699.99,
+    priceCar: 449.99,
+    priceVan: null,
+    perPerson: false,
+    consultPrice: false,
     i18n: {
       PT: {
-        tag: 'COMBO · ATÉ 10X',
-        title: 'CATARATAS BRASILEIRAS, PARQUE DAS AVES E HELICÓPTERO',
-        duration: 'Aprox. 7 horas (hora adicional R$ 80,00)',
+        tag: 'MAIS PEDIDO',
+        title: 'Cataratas Brasileiras',
+        duration: 'Aprox. 4h a 5h',
         shortDesc:
-          'Cataratas do Iguaçu – Lado Brasileiro, Parque das Aves e Helicóptero! Transporte ida e volta e orientação local (sem guia). Não cobramos por pessoa!',
+          'Uma das 7 maravilhas da natureza, com vistas panorâmicas inesquecíveis das quedas pelo Parque Nacional do Iguaçu.',
         highlights: [
-          'Valor fechado do veículo (não cobramos por pessoa): R$ 449,99 até 6 passageiros | R$ 699,99 até 10 passageiros',
-          'Transporte privativo para Cataratas BR, Parque das Aves e Helicóptero com orientação local (sem guia)',
-          'Aproximadamente 7 horas de passeio (após 7h, taxa de R$ 80,00 por hora adicional)',
-          'Opção de parcelamento em até 10x'
+          'Transporte privativo ida e volta do seu hotel em Foz do Iguaçu',
+          'Horário flexível no ritmo do seu grupo',
+          'Valor fechado por veículo (até 6 passageiros na Spin)'
         ],
-        notes: 'Ingressos e despesas pessoais não inclusos. Parcelamento em até 10x.'
+        notes: 'Ingressos do Parque Nacional não inclusos.'
       },
       ES: {
-        tag: 'COMBO · HASTA 10X',
-        title: 'CATARATAS BRASILEÑAS, PARQUE DE LAS AVES Y HELICÓPTERO',
-        duration: 'Aprox. 7 horas (hora adicional R$ 80,00)',
+        tag: 'MÁS PEDIDO',
+        title: 'Cataratas Brasileñas',
+        duration: 'Aprox. 4h a 5h',
         shortDesc:
-          '¡Cataratas del Iguazú – Lado Brasileño, Parque de las Aves y Helicóptero! Traslado ida y vuelta y orientación local (sin guía). ¡No cobramos por persona!',
+          'Una de las 7 maravillas de la naturaleza, con vistas panorámicas inolvidables desde el Parque Nacional do Iguaçu.',
         highlights: [
-          'Tarifa cerrada del vehículo (no cobramos por persona): R$ 449,99 hasta 6 pasajeros | R$ 699,99 hasta 10 pasajeros',
-          'Transporte privado para Cataratas BR, Parque de las Aves y Helicóptero con orientación local (sin guía)',
-          'Aproximadamente 7 horas de paseo (pasadas las 7h, tarifa de R$ 80,00 por hora adicional)',
-          'Opción de pago en hasta 10 cuotas'
+          'Transporte privado ida y vuelta desde tu hotel en Foz do Iguaçu',
+          'Horario flexible al ritmo de tu grupo',
+          'Tarifa cerrada por vehículo (hasta 6 pasajeros en Spin)'
         ],
-        notes: 'Entradas y gastos personales no incluidos. Pago en hasta 10 cuotas.'
+        notes: 'Entradas al Parque Nacional no incluidas.'
       },
       EN: {
-        tag: 'COMBO · UP TO 10X',
-        title: 'BRAZILIAN FALLS, BIRD PARK & HELICOPTER',
-        duration: 'Approx. 7 hours (extra hour R$ 80.00)',
+        tag: 'MOST POPULAR',
+        title: 'Brazilian Iguazu Falls',
+        duration: 'Approx. 4h to 5h',
         shortDesc:
-          'Iguazu Falls – Brazilian Side, Bird Park, and Helicopter! Round-trip transport and local orientation (without guide). No per-person charge!',
+          'One of the 7 Wonders of Nature, offering sweeping panoramic views of the waterfalls inside Iguaçu National Park.',
         highlights: [
-          'Flat vehicle rate (no per-person charge): R$ 449.99 up to 6 passengers | R$ 699.99 up to 10 passengers',
-          'Private transport for Brazilian Falls, Bird Park, and Helicopter with local orientation (no guide)',
-          'Approx. 7 hours tour duration (after 7h, R$ 80.00 per additional hour)',
-          'Up to 10x installment payment option'
+          'Round-trip private transfer from your hotel in Foz do Iguaçu',
+          'Flexible schedule at your group’s pace',
+          'Flat rate per vehicle (up to 6 passengers in Spin)'
         ],
-        notes:
-          'Admission tickets and personal expenses not included. Up to 10x installments.'
+        notes: 'National Park admission tickets not included.'
       }
     }
   },
@@ -65,59 +61,55 @@ export const CATALOG_ITEMS = [
     categories: ['passeios'],
     country: 'BRASIL',
     countryFlag: '🇧🇷',
+    image:
+      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80'
+    ],
+    originalPriceCar: null,
     priceCar: 500.0,
     priceVan: null,
-    installments: true,
-    image:
-      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80',
-    fallbackImages: [
-      'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80'
-    ],
+    perPerson: false,
+    consultPrice: false,
     i18n: {
       PT: {
-        tag: 'COM GUIA · ENTRADA PRIVATIVA',
-        title: 'CATARATAS BRASILEIRA COM GUIA',
-        duration: 'Horário a combinar · Até 6 passageiros',
+        tag: 'COM GUIA',
+        title: 'Cataratas Brasileira com Guia',
+        duration: 'Aprox. 4h a 5h',
         shortDesc:
-          'Transporte guiado nas Cataratas Brasileiras com entrada privativa com veículo, sem a necessidade de utilizar o ônibus interno do parque!',
+          'Passeio privativo pelas Cataratas do Iguaçu (lado brasileiro) com acompanhamento de guia credenciado para até 6 passageiros.',
         highlights: [
-          'Preço fechado de R$ 500,00 para até 6 passageiros (não cobramos por pessoa)',
-          'Transporte Guiado acompanhado por guia credenciado',
-          'Entrada privativa com veículo dentro do parque, sem a necessidade de fila/ônibus do parque',
-          'Conforto total porta a porta a partir do seu hotel ou Airbnb'
+          'Transporte privativo + acompanhamento de guia especializado',
+          'Preço fechado para até 6 passageiros',
+          'Busca e retorno no hotel em Foz do Iguaçu'
         ],
-        notes:
-          'Ingressos do parque não inclusos. Para grupos maiores (van), consulte pelo WhatsApp.'
+        notes: 'Ingressos do parque não inclusos.'
       },
       ES: {
-        tag: 'CON GUÍA · ENTRADA PRIVADA',
-        title: 'CATARATAS BRASILEÑAS CON GUÍA',
-        duration: 'Horario a convenir · Hasta 6 pasajeros',
+        tag: 'CON GUÍA',
+        title: 'Cataratas Brasileñas con Guía',
+        duration: 'Aprox. 4h a 5h',
         shortDesc:
-          '¡Transporte guiado en las Cataratas Brasileñas con entrada privada en vehículo, sin necesidad de usar el autobús interno del parque!',
+          'Paseo privado por las Cataratas del Iguazú (lado brasileño) con acompañamiento de guía habilitado para hasta 6 pasajeros.',
         highlights: [
-          'Tarifa cerrada de R$ 500,00 para hasta 6 pasajeros (no cobramos por persona)',
-          'Transporte Guiado acompañado por guía acreditado',
-          'Entrada privada con vehículo dentro del parque, sin necesidad del autobús interno',
-          'Comodidad total puerta a puerta desde tu hotel o Airbnb'
+          'Transporte privado + acompañamiento de guía especializado',
+          'Tarifa cerrada para hasta 6 pasajeros',
+          'Recogida y regreso en hotel de Foz do Iguaçu'
         ],
-        notes:
-          'Entradas al parque no incluidas. Para grupos más grandes (van), consulta por WhatsApp.'
+        notes: 'Entradas al parque no incluidas.'
       },
       EN: {
-        tag: 'GUIDED · PRIVATE PARK ACCESS',
-        title: 'BRAZILIAN FALLS WITH GUIDE',
-        duration: 'Flexible schedule · Up to 6 passengers',
+        tag: 'GUIDED TOUR',
+        title: 'Brazilian Falls with Guide',
+        duration: 'Approx. 4h to 5h',
         shortDesc:
-          'Guided tour at the Brazilian Falls featuring private vehicle entry inside the park — no need to wait for or ride the park shuttle buses!',
+          'Private tour of the Brazilian side of Iguazu Falls accompanied by a licensed tour guide for up to 6 passengers.',
         highlights: [
-          'Flat rate of R$ 500.00 for up to 6 passengers (no per-person charge)',
-          'Guided Transport accompanied by a licensed tour guide',
-          'Private vehicle entry inside the park without needing the park buses',
-          'Door-to-door comfort from your hotel or Airbnb'
+          'Private vehicle + licensed tour guide',
+          'Flat rate for up to 6 passengers',
+          'Door-to-door pickup and drop-off in Foz do Iguaçu'
         ],
-        notes:
-          'Park admission tickets not included. For larger groups (van), contact us on WhatsApp.'
+        notes: 'Park tickets not included.'
       }
     }
   },
@@ -126,119 +118,583 @@ export const CATALOG_ITEMS = [
     categories: ['passeios'],
     country: 'ARGENTINA',
     countryFlag: '🇦🇷',
-    priceCar: 600.0,
-    priceVan: 800.0,
-    installments: true,
     image:
-      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1200&q=80',
     fallbackImages: [
-      'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80'
+      'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80'
     ],
-    docWarning: ARGENTINA_DOC_WARNING,
+    originalPriceCar: 900.0,
+    priceCar: 600.0,
+    priceVan: null,
+    perPerson: false,
+    consultPrice: false,
+    docWarning: {
+      PT: 'Obrigatório documento físico original com foto dentro da validade (RG, Passaporte ou CNH). Menores de 18 anos sem ambos os pais precisam de autorização.',
+      ES: 'Obligatorio documento físico original con foto vigente (DNI/RG, Pasaporte o CNH). Menores de 18 años sin ambos padres requieren autorización.',
+      EN: 'Valid original physical photo ID required (RG/DNI, Passport, or valid CNH). Minors under 18 without both parents require authorization.'
+    },
     i18n: {
       PT: {
-        tag: 'COM GUIA · ATÉ 10X',
-        title: 'CATARATAS ARGENTINAS – VISTA DA GARGANTA DO DIABO',
-        duration: 'Aprox. 6 horas (hora adicional R$ 80,00)',
+        tag: 'LADO ARGENTINO',
+        title: 'Cataratas Argentinas',
+        duration: 'Dia inteiro (aprox. 7h a 8h)',
         shortDesc:
-          'Cataratas do Iguaçu – Lado Argentino com guia! Trilhas, passarelas e vista da Garganta do Diabo. Não cobramos por pessoa.',
+          'Vista impressionante da Garganta do Diabo e trilhas Superior e Inferior no Parque Nacional Iguazú.',
         highlights: [
-          'Valor fechado com guia: R$ 600,00 para até 6 passageiros | R$ 800,00 para até 10 passageiros (não cobramos por pessoa)',
-          'Transporte e apoio completo com guia durante o passeio e na aduana Brasil / Argentina',
-          'Aproximadamente 6 horas de passeio (após 6h, taxa de R$ 80,00 por hora adicional)',
-          'Ingresso do parque (60 mil pesos inteira; crianças até 5 anos não pagam) NÃO incluso'
+          'Transporte privativo com apoio nos trâmites de aduana',
+          'Tempo livre para percorrer os circuitos e o Trem Ecológico',
+          'Valor fechado por veículo (até 6 passageiros na Spin)'
         ],
-        notes: 'Ingressos não inclusos. Opção de parcelamento em até 10x.'
+        notes: 'Ingressos do Parque Nacional Iguazú não inclusos.'
       },
       ES: {
-        tag: 'CON GUÍA · HASTA 10X',
-        title: 'CATARATAS ARGENTINAS – VISTA DE LA GARGANTA DEL DIABLO',
-        duration: 'Aprox. 6 horas (hora adicional R$ 80,00)',
+        tag: 'LADO ARGENTINO',
+        title: 'Cataratas Argentinas',
+        duration: 'Día completo (aprox. 7h a 8h)',
         shortDesc:
-          '¡Cataratas del Iguazú – Lado Argentino con guía! Senderos, pasarelas y vista de la Garganta del Diablo. No cobramos por persona.',
+          'Vista impresionante de la Garganta del Diablo y circuitos Superior e Inferior en el Parque Nacional Iguazú.',
         highlights: [
-          'Tarifa cerrada con guía: R$ 600,00 hasta 6 pasajeros | R$ 800,00 hasta 10 pasajeros (no cobramos por persona)',
-          'Transporte y asistencia completa con guía durante el paseo y en la aduana Brasil / Argentina',
-          'Aproximadamente 6 horas de paseo (pasadas las 6h, tarifa de R$ 80,00 por hora adicional)',
-          'Entrada al parque (60 mil pesos general; niños hasta 5 años gratis) NO incluida'
+          'Transporte privado con asistencia en trámites de aduana',
+          'Tiempo libre para recorrer los senderos y el Tren Ecológico',
+          'Tarifa cerrada por vehículo (hasta 6 pasajeros en Spin)'
         ],
-        notes: 'Entradas no incluidas. Opción de pago en hasta 10 cuotas.'
+        notes: 'Entradas al Parque Nacional Iguazú no incluidas.'
       },
       EN: {
-        tag: 'WITH GUIDE · UP TO 10X',
-        title: 'ARGENTINE FALLS – DEVIL’S THROAT VIEWPOINT',
-        duration: 'Approx. 6 hours (extra hour R$ 80.00)',
+        tag: 'ARGENTINE SIDE',
+        title: 'Argentine Iguazu Falls',
+        duration: 'Full day (approx. 7h to 8h)',
         shortDesc:
-          'Iguazu Falls – Argentine Side with guide! Jungle trails, walkways, and Devil’s Throat viewpoint. No per-person charge.',
+          'Breathtaking view of the Devil’s Throat plus Upper and Lower trails inside Iguazú National Park.',
         highlights: [
-          'Flat rate with guide: R$ 600.00 up to 6 passengers | R$ 800.00 up to 10 passengers (no per-person charge)',
-          'Private transport and full support with guide during the tour and Brazil / Argentina customs',
-          'Approx. 6 hours tour duration (after 6h, R$ 80.00 per additional hour)',
-          'Park ticket (60,000 ARS general admission; children up to 5 enter free) NOT included'
+          'Private transfer with border-crossing assistance',
+          'Free time to explore the circuits and Ecological Train',
+          'Flat rate per vehicle (up to 6 passengers in Spin)'
         ],
-        notes: 'Park tickets not included. Up to 10x installments available.'
+        notes: 'Iguazú National Park admission tickets not included.'
       }
     }
   },
   {
-    id: 'transporte-cataratas-ar-jantar-comercio',
+    id: 'cataratas-argentina-jantar-comercio',
     categories: ['passeios', 'gastronomia'],
     country: 'ARGENTINA',
     countryFlag: '🇦🇷',
-    priceCar: 700.0,
-    priceVan: 1000.0,
-    installments: true,
     image:
-      'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
     fallbackImages: [
-      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80'
+      'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1200&q=80'
     ],
-    docWarning: ARGENTINA_DOC_WARNING,
+    originalPriceCar: 1000.0,
+    priceCar: 700.0,
+    priceVan: null,
+    perPerson: false,
+    consultPrice: false,
+    docWarning: {
+      PT: 'Obrigatório documento físico original com foto dentro da validade (RG, Passaporte ou CNH).',
+      ES: 'Obligatorio documento físico original con foto vigente (DNI/RG, Pasaporte o CNH).',
+      EN: 'Valid original physical photo ID required (RG/DNI, Passport, or valid CNH).'
+    },
     i18n: {
       PT: {
-        tag: 'COMBO 8H · ATÉ 10X',
-        title: 'TRANSPORTE CATARATAS ARGENTINA, JANTAR E COMÉRCIO',
-        duration: 'Aprox. 8 horas (hora adicional R$ 80,00)',
+        tag: 'COMBO ARGENTINA',
+        title: 'Transporte Cataratas Argentina, Jantar e Comércio',
+        duration: 'Dia inteiro + noite',
         shortDesc:
-          'Transporte privativo para Cataratas Argentinas + Jantar em Puerto Iguazú + Comércio (feirinha, vinhoteca ou mercado). Não cobramos por pessoa.',
+          'Passeio completo pelas Cataratas Argentinas com extensão para compras na Feirinha e jantar em Puerto Iguazú sem precisar voltar ao hotel antes.',
         highlights: [
-          'Transporte privativo completo: Cataratas Argentinas + Jantar em Puerto Iguazú + Comércio',
-          'Parada na tradicional Feirinha de Puerto Iguazú, vinhoteca ou mercado local',
-          'Duração aproximada de 8 horas (após 8h, taxa de R$ 80,00 por hora adicional)',
-          'Ingresso do parque NÃO incluso (60.000 pesos inteira + 2.000 pesos taxa turística; crianças até 5 anos não pagam)'
+          'Cataratas do lado argentino + parada no comércio/Feirinha + jantar',
+          'Conforto total sem deslocamentos extras de fronteira',
+          'Valor fechado por veículo (até 6 passageiros)'
         ],
-        notes:
-          'Valor fechado do veículo (R$ 700 até 6 pessoas | R$ 1.000 até 10 pessoas). Parcelamento em até 10x.'
+        notes: 'Ingressos, refeições e compras não inclusos.'
       },
       ES: {
-        tag: 'COMBO 8H · HASTA 10X',
-        title: 'TRASLADO CATARATAS ARGENTINA, CENA Y COMERCIO',
-        duration: 'Aprox. 8 horas (hora adicional R$ 80,00)',
+        tag: 'COMBO ARGENTINA',
+        title: 'Transporte Cataratas Argentina, Cena y Comercio',
+        duration: 'Día completo + noche',
         shortDesc:
-          'Transporte privado a Cataratas Argentinas + Cena en Puerto Iguazú + Comercio (feria local, vinoteca o mercado). No cobramos por persona.',
+          'Recorrido completo por las Cataratas Argentinas con extensión para compras en la Feirinha y cena en Puerto Iguazú.',
         highlights: [
-          'Transporte privado completo: Cataratas Argentinas + Cena en Puerto Iguazú + Comercio',
-          'Parada en la tradicional Feria de Puerto Iguazú, vinoteca o mercado local',
-          'Duración aproximada de 8 horas (pasadas las 8h, tarifa de R$ 80,00 por hora adicional)',
-          'Entrada al parque NO incluida (60.000 pesos general + 2.000 pesos tasa turística; niños hasta 5 años gratis)'
+          'Cataratas lado argentino + comercio/Feirinha + cena',
+          'Comodidad total sin cruces adicionales de frontera',
+          'Tarifa cerrada por vehículo (hasta 6 pasajeros)'
         ],
-        notes:
-          'Tarifa cerrada del vehículo (R$ 700 hasta 6 personas | R$ 1.000 hasta 10 personas). Pago en hasta 10 cuotas.'
+        notes: 'Entradas, comidas y compras no incluidas.'
       },
       EN: {
-        tag: '8H COMBO · UP TO 10X',
-        title: 'ARGENTINE FALLS, DINNER & SHOPPING TRANSFER',
-        duration: 'Approx. 8 hours (extra hour R$ 80.00)',
+        tag: 'ARGENTINA COMBO',
+        title: 'Argentine Falls, Dinner & Shopping Transfer',
+        duration: 'Full day + evening',
         shortDesc:
-          'Private transport to Argentine Falls + Dinner in Puerto Iguazú + Shopping (street market, wine shop, or local market). No per-person charge.',
+          'Full day at the Argentine Falls extended with local shopping at La Feirinha and dinner in Puerto Iguazú.',
         highlights: [
-          'Complete private transfer: Argentine Falls + Dinner in Puerto Iguazú + Shopping',
-          'Stop at the traditional Puerto Iguazú Market (Feirinha), wine shop, or local grocery',
-          'Approx. 8 hours duration (after 8h, R$ 80.00 per additional hour)',
-          'Park admission NOT included (60,000 ARS general + 2,000 ARS tourist tax; children up to 5 free)'
+          'Argentine Falls + Puerto Iguazú shopping + dinner stop',
+          'Door-to-door convenience without extra border trips',
+          'Flat rate per vehicle (up to 6 passengers)'
         ],
-        notes:
-          'Flat vehicle rate (R$ 700 up to 6 people | R$ 1,000 up to 10 people). Up to 10x installments.'
+        notes: 'Tickets, meals, and shopping not included.'
+      }
+    }
+  },
+  {
+    id: 'city-tour-foz',
+    categories: ['passeios'],
+    country: 'BRASIL',
+    countryFlag: '🇧🇷',
+    image:
+      'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1200&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80'
+    ],
+    originalPriceCar: null,
+    priceCar: 349.99,
+    priceVan: null,
+    perPerson: false,
+    consultPrice: false,
+    i18n: {
+      PT: {
+        tag: 'CULTURA & HISTÓRIA',
+        title: 'City Tour Foz do Iguaçu',
+        duration: 'Aprox. 4h',
+        shortDesc:
+          'Conheça os principais pontos culturais e históricos de Foz do Iguaçu, incluindo Templo Budista, Mesquita Omar Ibn Al-Khattab e pontos panorâmicos.',
+        highlights: [
+          'Roteiro privativo pelos cartões-postais da cidade',
+          'Paradas para fotos no seu ritmo',
+          'Valor fechado por veículo (até 6 passageiros)'
+        ],
+        notes: 'Consulte horários de abertura do Templo Budista e da Mesquita.'
+      },
+      ES: {
+        tag: 'CULTURA E HISTORIA',
+        title: 'City Tour Foz do Iguaçu',
+        duration: 'Aprox. 4h',
+        shortDesc:
+          'Conoce los principales puntos culturales e históricos de Foz do Iguaçu, incluyendo el Templo Budista y la Mezquita.',
+        highlights: [
+          'Recorrido privado por los puntos más emblemáticos',
+          'Paradas para fotos a tu ritmo',
+          'Tarifa cerrada por vehículo (hasta 6 pasajeros)'
+        ],
+        notes: 'Consulta horarios de apertura del Templo Budista y la Mezquita.'
+      },
+      EN: {
+        tag: 'CULTURE & HISTORY',
+        title: 'Foz do Iguaçu City Tour',
+        duration: 'Approx. 4h',
+        shortDesc:
+          'Discover the top cultural landmarks of Foz do Iguaçu, including the Buddhist Temple and Omar Ibn Al-Khattab Mosque.',
+        highlights: [
+          'Private city sightseeing tour',
+          'Photo stops at your own pace',
+          'Flat rate per vehicle (up to 6 passengers)'
+        ],
+        notes: 'Check opening hours for the Buddhist Temple and Mosque.'
+      }
+    }
+  },
+  {
+    id: 'city-tour-paraguai',
+    categories: ['passeios'],
+    country: 'PARAGUAI',
+    countryFlag: '🇵🇾',
+    image:
+      'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1200&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80'
+    ],
+    originalPriceCar: 550.0,
+    priceCar: 450.0,
+    priceVan: null,
+    perPerson: false,
+    consultPrice: false,
+    docWarning: {
+      PT: 'Leve documento físico original com foto (RG ou Passaporte). Verifique a cota de isenção alfandegária da Receita Federal.',
+      ES: 'Lleva documento físico original con foto (DNI/RG o Pasaporte). Verifica la franquicia aduanera vigente.',
+      EN: 'Bring valid original physical photo ID (Passport or Mercosur ID). Check customs duty-free allowance.'
+    },
+    i18n: {
+      PT: {
+        tag: 'COMPRAS & PASSEIO',
+        title: 'City Tour Paraguai',
+        duration: 'Aprox. 5h a 6h',
+        shortDesc:
+          'Traslado privativo para compras nas principais lojas de Ciudad del Este e pontos turísticos da região com total segurança.',
+        highlights: [
+          'Embarque e desembarque direto nas lojas escolhidas',
+          'Apoio para guardar suas compras no veículo com segurança',
+          'Valor fechado por veículo (até 6 passageiros)'
+        ],
+        notes: 'Horários de saída flexíveis pela manhã.'
+      },
+      ES: {
+        tag: 'COMPRAS Y PASEO',
+        title: 'City Tour Paraguay',
+        duration: 'Aprox. 5h a 6h',
+        shortDesc:
+          'Traslado privado para compras en las principales tiendas de Ciudad del Este y puntos turísticos con total seguridad.',
+        highlights: [
+          'Recogida y regreso directo en las tiendas elegidas',
+          'Resguardo seguro de tus compras en el vehículo',
+          'Tarifa cerrada por vehículo (hasta 6 pasajeros)'
+        ],
+        notes: 'Salidas flexibles por la mañana.'
+      },
+      EN: {
+        tag: 'SHOPPING & TOUR',
+        title: 'Paraguay City & Shopping Tour',
+        duration: 'Approx. 5h to 6h',
+        shortDesc:
+          'Private transfer for shopping in Ciudad del Este’s top stores and local landmarks with full safety and convenience.',
+        highlights: [
+          'Door-to-door drop-off at your chosen stores',
+          'Safe storage for your bags inside the vehicle',
+          'Flat rate per vehicle (up to 6 passengers)'
+        ],
+        notes: 'Flexible morning departure times.'
+      }
+    }
+  },
+  {
+    id: 'itaipu-panoramico',
+    categories: ['passeios'],
+    country: 'BRASIL',
+    countryFlag: '🇧🇷',
+    image:
+      'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80'
+    ],
+    originalPriceCar: 380.0,
+    priceCar: 250.0,
+    priceVan: null,
+    perPerson: false,
+    consultPrice: false,
+    i18n: {
+      PT: {
+        tag: 'ENGENHARIA',
+        title: 'Itaipu Binacional (Panorâmico)',
+        duration: 'Aprox. 3h',
+        shortDesc:
+          'Transporte privativo até a Usina Hidrelétrica de Itaipu para conhecer uma das maiores geradoras de energia limpa do mundo.',
+        highlights: [
+          'Transporte ida e volta com espera no centro de visitantes',
+          'Ideal para combinar com o Templo Budista',
+          'Valor fechado por veículo (até 6 passageiros)'
+        ],
+        notes: 'Ingresso do passeio interno da Itaipu não incluso.'
+      },
+      ES: {
+        tag: 'INGENIERÍA',
+        title: 'Itaipú Binacional (Panorámico)',
+        duration: 'Aprox. 3h',
+        shortDesc:
+          'Transporte privado hasta la Represa Hidroeléctrica de Itaipú, una de las mayores generadoras de energía limpia del mundo.',
+        highlights: [
+          'Traslado ida y vuelta con espera en el centro de visitantes',
+          'Ideal para combinar con el Templo Budista',
+          'Tarifa cerrada por vehículo (hasta 6 pasajeros)'
+        ],
+        notes: 'Entrada al recorrido interno de Itaipú no incluida.'
+      },
+      EN: {
+        tag: 'ENGINEERING',
+        title: 'Itaipu Dam (Panoramic)',
+        duration: 'Approx. 3h',
+        shortDesc:
+          'Private transfer to Itaipu Hydroelectric Dam, one of the world’s largest clean-energy generators.',
+        highlights: [
+          'Round-trip transfer with waiting time at the visitor center',
+          'Easy to combine with the Buddhist Temple',
+          'Flat rate per vehicle (up to 6 passengers)'
+        ],
+        notes: 'Itaipu internal tour ticket not included.'
+      }
+    }
+  },
+  {
+    id: 'marco-tres-fronteiras',
+    categories: ['passeios'],
+    country: 'BRASIL',
+    countryFlag: '🇧🇷',
+    image:
+      'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80'
+    ],
+    originalPriceCar: 380.0,
+    priceCar: 250.0,
+    priceVan: null,
+    perPerson: false,
+    consultPrice: false,
+    i18n: {
+      PT: {
+        tag: 'PÔR DO SOL & SHOW',
+        title: 'Marco das Três Fronteiras',
+        duration: 'Aprox. 3h',
+        shortDesc:
+          'Pôr do sol e apresentações culturais no encontro dos rios Iguaçu e Paraná, onde Brasil, Argentina e Paraguai se encontram.',
+        highlights: [
+          'Transporte privativo com busca e retorno no hotel',
+          'Horário ideal para assistir ao pôr do sol e ao show noturno',
+          'Valor fechado por veículo (até 6 passageiros)'
+        ],
+        notes: 'Ingresso do Marco das Três Fronteiras não incluso.'
+      },
+      ES: {
+        tag: 'ATARDECER Y SHOW',
+        title: 'Hito de las Tres Fronteras',
+        duration: 'Aprox. 3h',
+        shortDesc:
+          'Atardecer y espectáculos culturales en el encuentro de los ríos Iguazú y Paraná, donde se unen Brasil, Argentina y Paraguay.',
+        highlights: [
+          'Transporte privado con recogida y regreso al hotel',
+          'Horario ideal para ver el atardecer y el show nocturno',
+          'Tarifa cerrada por vehículo (hasta 6 pasajeros)'
+        ],
+        notes: 'Entrada al Hito de las Tres Fronteras no incluida.'
+      },
+      EN: {
+        tag: 'SUNSET & SHOW',
+        title: 'Three Borders Landmark',
+        duration: 'Approx. 3h',
+        shortDesc:
+          'Sunset views and cultural performances where the Iguaçu and Paraná rivers meet between Brazil, Argentina, and Paraguay.',
+        highlights: [
+          'Private hotel pickup and drop-off',
+          'Timed for sunset and the evening cultural show',
+          'Flat rate per vehicle (up to 6 passengers)'
+        ],
+        notes: 'Landmark admission ticket not included.'
+      }
+    }
+  },
+  {
+    id: 'parque-das-aves',
+    categories: ['passeios'],
+    country: 'BRASIL',
+    countryFlag: '🇧🇷',
+    image:
+      'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=1200&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80'
+    ],
+    originalPriceCar: 350.0,
+    priceCar: 250.0,
+    priceVan: null,
+    perPerson: false,
+    consultPrice: false,
+    i18n: {
+      PT: {
+        tag: 'NATUREZA',
+        title: 'Parque das Aves',
+        duration: 'Aprox. 2h30',
+        shortDesc:
+          'Contato direto com a natureza e aves exóticas da Mata Atlântica em viveiros de imersão ao lado das Cataratas.',
+        highlights: [
+          'Transporte privativo ida e volta do hotel',
+          'Pode ser combinado facilmente com as Cataratas Brasileiras',
+          'Valor fechado por veículo (até 6 passageiros)'
+        ],
+        notes: 'Ingresso do Parque das Aves não incluso.'
+      },
+      ES: {
+        tag: 'NATURALEZA',
+        title: 'Parque das Aves',
+        duration: 'Aprox. 2h30',
+        shortDesc:
+          'Contacto directo con la naturaleza y aves exóticas de la Mata Atlántica en aviarios de inmersión junto a las Cataratas.',
+        highlights: [
+          'Transporte privado ida y vuelta desde el hotel',
+          'Fácil de combinar con las Cataratas Brasileñas',
+          'Tarifa cerrada por vehículo (hasta 6 pasajeros)'
+        ],
+        notes: 'Entrada al Parque das Aves no incluida.'
+      },
+      EN: {
+        tag: 'NATURE',
+        title: 'Bird Park (Parque das Aves)',
+        duration: 'Approx. 2.5h',
+        shortDesc:
+          'Up-close immersion with Atlantic Rainforest birds in walk-through aviaries right next to Iguazu Falls.',
+        highlights: [
+          'Private round-trip hotel transfer',
+          'Easily paired with the Brazilian Falls',
+          'Flat rate per vehicle (up to 6 passengers)'
+        ],
+        notes: 'Bird Park ticket not included.'
+      }
+    }
+  },
+  {
+    id: 'dreams-park-show',
+    categories: ['passeios'],
+    country: 'BRASIL',
+    countryFlag: '🇧🇷',
+    image:
+      'https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?auto=format&fit=crop&w=1200&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80'
+    ],
+    originalPriceCar: 350.0,
+    priceCar: 250.0,
+    priceVan: null,
+    perPerson: false,
+    consultPrice: false,
+    i18n: {
+      PT: {
+        tag: 'FAMÍLIA',
+        title: 'Dreams Park Show',
+        duration: 'Aprox. 3h',
+        shortDesc:
+          'Transporte privativo para o complexo de lazer com Museu de Cera, Vale dos Dinossauros, Maravilhas do Mundo e Dreams Ice Bar.',
+        highlights: [
+          'Transporte ida e volta para o complexo Dreams Park Show',
+          'Conforto total para famílias com crianças',
+          'Valor fechado por veículo (até 6 passageiros)'
+        ],
+        notes: 'Ingressos das atrações do complexo não inclusos.'
+      },
+      ES: {
+        tag: 'FAMILIA',
+        title: 'Dreams Park Show',
+        duration: 'Aprox. 3h',
+        shortDesc:
+          'Transporte privado al complejo con Museo de Cera, Valle de los Dinosaurios, Maravillas del Mundo y Dreams Ice Bar.',
+        highlights: [
+          'Traslado ida y vuelta al complejo Dreams Park Show',
+          'Comodidad total para familias con niños',
+          'Tarifa cerrada por vehículo (hasta 6 pasajeros)'
+        ],
+        notes: 'Entradas a las atracciones no incluidas.'
+      },
+      EN: {
+        tag: 'FAMILY FUN',
+        title: 'Dreams Park Show',
+        duration: 'Approx. 3h',
+        shortDesc:
+          'Private transfer to the entertainment complex featuring Wax Museum, Dinosaur Valley, Wonders of the World, and Ice Bar.',
+        highlights: [
+          'Round-trip transfer to Dreams Park Show complex',
+          'Ideal comfort for families with kids',
+          'Flat rate per vehicle (up to 6 passengers)'
+        ],
+        notes: 'Complex attraction tickets not included.'
+      }
+    }
+  },
+  {
+    id: 'movie-cars',
+    categories: ['passeios'],
+    country: 'BRASIL',
+    countryFlag: '🇧🇷',
+    image:
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80'
+    ],
+    originalPriceCar: 350.0,
+    priceCar: 250.0,
+    priceVan: null,
+    perPerson: false,
+    consultPrice: false,
+    i18n: {
+      PT: {
+        tag: 'CINEMA & TEMÁTICO',
+        title: 'Movie Cars Entertainment',
+        duration: 'Aprox. 2h30',
+        shortDesc:
+          'Transporte privativo até o parque temático com mais de 40 veículos icônicos do cinema, séries e música em cenários imersivos.',
+        highlights: [
+          'Transporte ida e volta até o Movie Cars Foz do Iguaçu',
+          'Pode ser combinado com as Cataratas ou Parque das Aves',
+          'Valor fechado por veículo (até 6 passageiros)'
+        ],
+        notes: 'Ingresso do Movie Cars não incluso.'
+      },
+      ES: {
+        tag: 'CINE Y TEMÁTICO',
+        title: 'Movie Cars Entertainment',
+        duration: 'Aprox. 2h30',
+        shortDesc:
+          'Transporte privado al parque temático con más de 40 vehículos icónicos del cine, series y música en escenarios inmersivos.',
+        highlights: [
+          'Traslado ida y vuelta hasta Movie Cars Foz do Iguaçu',
+          'Se puede combinar con Cataratas o Parque das Aves',
+          'Tarifa cerrada por vehículo (hasta 6 pasajeros)'
+        ],
+        notes: 'Entrada a Movie Cars no incluida.'
+      },
+      EN: {
+        tag: 'MOVIES & THEME PARK',
+        title: 'Movie Cars Entertainment',
+        duration: 'Approx. 2.5h',
+        shortDesc:
+          'Private transfer to the themed park showcasing over 40 iconic vehicles from movies, TV shows, and music.',
+        highlights: [
+          'Round-trip transfer to Movie Cars Foz do Iguaçu',
+          'Easy to combine with Falls or Bird Park',
+          'Flat rate per vehicle (up to 6 passengers)'
+        ],
+        notes: 'Movie Cars admission ticket not included.'
+      }
+    }
+  },
+  {
+    id: 'macuco-safari',
+    categories: ['passeios'],
+    country: 'BRASIL',
+    countryFlag: '🇧🇷',
+    image:
+      'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80'
+    ],
+    originalPriceCar: null,
+    priceCar: 386.0,
+    priceVan: null,
+    perPerson: true,
+    consultPrice: false,
+    i18n: {
+      PT: {
+        tag: 'AVENTURA',
+        title: 'Macuco Safári Cataratas',
+        duration: 'Aprox. 2h',
+        shortDesc:
+          'Passeio de barco bimotor até bem próximo das quedas das Cataratas do Iguaçu, com trilha na mata em veículo elétrico.',
+        highlights: [
+          'Passeio de barco emocionante dentro do Parque Nacional',
+          'Opção molhado ou seco conforme disponibilidade',
+          'Valor por pessoa (adulto)'
+        ],
+        notes: 'Necessário ingresso de acesso ao Parque Nacional do Iguaçu.'
+      },
+      ES: {
+        tag: 'AVENTURA',
+        title: 'Macuco Safari Cataratas',
+        duration: 'Aprox. 2h',
+        shortDesc:
+          'Paseo en lancha bimotor hasta muy cerca de los saltos de las Cataratas del Iguazú, con sendero en vehículo eléctrico.',
+        highlights: [
+          'Emocionante paseo en lancha dentro del Parque Nacional',
+          'Opción mojado o seco según disponibilidad',
+          'Tarifa por persona (adulto)'
+        ],
+        notes: 'Requiere entrada de acceso al Parque Nacional do Iguaçu.'
+      },
+      EN: {
+        tag: 'ADVENTURE',
+        title: 'Macuco Safari Falls Boat Tour',
+        duration: 'Approx. 2h',
+        shortDesc:
+          'Twin-engine boat ride right up to the Iguazu Falls cascades, preceded by an electric-vehicle jungle trail.',
+        highlights: [
+          'Thrilling boat excursion inside the National Park',
+          'Wet or dry boat options subject to availability',
+          'Per-person rate (adult)'
+        ],
+        notes: 'Requires Iguaçu National Park admission ticket.'
       }
     }
   },
@@ -247,515 +703,60 @@ export const CATALOG_ITEMS = [
     categories: ['passeios', 'gastronomia'],
     country: 'ARGENTINA',
     countryFlag: '🇦🇷',
-    priceCar: 399.99,
-    priceVan: 650.0,
-    installments: true,
     image:
-      'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80',
-    docWarning: ARGENTINA_DOC_WARNING,
-    i18n: {
-      PT: {
-        tag: 'NOTURNO · ATÉ 10X',
-        title: 'BY NIGHT NA ARGENTINA',
-        duration: 'Saídas a partir das 14:30 · 5h30 de passeio',
-        shortDesc:
-          'Duty Free Argentina + Feirinha de Puerto Iguazú + gastronomia argentina! Transporte confortável ida e volta com paradas combinadas.',
-        highlights: [
-          'Saídas a partir das 14:30 com 5 horas e meia de duração (taxa de R$ 80,00 por hora adicional)',
-          'Visite o Duty Free Shop Puerto Iguazú, Feirinha e os melhores restaurantes argentinos',
-          'As paradas são combinadas antecipadamente com o motorista para criar um roteiro bem legal',
-          'Valor fechado do carro: R$ 399,99 até 6 pessoas | R$ 650,00 até 10 pessoas (não cobramos por pessoa)'
-        ],
-        notes:
-          'Parcelamento em até 10x. Consuma vinhos, alfajores e gastronomia local com retorno seguro.'
-      },
-      ES: {
-        tag: 'NOCTURNO · HASTA 10X',
-        title: 'BY NIGHT EN ARGENTINA',
-        duration: 'Salidas desde las 14:30 · 5h30 de paseo',
-        shortDesc:
-          '¡Duty Free Argentina + Feria de Puerto Iguazú + gastronomía argentina! Traslado cómodo de ida y vuelta con paradas acordadas.',
-        highlights: [
-          'Salidas a partir de las 14:30 con 5 horas y media de duración (tarifa de R$ 80,00 por hora adicional)',
-          'Visita el Duty Free Shop Puerto Iguazú, la Feria y los mejores restaurantes argentinos',
-          'Las paradas se acuerdan previamente con el conductor para armar un itinerario a tu medida',
-          'Tarifa cerrada del vehículo: R$ 399,99 hasta 6 personas | R$ 650,00 hasta 10 personas (no cobramos por persona)'
-        ],
-        notes:
-          'Pago en hasta 10 cuotas. Disfruta vinos, alfajores y gastronomía local con regreso seguro.'
-      },
-      EN: {
-        tag: 'EVENING · UP TO 10X',
-        title: 'ARGENTINA BY NIGHT',
-        duration: 'Departures from 2:30 PM · 5h30 tour',
-        shortDesc:
-          'Argentina Duty Free + Puerto Iguazú Market + Argentine dining! Comfortable round-trip transport with tailored stops.',
-        highlights: [
-          'Departures from 2:30 PM lasting 5.5 hours (R$ 80.00 fee per additional hour)',
-          'Visit Duty Free Shop Puerto Iguazú, the local street market, and top Argentine restaurants',
-          'Stops are arranged in advance with your driver to create a great custom evening itinerary',
-          'Flat vehicle rate: R$ 399.99 up to 6 people | R$ 650.00 up to 10 people (no per-person charge)'
-        ],
-        notes:
-          'Up to 10x installments. Enjoy Argentine wines, alfajores, and steaks with a safe return.'
-      }
-    }
-  },
-  {
-    id: 'city-tour-paraguai-compras',
-    categories: ['passeios'],
-    country: 'PARAGUAI',
-    countryFlag: '🇵🇾',
-    priceCar: 400.0,
-    priceVan: 600.0,
-    installments: true,
-    image:
-      'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1000&q=80',
-    i18n: {
-      PT: {
-        tag: 'COMPRAS · ATÉ 10X',
-        title: 'CITY TOUR PARAGUAI (COMPRAS)',
-        duration: 'Saída 07:00 · 5h de compras no Paraguai',
-        shortDesc:
-          'Tour de compras em Ciudad del Este com segurança e comodidade! Carro à disposição para guardar compras e deslocar entre os shoppings.',
-        highlights: [
-          'Saída do hotel às 07:00 com 5 horas de compras a partir da chegada no Paraguai (após 5h, R$ 80,00/hora adicional)',
-          '1ª Parada (parte de cima): acesso direto à Inter Shop, Cellshop, Nissei, Atacado Games, Monalisa e outras',
-          '2ª Parada (parte de baixo - ponto de encontro Shopping Paris): Shopping China, Matrix Importados, Casa Americana, Petisqueira, Macedônia, iPlace e outras',
-          'O carro fica à disposição para guardar suas compras com segurança e fazer o deslocamento da Cellshop ao Shopping Paris'
-        ],
-        notes:
-          'Obrigatório documento oficial físico com foto (RG < 10 anos, CNH válida ou Passaporte). Parcelamento em até 10x.'
-      },
-      ES: {
-        tag: 'COMPRAS · HASTA 10X',
-        title: 'CITY TOUR PARAGUAY (COMPRAS)',
-        duration: 'Salida 07:00 · 5h de compras en Paraguay',
-        shortDesc:
-          '¡Tour de compras en Ciudad del Este con seguridad y comodidad! Vehículo a disposición para guardar compras y moverse entre shoppings.',
-        highlights: [
-          'Salida del hotel a las 07:00 con 5 horas de compras desde la llegada a Paraguay (pasadas las 5h, R$ 80,00/hora adicional)',
-          '1ª Parada (zona alta): acceso directo a Inter Shop, Cellshop, Nissei, Atacado Games, Monalisa y más',
-          '2ª Parada (zona baja - punto de encuentro Shopping Paris): Shopping China, Matrix Importados, Casa Americana, Petisqueira, Macedônia, iPlace y más',
-          'El vehículo queda a disposición para guardar tus compras con seguridad y trasladarte desde Cellshop hasta Shopping Paris'
-        ],
-        notes:
-          'Obligatorio documento oficial físico con foto (documento vigente o Pasaporte). Pago en hasta 10 cuotas.'
-      },
-      EN: {
-        tag: 'SHOPPING · UP TO 10X',
-        title: 'PARAGUAY SHOPPING CITY TOUR',
-        duration: '7:00 AM departure · 5h shopping in Paraguay',
-        shortDesc:
-          'Shopping tour in Ciudad del Este with safety and convenience! Vehicle at your disposal to safely store purchases and transfer between malls.',
-        highlights: [
-          'Hotel pickup at 7:00 AM with 5 hours of shopping upon arrival in Paraguay (after 5h, R$ 80.00/extra hour)',
-          '1st Stop (upper area): direct access to Inter Shop, Cellshop, Nissei, Atacado Games, Monalisa, and more',
-          '2nd Stop (lower area - meeting point Shopping Paris): Shopping China, Matrix Importados, Casa Americana, Petisqueira, Macedônia, iPlace, and more',
-          'Vehicle remains available to safely store your shopping bags and transfer you from Cellshop to Shopping Paris'
-        ],
-        notes:
-          'Physical official photo ID required (valid Passport or Mercosur ID). Up to 10x installments.'
-      }
-    }
-  },
-  {
-    id: 'roteiro-city-tour-cultura-fe',
-    categories: ['passeios'],
-    country: 'BRASIL',
-    countryFlag: '🇧🇷',
-    priceCar: 400.0,
+      'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80'
+    ],
+    originalPriceCar: null,
+    priceCar: 300.0, // CONFIRMAR: o valor deste item ficou cortado no print
     priceVan: null,
-    installments: true,
-    image:
-      'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=80',
-    fallbackImages: [
-      'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1000&q=80'
-    ],
+    perPerson: false,
+    consultPrice: false,
+    docWarning: {
+      PT: 'Obrigatório documento físico original com foto dentro da validade (RG, Passaporte ou CNH).',
+      ES: 'Obligatorio documento físico original con foto vigente (DNI/RG, Pasaporte o CNH).',
+      EN: 'Valid original physical photo ID required (RG/DNI, Passport, or valid CNH).'
+    },
     i18n: {
       PT: {
-        tag: 'ROTEIRO COMPLETO',
-        title: 'ROTEIRO CITY TOUR: CULTURA E FÉ',
-        duration: '06 a 07 horas · Início às 08:30',
+        tag: 'NOITE & GASTRONOMIA',
+        title: 'By Night na Argentina',
+        duration: 'Aprox. 4h a 5h (noturno)',
         shortDesc:
-          'Roteiro completo de 06 a 07 horas passando pelo Templo Budista, Mesquita Árabe, Catedral de Guadalupe, Itaipu Panorâmica e Rua Pedro Basso.',
+          'Duty Free Shop Puerto Iguazú, Feirinha com vinhos, azeites e alfajores, além de jantar nos melhores restaurantes argentinos.',
         highlights: [
-          '08:30 – Templo Budista Chen Tien (Manhã: Espiritualidade e Contemplação)',
-          '10:00 – Mesquita Árabe Omar Ibn Al-Khattab (imersão na cultura islâmica)',
-          '11:30 – Almoço na região central (Sabor Local) · 13:30 – Catedral Nossa Senhora de Guadalupe',
-          '15:00 – Itaipu Binacional (Visita Panorâmica) · 17:00 – Rua Pedro Basso ("a rua mais bonita da cidade")'
+          'Transporte privativo noturno com espera nos pontos combinados',
+          'Roteiro flexível entre Duty Free, Feirinha e restaurantes',
+          'Valor fechado por veículo (até 6 passageiros)'
         ],
-        notes:
-          'Para grupos acima de 6 pessoas (van), consulte valores pelo WhatsApp. Ingressos e almoço não inclusos.'
+        notes: 'Consumo e compras não inclusos.'
       },
       ES: {
-        tag: 'ITINERARIO COMPLETO',
-        title: 'CITY TOUR: CULTURA Y FE',
-        duration: '06 a 07 horas · Inicio a las 08:30',
+        tag: 'NOCHE Y GASTRONOMÍA',
+        title: 'By Night en Argentina',
+        duration: 'Aprox. 4h a 5h (nocturno)',
         shortDesc:
-          'Itinerario completo de 6 a 7 horas pasando por el Templo Budista, Mezquita Árabe, Catedral de Guadalupe, Itaipú Panorámica y Calle Pedro Basso.',
+          'Duty Free Shop Puerto Iguazú, Feirinha con vinos, aceites y alfajores, además de cena en restaurantes argentinos.',
         highlights: [
-          '08:30 – Templo Budista Chen Tien (Mañana: Espiritualidad y Contemplación)',
-          '10:00 – Mezquita Árabe Omar Ibn Al-Khattab (inmersión en la cultura islámica)',
-          '11:30 – Almuerzo en la zona céntrica (Sabor Local) · 13:30 – Catedral Nuestra Señora de Guadalupe',
-          '15:00 – Itaipú Binacional (Visita Panorámica) · 17:00 – Calle Pedro Basso ("la calle más bonita de la ciudad")'
+          'Transporte privado nocturno con espera en puntos acordados',
+          'Itinerario flexible entre Duty Free, Feirinha y restaurantes',
+          'Tarifa cerrada por vehículo (hasta 6 pasajeros)'
         ],
-        notes:
-          'Para grupos de más de 6 personas (van), consulta tarifas por WhatsApp. Entradas y almuerzo no incluidos.'
+        notes: 'Consumos y compras no incluidos.'
       },
       EN: {
-        tag: 'FULL ITINERARY',
-        title: 'CULTURE & FAITH CITY TOUR',
-        duration: '6 to 7 hours · Starts at 8:30 AM',
+        tag: 'NIGHTLIFE & DINING',
+        title: 'Argentina By Night',
+        duration: 'Approx. 4h to 5h (evening)',
         shortDesc:
-          'Full 6-to-7-hour itinerary visiting the Buddhist Temple, Arab Mosque, Guadalupe Cathedral, Itaipu Panoramic View, and Pedro Basso Street.',
+          'Puerto Iguazú Duty Free Shop, La Feirinha market for wines and olive oils, plus dinner at top Argentine restaurants.',
         highlights: [
-          '08:30 AM – Chen Tien Buddhist Temple (Morning: Spirituality & Contemplation)',
-          '10:00 AM – Omar Ibn Al-Khattab Arab Mosque (immersion in Islamic culture)',
-          '11:30 AM – Lunch in the central area (Local Flavor) · 01:30 PM – Our Lady of Guadalupe Cathedral',
-          '03:00 PM – Itaipu Binational Dam (Panoramic Visit) · 05:00 PM – Pedro Basso Street ("the prettiest street in town")'
+          'Private evening transfer with waiting time',
+          'Flexible stops across Duty Free, La Feirinha, and dining',
+          'Flat rate per vehicle (up to 6 passengers)'
         ],
-        notes:
-          'For groups larger than 6 people (van), message us on WhatsApp for rates. Admission tickets and lunch not included.'
-      }
-    }
-  },
-  {
-    id: 'city-tour-foz-iguacu',
-    categories: ['passeios'],
-    country: 'BRASIL',
-    countryFlag: '🇧🇷',
-    priceCar: 349.99,
-    priceVan: null,
-    installments: true,
-    image:
-      'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1000&q=80',
-    i18n: {
-      PT: {
-        tag: 'PRIVATIVO',
-        title: 'CITY TOUR FOZ DO IGUAÇU',
-        duration: '4h a 5h · Horário a combinar',
-        shortDesc:
-          'Conheça as belezas da região trinacional com a 2R Turismo em um roteiro privativo pelos principais pontos turísticos de Foz.',
-        highlights: [
-          'Roteiro privativo adaptado ao ritmo da sua família ou grupo',
-          'Busca e retorno no hotel ou Airbnb em Foz do Iguaçu',
-          'Veículo climatizado credenciado COOP-IGU & Cadastur',
-          'Dicas exclusivas da equipe local para fotos, compras e gastronomia'
-        ],
-        notes:
-          'Valor referente ao veículo privativo até 6 pessoas. Ingressos nos atrativos pagos à parte.'
-      },
-      ES: {
-        tag: 'PRIVADO',
-        title: 'CITY TOUR FOZ DO IGUAÇU',
-        duration: '4h a 5h · Horario a convenir',
-        shortDesc:
-          'Conoce las bellezas de la región trinacional con 2R Turismo en un recorrido privado por los principales puntos turísticos de Foz.',
-        highlights: [
-          'Itinerario privado adaptado al ritmo de tu familia o grupo',
-          'Recogida y regreso en hotel o Airbnb en Foz do Iguaçu',
-          'Vehículo con aire acondicionado acreditado COOP-IGU y Cadastur',
-          'Consejos exclusivos del equipo local para fotos, compras y gastronomía'
-        ],
-        notes:
-          'Tarifa correspondiente al vehículo privado hasta 6 personas. Entradas a atracciones se abonan aparte.'
-      },
-      EN: {
-        tag: 'PRIVATE',
-        title: 'FOZ DO IGUAÇU CITY TOUR',
-        duration: '4h to 5h · Flexible schedule',
-        shortDesc:
-          'Discover the highlights of the tri-border region with 2R Turismo on a private tour of Foz do Iguaçu’s main landmarks.',
-        highlights: [
-          'Private itinerary tailored to your family or group’s pace',
-          'Pickup and drop-off at your hotel or Airbnb in Foz do Iguaçu',
-          'Air-conditioned vehicle licensed by COOP-IGU & Cadastur',
-          'Insider tips from our local team for photos, shopping, and dining'
-        ],
-        notes:
-          'Rate covers private vehicle for up to 6 people. Attraction tickets paid separately.'
-      }
-    }
-  },
-  {
-    id: 'parque-das-aves',
-    categories: ['passeios', 'transfers'],
-    country: 'BRASIL',
-    countryFlag: '🇧🇷',
-    priceCar: 200.0,
-    priceVan: 300.0,
-    installments: true,
-    image:
-      'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=1000&q=80',
-    i18n: {
-      PT: {
-        tag: 'PRIVATIVO · ATÉ 10X',
-        title: 'PARQUE DAS AVES – CONTATO DIRETO COM A NATUREZA',
-        duration: '2h a 3h · Horário a combinar',
-        shortDesc:
-          'Um verdadeiro paraíso natural! Visite um dos maiores viveiros de aves da América Latina com transporte ida e volta + tempo livre.',
-        highlights: [
-          'Transporte privativo ida e volta + tempo livre para explorar o parque',
-          'Valor fechado do veículo: R$ 200 até 6 pessoas | R$ 300 até 10 pessoas',
-          'Contato direto com aves exóticas e viveiros de imersão da Mata Atlântica',
-          'Opções de parcelamento em até 10x'
-        ],
-        notes: 'Valor não inclui ingressos do parque.'
-      },
-      ES: {
-        tag: 'PRIVADO · HASTA 10X',
-        title: 'PARQUE DE LAS AVES – CONTACTO DIRECTO CON LA NATURALEZA',
-        duration: '2h a 3h · Horario a convenir',
-        shortDesc:
-          '¡Un verdadero paraíso natural! Visita uno de los mayores aviarios de América Latina con traslado de ida y vuelta + tiempo libre.',
-        highlights: [
-          'Transporte privado de ida y vuelta + tiempo libre para recorrer el parque',
-          'Tarifa cerrada del vehículo: R$ 200 hasta 6 personas | R$ 300 hasta 10 personas',
-          'Contacto directo con aves exóticas y aviarios de inmersión de la Mata Atlántica',
-          'Opciones de pago en hasta 10 cuotas'
-        ],
-        notes: 'La tarifa no incluye las entradas al parque.'
-      },
-      EN: {
-        tag: 'PRIVATE · UP TO 10X',
-        title: 'BIRD PARK (PARQUE DAS AVES) – NATURE IMMERSION',
-        duration: '2h to 3h · Flexible schedule',
-        shortDesc:
-          'A true natural paradise! Visit one of Latin America’s largest bird parks with round-trip private transport + free time.',
-        highlights: [
-          'Round-trip private transport + free time to explore the park at your pace',
-          'Flat vehicle rate: R$ 200 up to 6 people | R$ 300 up to 10 people',
-          'Up-close encounters with exotic birds and Atlantic Rainforest walk-in aviaries',
-          'Up to 10x installment payment options'
-        ],
-        notes: 'Rate does not include park admission tickets.'
-      }
-    }
-  },
-  {
-    id: 'dreams-park-show',
-    categories: ['passeios', 'transfers'],
-    country: 'BRASIL',
-    countryFlag: '🇧🇷',
-    priceCar: 200.0,
-    priceVan: 300.0,
-    installments: true,
-    image:
-      'https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?auto=format&fit=crop&w=1000&q=80',
-    fallbackImages: [
-      'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1000&q=80'
-    ],
-    i18n: {
-      PT: {
-        tag: 'PRIVATIVO · ATÉ 10X',
-        title: 'DREAMS PARK SHOW – DIVERSÃO PARA TODA A FAMÍLIA',
-        duration: 'Horário a combinar',
-        shortDesc:
-          'Transporte privativo para o Complexo Dreams: Museu de Cera, Maravilhas do Mundo, Vale dos Dinossauros e mais! Não cobramos por pessoa.',
-        highlights: [
-          'Complexo de atrações imperdíveis: Museu de Cera, Maravilhas do Mundo, Vale dos Dinossauros e mais',
-          'Valor fechado do veículo: R$ 200 até 6 pessoas | R$ 300 até 10 pessoas (não cobramos por pessoa)',
-          'Horário a combinar com total flexibilidade para sua família',
-          'Opções de parcelamento em até 10x'
-        ],
-        notes: 'Ingressos das atrações do Complexo Dreams não inclusos.'
-      },
-      ES: {
-        tag: 'PRIVADO · HASTA 10X',
-        title: 'DREAMS PARK SHOW – DIVERSIÓN PARA TODA LA FAMILIA',
-        duration: 'Horario a convenir',
-        shortDesc:
-          'Transporte privado al Complejo Dreams: Museo de Cera, Maravillas del Mundo, Valle de los Dinosaurios y más. ¡No cobramos por persona!',
-        highlights: [
-          'Complejo de atracciones imperdibles: Museo de Cera, Maravillas del Mundo, Valle de los Dinosaurios y más',
-          'Tarifa cerrada del vehículo: R$ 200 hasta 6 personas | R$ 300 hasta 10 personas (no cobramos por persona)',
-          'Horario a convenir con total flexibilidad para tu familia',
-          'Opciones de pago en hasta 10 cuotas'
-        ],
-        notes: 'Entradas a las atracciones del Complejo Dreams no incluidas.'
-      },
-      EN: {
-        tag: 'PRIVATE · UP TO 10X',
-        title: 'DREAMS PARK SHOW – FUN FOR THE WHOLE FAMILY',
-        duration: 'Flexible schedule',
-        shortDesc:
-          'Private transport to the Dreams Complex: Wax Museum, Wonders of the World, Dinosaur Valley, and more! No per-person charge.',
-        highlights: [
-          'Must-see attraction complex: Wax Museum, Wonders of the World, Dinosaur Valley, and more',
-          'Flat vehicle rate: R$ 200 up to 6 people | R$ 300 up to 10 people (no per-person charge)',
-          'Flexible schedule tailored to your family',
-          'Up to 10x installment payment options'
-        ],
-        notes: 'Dreams Complex attraction tickets not included.'
-      }
-    }
-  },
-  {
-    id: 'movie-cars-entertainment',
-    categories: ['passeios', 'transfers'],
-    country: 'BRASIL',
-    countryFlag: '🇧🇷',
-    priceCar: 200.99,
-    priceVan: 300.99,
-    installments: true,
-    image:
-      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=80',
-    i18n: {
-      PT: {
-        tag: 'PRIVATIVO · ATÉ 10X',
-        title: 'MOVIE CARS ENTERTAINMENT – CARROS DE FILMES',
-        duration: 'Horário a combinar',
-        shortDesc:
-          'Museu temático com carros de filmes e séries famosas! Transporte ida e volta + tempo livre para fotos e passeio. Não cobramos por pessoa.',
-        highlights: [
-          'Transporte privativo até o Movie Cars Foz do Iguaçu + tempo livre para fotos e passeio',
-          'Valor fechado do veículo: R$ 200,99 até 6 pessoas | R$ 300,99 até 10 pessoas (não cobramos por pessoa)',
-          'Diversão garantida para todas as idades em cenários cinematográficos',
-          'Horário a combinar'
-        ],
-        notes: 'Ingressos do parque temático não inclusos.'
-      },
-      ES: {
-        tag: 'PRIVADO · HASTA 10X',
-        title: 'MOVIE CARS ENTERTAINMENT – AUTOS DE PELÍCULAS',
-        duration: 'Horario a convenir',
-        shortDesc:
-          '¡Museo temático con autos de películas y series famosas! Traslado ida y vuelta + tiempo libre para fotos y recorrido. No cobramos por persona.',
-        highlights: [
-          'Transporte privado hasta Movie Cars Foz do Iguaçu + tiempo libre para fotos y paseo',
-          'Tarifa cerrada del vehículo: R$ 200,99 hasta 6 personas | R$ 300,99 hasta 10 personas (no cobramos por persona)',
-          'Diversión garantizada para todas las edades en escenarios cinematográficos',
-          'Horario a convenir'
-        ],
-        notes: 'Entradas al parque temático no incluidas.'
-      },
-      EN: {
-        tag: 'PRIVATE · UP TO 10X',
-        title: 'MOVIE CARS ENTERTAINMENT – FAMOUS FILM CARS',
-        duration: 'Flexible schedule',
-        shortDesc:
-          'Themed museum featuring iconic cars from movies and TV shows! Round-trip transport + free time for photos and touring. No per-person charge.',
-        highlights: [
-          'Private transport to Movie Cars Foz do Iguaçu + free time for photos and touring',
-          'Flat vehicle rate: R$ 200.99 up to 6 people | R$ 300.99 up to 10 people (no per-person charge)',
-          'Guaranteed fun for all ages across cinematic movie sets',
-          'Flexible schedule'
-        ],
-        notes: 'Theme park admission tickets not included.'
-      }
-    }
-  },
-  {
-    id: 'itaipu-binacional-panoramico',
-    categories: ['passeios', 'transfers'],
-    country: 'BRASIL',
-    countryFlag: '🇧🇷',
-    priceCar: 250.0,
-    priceVan: 380.0,
-    installments: true,
-    image:
-      'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80',
-    fallbackImages: [
-      'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80'
-    ],
-    i18n: {
-      PT: {
-        tag: 'PRIVATIVO · ATÉ 10X',
-        title: 'ITAIPU BINACIONAL (PANORÂMICO)',
-        duration: 'Horário a combinar',
-        shortDesc:
-          'Conheça uma das maiores hidrelétricas do mundo! Tour panorâmico com vistas incríveis da barragem e do lago. Não cobramos por pessoa.',
-        highlights: [
-          'Transporte ida e volta até a Usina Hidrelétrica de Itaipu com conforto e segurança',
-          'Valor fechado do veículo: R$ 250,00 até 6 pessoas | R$ 380,00 até 10 pessoas (não cobramos por pessoa)',
-          'Tour panorâmico com vistas incríveis da barragem e do reservatório',
-          'Horário a combinar'
-        ],
-        notes: 'Ingressos da Itaipu Binacional não inclusos.'
-      },
-      ES: {
-        tag: 'PRIVADO · HASTA 10X',
-        title: 'ITAIPÚ BINACIONAL (PANORÁMICO)',
-        duration: 'Horario a convenir',
-        shortDesc:
-          '¡Conoce una de las centrales hidroeléctricas más grandes del mundo! Tour panorámico con vistas increíbles de la represa y el lago. No cobramos por persona.',
-        highlights: [
-          'Transporte ida y vuelta hasta la Represa Hidroeléctrica de Itaipú con comodidad y seguridad',
-          'Tarifa cerrada del vehículo: R$ 250,00 hasta 6 personas | R$ 380,00 hasta 10 personas (no cobramos por persona)',
-          'Tour panorámico con vistas increíbles de la represa y el embalse',
-          'Horario a convenir'
-        ],
-        notes: 'Entradas a Itaipú Binacional no incluidas.'
-      },
-      EN: {
-        tag: 'PRIVATE · UP TO 10X',
-        title: 'ITAIPU BINATIONAL DAM (PANORAMIC TOUR)',
-        duration: 'Flexible schedule',
-        shortDesc:
-          'Visit one of the world’s largest hydroelectric dams! Panoramic tour with breathtaking views of the dam and reservoir. No per-person charge.',
-        highlights: [
-          'Round-trip transport to the Itaipu Hydroelectric Power Plant in comfort and safety',
-          'Flat vehicle rate: R$ 250.00 up to 6 people | R$ 380.00 up to 10 people (no per-person charge)',
-          'Panoramic tour with sweeping views of the dam structure and lake',
-          'Flexible schedule'
-        ],
-        notes: 'Itaipu Binational admission tickets not included.'
-      }
-    }
-  },
-  {
-    id: 'marco-tres-fronteiras',
-    categories: ['passeios', 'transfers'],
-    country: 'BRASIL',
-    countryFlag: '🇧🇷',
-    priceCar: 250.0,
-    priceVan: 380.0,
-    installments: true,
-    image:
-      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',
-    i18n: {
-      PT: {
-        tag: 'PÔR DO SOL & SHOW',
-        title: 'MARCO DAS TRÊS FRONTEIRAS – PÔR DO SOL E SHOW',
-        duration: 'Aprox. 03 horas de passeio',
-        shortDesc:
-          'Show cultural, pôr do sol e vista do encontro de Brasil, Paraguai e Argentina! Transporte com horário flexível para o passeio noturno.',
-        highlights: [
-          'Transporte com horário flexível para curtir o pôr do sol e os shows culturais à noite',
-          'Valor fechado do veículo: R$ 250,00 até 6 pessoas | R$ 380,00 até 10 pessoas',
-          'Duração aproximada de 03 horas de passeio',
-          'Hora adicional: R$ 50,00 na Spin | R$ 80,00 na Van'
-        ],
-        notes: 'Ingresso de entrada no Marco das Três Fronteiras não incluso.'
-      },
-      ES: {
-        tag: 'ATARDECER Y SHOW',
-        title: 'HITO TRES FRONTERAS – ATARDECER Y SHOW',
-        duration: 'Aprox. 03 horas de paseo',
-        shortDesc:
-          '¡Show cultural, atardecer y vista del encuentro de Brasil, Paraguay y Argentina! Transporte con horario flexible para el paseo nocturno.',
-        highlights: [
-          'Transporte con horario flexible para disfrutar del atardecer y los shows culturales por la noche',
-          'Tarifa cerrada del vehículo: R$ 250,00 hasta 6 personas | R$ 380,00 hasta 10 personas',
-          'Duración aproximada de 3 horas de paseo',
-          'Hora adicional: R$ 50,00 en Spin | R$ 80,00 en Van'
-        ],
-        notes: 'Entrada al Hito Tres Fronteras no incluida.'
-      },
-      EN: {
-        tag: 'SUNSET & SHOW',
-        title: 'THREE BORDERS LANDMARK – SUNSET & SHOW',
-        duration: 'Approx. 3-hour tour',
-        shortDesc:
-          'Cultural show, sunset, and views where Brazil, Paraguay, and Argentina meet! Flexible-schedule transport for the evening experience.',
-        highlights: [
-          'Flexible-schedule transport to enjoy the sunset and evening cultural performances',
-          'Flat vehicle rate: R$ 250.00 up to 6 people | R$ 380.00 up to 10 people',
-          'Approx. 3 hours tour duration',
-          'Additional hour: R$ 50.00 in Spin | R$ 80.00 in Van'
-        ],
-        notes: 'Three Borders Landmark admission ticket not included.'
+        notes: 'Food, drinks, and shopping not included.'
       }
     }
   },
@@ -764,53 +765,55 @@ export const CATALOG_ITEMS = [
     categories: ['transfers'],
     country: 'BRASIL',
     countryFlag: '🇧🇷',
-    priceCar: 0,
-    priceVan: 0,
-    consultPrice: true,
     image:
-      'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80',
+    fallbackImages: [
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80'
+    ],
+    originalPriceCar: null,
+    priceCar: 0,
+    priceVan: null,
+    perPerson: false,
+    consultPrice: true,
     i18n: {
       PT: {
-        tag: '6 E 10 PASSAGEIROS',
-        title: 'TRANSFER AEROPORTO ⇄ HOTEL – CONFORTO E PONTUALIDADE',
-        duration: 'Recepção no desembarque',
+        tag: 'TRANSFER PRIVATIVO',
+        title: 'Transfer Aeroporto ↔ Hotel',
+        duration: 'Conforme voo e hotel',
         shortDesc:
-          'Serviço de transfer privativo com conforto, segurança e pontualidade. Recepção no aeroporto e transporte até o hotel (ou vice-versa).',
+          'Conforto e pontualidade desde a sua chegada em Foz do Iguaçu (IGU), Puerto Iguazú (IGR) ou Ciudad del Este (AGT) até o seu hotel.',
         highlights: [
-          'Valor do carro fechado (não cobramos por pessoa) — veículos para 6 e 10 passageiros',
-          'Recepção personalizada no desembarque do aeroporto e transporte até o hotel (ou vice-versa)',
-          'Ideal para famílias, casais e grupos com bagagens',
-          'Consulte valores conforme aeroporto (Foz IGU ou Puerto Iguazú IGR) e hotel'
+          'Recepção personalizada no desembarque com placa',
+          'Veículo exclusivo para seu grupo e bagagens (Spin ou Van)',
+          'Cotação rápida pelo WhatsApp conforme aeroporto e hotel'
         ],
-        notes: 'Consulte valores pelo WhatsApp informando voo, hotel e número de passageiros.'
+        notes: 'Informe o número do voo, data e hotel para cotação imediata.'
       },
       ES: {
-        tag: '6 Y 10 PASAJEROS',
-        title: 'TRASLADO AEROPUERTO ⇄ HOTEL – COMODIDAD Y PUNTUALIDAD',
-        duration: 'Recepción en desembarque',
+        tag: 'TRANSFER PRIVADO',
+        title: 'Transfer Aeropuerto ↔ Hotel',
+        duration: 'Según vuelo y hotel',
         shortDesc:
-          'Servicio de traslado privado con comodidad, seguridad y puntualidad. Recepción en el aeropuerto y traslado hasta el hotel (o viceversa).',
+          'Comodidad y puntualidad desde tu llegada a Foz do Iguaçu (IGU), Puerto Iguazú (IGR) o Ciudad del Este (AGT) hasta tu hotel.',
         highlights: [
-          'Tarifa cerrada del vehículo (no cobramos por persona) — vehículos para 6 y 10 pasajeros',
-          'Recepción personalizada en el desembarque del aeropuerto y traslado hasta tu hotel (o viceversa)',
-          'Ideal para familias, parejas y grupos con equipaje',
-          'Consulta tarifas según aeropuerto (Foz IGU o Puerto Iguazú IGR) y hotel'
+          'Recepción personalizada en arribos con cartel',
+          'Vehículo exclusivo para tu grupo y equipaje (Spin o Van)',
+          'Cotización rápida por WhatsApp según aeropuerto y hotel'
         ],
-        notes: 'Consulta tarifas por WhatsApp indicando vuelo, hotel y número de pasajeros.'
+        notes: 'Indica número de vuelo, fecha y hotel para cotizar.'
       },
       EN: {
-        tag: '6 & 10 PASSENGERS',
-        title: 'AIRPORT ⇄ HOTEL TRANSFER – COMFORT & PUNCTUALITY',
-        duration: 'Meet & greet at arrivals',
+        tag: 'PRIVATE TRANSFER',
+        title: 'Airport ↔ Hotel Transfer',
+        duration: 'Based on flight & hotel',
         shortDesc:
-          'Private airport transfer service with comfort, safety, and punctuality. Airport arrivals greeting and transfer to your hotel (or vice versa).',
+          'Comfort and punctuality from arrival at Foz do Iguaçu (IGU), Puerto Iguazú (IGR), or Ciudad del Este (AGT) straight to your hotel.',
         highlights: [
-          'Flat vehicle rate (no per-person charge) — vehicles for 6 and 10 passengers',
-          'Personalized greeting at airport arrivals and direct transfer to your hotel (or vice versa)',
-          'Ideal for families, couples, and groups traveling with luggage',
-          'Request a quote based on airport (Foz IGU or Puerto Iguazú IGR) and hotel location'
+          'Meet-and-greet at arrivals with name sign',
+          'Exclusive vehicle for your group and luggage (Spin or Van)',
+          'Instant WhatsApp quote based on airport and hotel'
         ],
-        notes: 'Message us on WhatsApp with your flight details, hotel, and group size for a quote.'
+        notes: 'Share your flight number, date, and hotel for a quick quote.'
       }
     }
   }

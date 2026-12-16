@@ -308,25 +308,25 @@ export const TICKET_ATTRACTIONS = [
     subtitle: 'PARQUE NACIONAL DO IGUAÇU',
     image:
       'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80',
-    priceDisplay: 'R$ 384,00',
+    priceDisplay: 'R$ 386,00',
     priceCaption: 'Ingresso',
     options: [
       {
         id: 'inteira',
         label: 'Macuco Safari Tradicional — Inteira',
-        display: 'R$ 384,00',
-        brlPrice: 384
+        display: 'R$ 386,00',
+        brlPrice: 386
       },
       {
         id: 'meia',
         label: 'Macuco Safari — Meia-entrada',
-        display: 'R$ 192,00',
+        display: 'R$ 192,00', // CONFIRMAR: se também passou para R$ 193,00
         brlPrice: 192
       },
       {
         id: 'selva',
         label: 'Macuco Selva — Inteira',
-        display: 'R$ 192,00',
+        display: 'R$ 192,00', // CONFIRMAR: se também passou para R$ 193,00
         brlPrice: 192
       }
     ]
