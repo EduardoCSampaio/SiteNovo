@@ -1,5 +1,5 @@
+import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Camera,
   Check,
   ChevronDown,
   ChevronUp,
@@ -26,7 +26,7 @@ import {
   X,
   ZoomIn
 } from 'lucide-react';
-import { BRAND_CONFIG, ARGENTINA_DOC_WARNING } from './config/brand';
+import { BRAND_CONFIG } from './config/brand';
 import { CATALOG_ITEMS } from './data/catalog';
 import { FLEET_DATA } from './data/fleet';
 import { TICKET_ATTRACTIONS } from './data/tickets';
@@ -35,9 +35,8 @@ import { UI_TRANSLATIONS } from './data/translations';
 import BrandLogo from './components/BrandLogo';
 import SmartImage from './components/SmartImage';
 import TicketsSection from './components/TicketsSection';
-import React, { useEffect, useMemo, useState } from 'react';
 
-class ErrorBoundary extends React.Component {
+export class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
     this.state = { error: null };
@@ -905,7 +904,8 @@ export default function App() {
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 pt-4">
             <span className="text-xs text-zinc-300">
-              Veículo sugerido: <strong className="text-white">{simulatedVehicle.localizedName}</strong>
+              Veículo sugerido:{' '}
+              <strong className="text-white">{simulatedVehicle.localizedName}</strong>
             </span>
             <button
               type="button"
@@ -1110,10 +1110,7 @@ export default function App() {
                   {BRAND_CONFIG.phoneDisplay}
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <span className="inline-flex items-center gap-1">
-  <Globe className="h-3.5 w-3.5 text-amber-400" />
-  @{BRAND_CONFIG.instagram}
-</span>
+                  <Globe className="h-3.5 w-3.5 text-amber-400" />
                   @{BRAND_CONFIG.instagram}
                 </span>
               </div>
