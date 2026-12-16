@@ -30,7 +30,9 @@ import {
   AlertTriangle,
   UserCheck,
   Wallet,
-  HelpCircle
+  HelpCircle,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 import { BRAND_CONFIG } from './config/brand';
@@ -47,6 +49,10 @@ const EXTRA_SECTIONS_I18N = {
   PT: {
     navSobre: 'Sobre',
     navFaq: 'FAQ',
+    darkModeBtn: 'Escuro',
+    lightModeBtn: 'Claro',
+    darkModeAria: 'Ativar modo escuro',
+    lightModeAria: 'Ativar modo claro',
     gargantaNotice:
       'A passarela da Garganta do Diabo está sujeita às condições operacionais do parque; consulte o status no dia do passeio.',
     aboutEyebrow: 'QUEM RECEBE VOCÊ',
@@ -129,6 +135,10 @@ const EXTRA_SECTIONS_I18N = {
   ES: {
     navSobre: 'Sobre',
     navFaq: 'FAQ',
+    darkModeBtn: 'Oscuro',
+    lightModeBtn: 'Claro',
+    darkModeAria: 'Activar modo oscuro',
+    lightModeAria: 'Activar modo claro',
     gargantaNotice:
       'La pasarela de la Garganta del Diablo está sujeta a las condiciones operativas del parque; consulte el estado el día del paseo.',
     aboutEyebrow: 'QUIÉN TE RECIBE',
@@ -211,6 +221,10 @@ const EXTRA_SECTIONS_I18N = {
   EN: {
     navSobre: 'About',
     navFaq: 'FAQ',
+    darkModeBtn: 'Dark',
+    lightModeBtn: 'Light',
+    darkModeAria: 'Enable dark mode',
+    lightModeAria: 'Enable light mode',
     gargantaNotice:
       'The Devil’s Throat walkway is subject to park operational conditions; check status on the day of your tour.',
     aboutEyebrow: 'YOUR HOST',
@@ -351,6 +365,14 @@ class SafeBoundary extends React.Component {
 }
 
 function AppContent() {
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      return localStorage.getItem('2r_theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
   const [activeCategory, setActiveCategory] = useState('passeios');
   const [countryFilter, setCountryFilter] = useState('TODOS');
   const [searchQuery, setSearchQuery] = useState('');
@@ -381,6 +403,14 @@ function AppContent() {
   const [travelersEdited, setTravelersEdited] = useState(false);
   const [showReviewsModal, setShowReviewsModal] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('2r_theme', darkMode ? 'dark' : 'light');
+    } catch {
+      // Ignora caso storage esteja bloqueado
+    }
+  }, [darkMode]);
 
   useEffect(() => {
     document.title = t.pageTitle;
@@ -734,7 +764,13 @@ function AppContent() {
   }, [lang]);
 
   return (
-    <div className="w-full min-h-screen bg-[#FAF7F2] text-[#162847] font-sans antialiased selection:bg-[#D4A23E] selection:text-white overflow-x-hidden">
+    <div
+      className={`w-full min-h-screen font-sans antialiased selection:bg-[#D4A23E] selection:text-white overflow-x-hidden transition-colors duration-300 ${
+        darkMode
+          ? 'theme-dark bg-[#0B1120] text-slate-100'
+          : 'bg-[#FAF7F2] text-[#162847]'
+      }`}
+    >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
@@ -746,8 +782,9 @@ function AppContent() {
           padding: 0 !important;
           display: block !important;
           text-align: left !important;
-          background-color: #FAF7F2 !important;
+          background-color: ${darkMode ? '#0B1120' : '#FAF7F2'} !important;
           overflow-x: hidden;
+          transition: background-color 0.3s ease;
         }
 
         .font-display { font-family: 'Oswald', sans-serif; }
@@ -767,12 +804,35 @@ function AppContent() {
           background-size: 40px 40px;
           background-position: 0 0, 20px 20px;
         }
+        .theme-dark .bg-topo-pattern {
+          background-color: #0B1120;
+          background-image: radial-gradient(#1E293B 1px, transparent 1px), radial-gradient(#172033 1px, #0B1120 1px);
+        }
+
+        /* Adaptação automática e limpa de componentes filhos (como Ingressos) no modo escuro */
+        .theme-dark .bg-white { background-color: #111827 !important; }
+        .theme-dark .bg-white\/95 { background-color: rgba(15, 23, 42, 0.95) !important; }
+        .theme-dark .bg-white\/90 { background-color: rgba(17, 24, 39, 0.92) !important; }
+        .theme-dark .bg-\[\#FAF7F2\] { background-color: #0F172A !important; }
+        .theme-dark .text-\[\#162847\] { color: #F1F5F9 !important; }
+        .theme-dark .text-stone-700 { color: #E2E8F0 !important; }
+        .theme-dark .text-stone-600 { color: #CBD5E1 !important; }
+        .theme-dark .text-stone-500 { color: #94A3B8 !important; }
+        .theme-dark .border-stone-200,
+        .theme-dark .border-stone-200\/80,
+        .theme-dark .border-stone-200\/90,
+        .theme-dark .border-stone-300,
+        .theme-dark .border-stone-100 { border-color: #1E293B !important; }
       `}</style>
 
       {/* HEADER FIXO */}
       <header
         className={`fixed top-0 left-0 right-0 w-full z-40 transition-all duration-300 ${
-          scrolled
+          darkMode
+            ? scrolled
+              ? 'bg-[#0F172A]/95 backdrop-blur-md shadow-lg shadow-black/30 border-b border-slate-800/80 py-2'
+              : 'bg-[#0F172A]/90 backdrop-blur-sm border-b border-slate-800/60 py-2.5'
+            : scrolled
             ? 'bg-white/95 backdrop-blur-md shadow-md py-2'
             : 'bg-white/95 backdrop-blur-sm py-2.5 shadow-sm'
         }`}
@@ -791,19 +851,35 @@ function AppContent() {
             </div>
 
             <div className="leading-none">
-              <div className="font-display text-xl sm:text-2xl font-bold text-[#162847] tracking-tight uppercase flex items-center gap-1">
+              <div
+                className={`font-display text-xl sm:text-2xl font-bold tracking-tight uppercase flex items-center gap-1 ${
+                  darkMode ? 'text-white' : 'text-[#162847]'
+                }`}
+              >
                 <span>2R</span>
                 <span className="text-[#C88A23]">TURISMO</span>
               </div>
-              <div className="text-[9px] font-bold tracking-[0.18em] text-[#8C7A6B] uppercase mt-0.5">
+              <div
+                className={`text-[9px] font-bold tracking-[0.18em] uppercase mt-0.5 ${
+                  darkMode ? 'text-slate-400' : 'text-[#8C7A6B]'
+                }`}
+              >
                 {t.tagline}
               </div>
             </div>
 
-            <div className="hidden sm:block h-7 w-[1px] bg-stone-200 mx-1" />
+            <div
+              className={`hidden sm:block h-7 w-[1px] mx-1 ${
+                darkMode ? 'bg-slate-800' : 'bg-stone-200'
+              }`}
+            />
 
             <div className="hidden sm:block leading-tight">
-              <div className="text-sm font-extrabold text-[#162847]">
+              <div
+                className={`text-sm font-extrabold ${
+                  darkMode ? 'text-slate-100' : 'text-[#162847]'
+                }`}
+              >
                 {t.subtitleTitle}
               </div>
               <div className="text-[10px] font-bold tracking-[0.14em] text-[#B8864B] uppercase">
@@ -813,11 +889,44 @@ function AppContent() {
           </a>
 
           <div className="flex items-center gap-2">
+            {/* Botão Modo Claro / Modo Escuro */}
+            <button
+              type="button"
+              onClick={() => setDarkMode((prev) => !prev)}
+              aria-label={darkMode ? extraT.lightModeAria : extraT.darkModeAria}
+              title={darkMode ? extraT.lightModeAria : extraT.darkModeAria}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold tracking-wider border transition-all cursor-pointer ${
+                darkMode
+                  ? 'bg-slate-800/90 hover:bg-slate-700 text-amber-300 border-slate-700'
+                  : 'bg-stone-100 hover:bg-stone-200 text-[#162847] border-stone-200/80'
+              }`}
+            >
+              {darkMode ? (
+                <>
+                  <Sun className="w-3.5 h-3.5 text-amber-300" />
+                  <span className="hidden sm:inline">{extraT.lightModeBtn}</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="w-3.5 h-3.5 text-[#162847]" />
+                  <span className="hidden sm:inline">{extraT.darkModeBtn}</span>
+                </>
+              )}
+            </button>
+
             <button
               onClick={() => handleShare()}
-              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold tracking-wider text-[#162847] hover:bg-stone-100 transition cursor-pointer"
+              className={`hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold tracking-wider transition cursor-pointer ${
+                darkMode
+                  ? 'text-slate-200 hover:bg-slate-800'
+                  : 'text-[#162847] hover:bg-stone-100'
+              }`}
             >
-              <Share2 className="w-3.5 h-3.5 text-[#8C7A6B]" />
+              <Share2
+                className={`w-3.5 h-3.5 ${
+                  darkMode ? 'text-slate-400' : 'text-[#8C7A6B]'
+                }`}
+              />
               {t.shareBtn}
             </button>
 
@@ -825,7 +934,11 @@ function AppContent() {
               href={BRAND_CONFIG.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold tracking-wider bg-[#F8EDF2] text-[#A62C63] hover:bg-[#F2DCE6] transition"
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold tracking-wider transition ${
+                darkMode
+                  ? 'bg-pink-950/60 text-pink-300 border border-pink-800/40 hover:bg-pink-900/60'
+                  : 'bg-[#F8EDF2] text-[#A62C63] hover:bg-[#F2DCE6]'
+              }`}
             >
               <InstagramIcon className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">INSTAGRAM</span>
@@ -849,19 +962,33 @@ function AppContent() {
                   const nextT = UI_TRANSLATIONS[nextLang] || UI_TRANSLATIONS.PT;
                   triggerToast(nextT.langChanged(nextLang));
                 }}
-                className="appearance-none bg-stone-100 hover:bg-stone-200 text-[#162847] text-xs font-bold pl-3 pr-6 py-2 rounded-full cursor-pointer focus:outline-none"
+                className={`appearance-none text-xs font-bold pl-3 pr-6 py-2 rounded-full cursor-pointer focus:outline-none transition ${
+                  darkMode
+                    ? 'bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700'
+                    : 'bg-stone-100 hover:bg-stone-200 text-[#162847]'
+                }`}
               >
                 <option value="PT">🇧🇷 PT</option>
                 <option value="ES">🇦🇷 ES</option>
                 <option value="EN">🇺🇸 EN</option>
               </select>
-              <Globe className="w-3 h-3 text-stone-500 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" />
+              <Globe
+                className={`w-3 h-3 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 ${
+                  darkMode ? 'text-slate-400' : 'text-stone-500'
+                }`}
+              />
             </div>
           </div>
         </div>
 
         <div className="max-w-fit mx-auto mt-2 px-2">
-          <nav className="flex items-center gap-1 bg-white border border-stone-200/80 shadow-md rounded-full p-1 overflow-x-auto max-w-[95vw]">
+          <nav
+            className={`flex items-center gap-1 border shadow-md rounded-full p-1 overflow-x-auto max-w-[95vw] transition-colors ${
+              darkMode
+                ? 'bg-[#1E293B] border-slate-700/80'
+                : 'bg-white border-stone-200/80'
+            }`}
+          >
             {[
               { id: 'passeios', label: t.nav.passeios, icon: MapPin },
               { id: 'ingressos', label: t.nav.ingressos, icon: Ticket },
@@ -877,6 +1004,8 @@ function AppContent() {
                   className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                     isActive
                       ? 'bg-[#F59331] text-white shadow-sm'
+                      : darkMode
+                      ? 'text-slate-200 hover:bg-slate-800'
                       : 'text-[#162847] hover:bg-stone-100'
                   }`}
                 >
@@ -888,7 +1017,11 @@ function AppContent() {
 
             <button
               onClick={() => scrollToSection('frota')}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-[#162847] hover:bg-stone-100 transition cursor-pointer"
+              className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                darkMode
+                  ? 'text-slate-200 hover:bg-slate-800'
+                  : 'text-[#162847] hover:bg-stone-100'
+              }`}
             >
               <ShieldCheck className="w-3.5 h-3.5 text-[#B8864B]" />
               {t.nav.frota}
@@ -896,28 +1029,50 @@ function AppContent() {
 
             <button
               onClick={() => scrollToSection('sobre')}
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-[#162847] hover:bg-stone-100 transition cursor-pointer"
+              className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                darkMode
+                  ? 'text-slate-200 hover:bg-slate-800'
+                  : 'text-[#162847] hover:bg-stone-100'
+              }`}
             >
               {extraT.navSobre}
             </button>
 
             <button
               onClick={() => scrollToSection('faq')}
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-[#162847] hover:bg-stone-100 transition cursor-pointer"
+              className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                darkMode
+                  ? 'text-slate-200 hover:bg-slate-800'
+                  : 'text-[#162847] hover:bg-stone-100'
+              }`}
             >
               {extraT.navFaq}
             </button>
 
-            <div className="h-4 w-[1px] bg-stone-200 mx-0.5" />
+            <div
+              className={`h-4 w-[1px] mx-0.5 ${
+                darkMode ? 'bg-slate-700' : 'bg-stone-200'
+              }`}
+            />
 
             <button
               onClick={() => setIsCartOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-[#162847] hover:bg-amber-50 transition cursor-pointer relative"
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer relative ${
+                darkMode
+                  ? 'text-slate-200 hover:bg-slate-800'
+                  : 'text-[#162847] hover:bg-amber-50'
+              }`}
             >
               <ShoppingCart className="w-3.5 h-3.5 text-[#F59331]" />
               <span>{t.nav.carrinho}</span>
               {cart.length > 0 && (
-                <span className="ml-0.5 px-1.5 py-0.2 text-[10px] font-extrabold bg-[#162847] text-white rounded-full">
+                <span
+                  className={`ml-0.5 px-1.5 py-0.2 text-[10px] font-extrabold rounded-full ${
+                    darkMode
+                      ? 'bg-[#F59331] text-white'
+                      : 'bg-[#162847] text-white'
+                  }`}
+                >
                   {cart.reduce((acc, i) => acc + i.qty, 0)}
                 </span>
               )}
@@ -940,7 +1095,13 @@ function AppContent() {
           alt={t.hero.alt}
           className="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0E1E2F]/65 via-[#0E1E2F]/45 to-[#0E1E2F]/80" />
+        <div
+          className={`absolute inset-0 bg-gradient-to-b ${
+            darkMode
+              ? 'from-[#080E1A]/75 via-[#080E1A]/55 to-[#0B1120]'
+              : 'from-[#0E1E2F]/65 via-[#0E1E2F]/45 to-[#0E1E2F]/80'
+          }`}
+        />
 
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           {[
@@ -1039,28 +1200,53 @@ function AppContent() {
                 <p className="text-xs font-extrabold tracking-[0.22em] text-[#B8864B] uppercase mb-1.5">
                   {t.catalog.eyebrow}
                 </p>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#162847] uppercase tracking-tight">
+                <h2
+                  className={`font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight ${
+                    darkMode ? 'text-white' : 'text-[#162847]'
+                  }`}
+                >
                   {t.catalog.titles[activeCategory]}
                 </h2>
-                <p className="text-sm sm:text-base text-stone-600 max-w-2xl mt-2 leading-relaxed">
+                <p
+                  className={`text-sm sm:text-base max-w-2xl mt-2 leading-relaxed ${
+                    darkMode ? 'text-slate-300' : 'text-stone-600'
+                  }`}
+                >
                   {t.catalog.descBeforeCar}
-                  <strong>{t.catalog.descCarBold}</strong>
+                  <strong className={darkMode ? 'text-white' : ''}>
+                    {t.catalog.descCarBold}
+                  </strong>
                   {t.catalog.descBetween}
-                  <strong>{t.catalog.descVanBold}</strong>
+                  <strong className={darkMode ? 'text-white' : ''}>
+                    {t.catalog.descVanBold}
+                  </strong>
                   {t.catalog.descAfterVan}
-                  <strong>{t.catalog.descInstallmentsBold}</strong>.
+                  <strong className={darkMode ? 'text-amber-300' : ''}>
+                    {t.catalog.descInstallmentsBold}
+                  </strong>
+                  .
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                <div className="inline-flex bg-white p-1 rounded-full border border-stone-200 shadow-xs">
+                <div
+                  className={`inline-flex p-1 rounded-full border shadow-xs ${
+                    darkMode
+                      ? 'bg-[#111827] border-slate-800'
+                      : 'bg-white border-stone-200'
+                  }`}
+                >
                   {['TODOS', 'BRASIL', 'ARGENTINA', 'PARAGUAI'].map((pais) => (
                     <button
                       key={pais}
                       onClick={() => setCountryFilter(pais)}
                       className={`px-3 py-1.5 rounded-full text-[11px] font-extrabold tracking-wider transition cursor-pointer ${
                         countryFilter === pais
-                          ? 'bg-[#162847] text-white'
+                          ? darkMode
+                            ? 'bg-[#F59331] text-white'
+                            : 'bg-[#162847] text-white'
+                          : darkMode
+                          ? 'text-slate-300 hover:text-white'
                           : 'text-stone-600 hover:text-[#162847]'
                       }`}
                     >
@@ -1070,21 +1256,39 @@ function AppContent() {
                 </div>
 
                 <div className="relative">
-                  <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search
+                    className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 ${
+                      darkMode ? 'text-slate-400' : 'text-stone-400'
+                    }`}
+                  />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={t.catalog.searchPlaceholder}
-                    className="w-full sm:w-48 pl-9 pr-4 py-2 rounded-full bg-white border border-stone-200 text-xs font-medium text-[#162847] placeholder:text-stone-400 focus:outline-none focus:border-[#F59331]"
+                    className={`w-full sm:w-48 pl-9 pr-4 py-2 rounded-full border text-xs font-medium focus:outline-none focus:border-[#F59331] ${
+                      darkMode
+                        ? 'bg-[#111827] border-slate-800 text-slate-100 placeholder:text-slate-500'
+                        : 'bg-white border-stone-200 text-[#162847] placeholder:text-stone-400'
+                    }`}
                   />
                 </div>
               </div>
             </div>
 
             {filteredItems.length === 0 ? (
-              <div className="bg-white rounded-2xl p-10 text-center border border-stone-200">
-                <p className="text-stone-600 font-medium">
+              <div
+                className={`rounded-2xl p-10 text-center border ${
+                  darkMode
+                    ? 'bg-[#111827] border-slate-800'
+                    : 'bg-white border-stone-200'
+                }`}
+              >
+                <p
+                  className={`font-medium ${
+                    darkMode ? 'text-slate-300' : 'text-stone-600'
+                  }`}
+                >
                   {t.catalog.emptyText}
                 </p>
                 <button
@@ -1113,9 +1317,17 @@ function AppContent() {
                   return (
                     <article
                       key={item.id}
-                      className="bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
+                      className={`rounded-2xl overflow-hidden border shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group ${
+                        darkMode
+                          ? 'bg-[#111827] border-slate-800 hover:border-slate-700'
+                          : 'bg-white border-stone-200/80'
+                      }`}
                     >
-                      <div className="relative h-56 overflow-hidden bg-stone-200">
+                      <div
+                        className={`relative h-56 overflow-hidden ${
+                          darkMode ? 'bg-slate-900' : 'bg-stone-200'
+                        }`}
+                      >
                         <SmartImage
                           src={item.image}
                           fallbacks={item.fallbackImages}
@@ -1126,7 +1338,13 @@ function AppContent() {
 
                         <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-1.5">
                           <div className="flex items-center gap-1.5">
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 text-[#162847] text-[10px] font-extrabold tracking-wider shadow-xs">
+                            <span
+                              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider shadow-xs ${
+                                darkMode
+                                  ? 'bg-slate-900/90 text-slate-100 border border-slate-700/70'
+                                  : 'bg-white/95 text-[#162847]'
+                              }`}
+                            >
                               <span>{item.countryFlag}</span>
                               {item.countryLabel}
                             </span>
@@ -1140,7 +1358,11 @@ function AppContent() {
                               setSelectedTourId(item.id);
                               setModalVehicleType(selectedType);
                             }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 hover:bg-[#F59331] text-[#162847] hover:text-white text-[10px] font-extrabold tracking-wider shadow-xs transition cursor-pointer"
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full hover:bg-[#F59331] hover:text-white text-[10px] font-extrabold tracking-wider shadow-xs transition cursor-pointer ${
+                              darkMode
+                                ? 'bg-slate-900/90 text-slate-100 border border-slate-700/70'
+                                : 'bg-white/95 text-[#162847]'
+                            }`}
                           >
                             <Search className="w-3 h-3" />
                             {t.catalog.detailsBtn}
@@ -1154,19 +1376,35 @@ function AppContent() {
 
                       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                         <div>
-                          <p className="text-xs text-stone-600 line-clamp-2 mb-3 leading-relaxed">
+                          <p
+                            className={`text-xs line-clamp-2 mb-3 leading-relaxed ${
+                              darkMode ? 'text-slate-300' : 'text-stone-600'
+                            }`}
+                          >
                             {item.shortDesc}
                           </p>
 
                           {item.id === 'cataratas-argentinas' && (
-                            <div className="mb-3 rounded-xl bg-amber-50 border border-amber-200/90 px-3 py-2 text-[11px] text-amber-900 flex items-start gap-1.5 leading-snug">
+                            <div
+                              className={`mb-3 rounded-xl border px-3 py-2 text-[11px] flex items-start gap-1.5 leading-snug ${
+                                darkMode
+                                  ? 'bg-amber-950/40 border-amber-500/30 text-amber-200'
+                                  : 'bg-amber-50 border-amber-200/90 text-amber-900'
+                              }`}
+                            >
                               <AlertTriangle className="w-3.5 h-3.5 text-[#F59331] shrink-0 mt-0.5" />
                               <span>{extraT.gargantaNotice}</span>
                             </div>
                           )}
 
                           {hasVanPrice && (
-                            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#FAF7F2] border border-stone-200/80 mb-3">
+                            <div
+                              className={`grid grid-cols-2 gap-1.5 p-1 rounded-xl border mb-3 ${
+                                darkMode
+                                  ? 'bg-[#0B1120] border-slate-800'
+                                  : 'bg-[#FAF7F2] border-stone-200/80'
+                              }`}
+                            >
                               <button
                                 type="button"
                                 onClick={() =>
@@ -1177,7 +1415,11 @@ function AppContent() {
                                 }
                                 className={`py-1.5 px-2 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${
                                   selectedType === 'car'
-                                    ? 'bg-[#162847] text-white shadow-2xs'
+                                    ? darkMode
+                                      ? 'bg-[#F59331] text-white shadow-2xs'
+                                      : 'bg-[#162847] text-white shadow-2xs'
+                                    : darkMode
+                                    ? 'text-slate-400 hover:text-white'
                                     : 'text-stone-600 hover:text-[#162847]'
                                 }`}
                               >
@@ -1193,7 +1435,11 @@ function AppContent() {
                                 }
                                 className={`py-1.5 px-2 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${
                                   selectedType === 'van'
-                                    ? 'bg-[#162847] text-white shadow-2xs'
+                                    ? darkMode
+                                      ? 'bg-[#F59331] text-white shadow-2xs'
+                                      : 'bg-[#162847] text-white shadow-2xs'
+                                    : darkMode
+                                    ? 'text-slate-400 hover:text-white'
                                     : 'text-stone-600 hover:text-[#162847]'
                                 }`}
                               >
@@ -1202,51 +1448,103 @@ function AppContent() {
                             </div>
                           )}
 
-                          <div className="flex items-end justify-between border-t border-b border-stone-100 py-3 mb-3.5">
+                          <div
+                            className={`flex items-end justify-between border-t border-b py-3 mb-3.5 ${
+                              darkMode
+                                ? 'border-slate-800'
+                                : 'border-stone-100'
+                            }`}
+                          >
                             <div>
                               {item.consultPrice ? (
                                 <>
-                                  <span className="block text-[10px] font-bold tracking-wider text-stone-400 uppercase">
+                                  <span
+                                    className={`block text-[10px] font-bold tracking-wider uppercase ${
+                                      darkMode
+                                        ? 'text-slate-400'
+                                        : 'text-stone-400'
+                                    }`}
+                                  >
                                     {t.catalog.vehicleRateLabel}
                                   </span>
-                                  <span className="text-xl font-extrabold text-[#162847]">
+                                  <span
+                                    className={`text-xl font-extrabold ${
+                                      darkMode
+                                        ? 'text-white'
+                                        : 'text-[#162847]'
+                                    }`}
+                                  >
                                     {t.catalog.consultPrice}
                                   </span>
                                 </>
                               ) : (
                                 <>
-                                  <span className="block text-[10px] font-bold tracking-wider text-stone-400 uppercase">
+                                  <span
+                                    className={`block text-[10px] font-bold tracking-wider uppercase ${
+                                      darkMode
+                                        ? 'text-slate-400'
+                                        : 'text-stone-400'
+                                    }`}
+                                  >
                                     {item.perPerson
                                       ? t.catalog.ticketPerPersonLabel
                                       : selectedType === 'van' && hasVanPrice
                                       ? t.catalog.vanUpTo10Label
                                       : t.catalog.carUpTo6Label}
                                   </span>
-                                  <span className="text-xl sm:text-2xl font-extrabold text-[#162847]">
+                                  <span
+                                    className={`text-xl sm:text-2xl font-extrabold ${
+                                      darkMode
+                                        ? 'text-white'
+                                        : 'text-[#162847]'
+                                    }`}
+                                  >
                                     {formatBRL(activePrice)}
                                   </span>
                                 </>
                               )}
                             </div>
 
-                            <div className="text-right text-[11px] text-stone-500 leading-tight">
+                            <div
+                              className={`text-right text-[11px] leading-tight ${
+                                darkMode ? 'text-slate-400' : 'text-stone-500'
+                              }`}
+                            >
                               {item.consultPrice ? (
                                 <>
-                                  <span className="block font-semibold text-stone-700">
+                                  <span
+                                    className={`block font-semibold ${
+                                      darkMode
+                                        ? 'text-slate-200'
+                                        : 'text-stone-700'
+                                    }`}
+                                  >
                                     {t.catalog.seats6or10}
                                   </span>
                                   <span>{t.catalog.noPerPersonCharge}</span>
                                 </>
                               ) : item.perPerson ? (
                                 <>
-                                  <span className="block font-semibold text-stone-700">
+                                  <span
+                                    className={`block font-semibold ${
+                                      darkMode
+                                        ? 'text-slate-200'
+                                        : 'text-stone-700'
+                                    }`}
+                                  >
                                     {t.catalog.ticketIncluded}
                                   </span>
                                   <span>{t.catalog.parkHoursShort}</span>
                                 </>
                               ) : (
                                 <>
-                                  <span className="block font-semibold text-stone-700">
+                                  <span
+                                    className={`block font-semibold ${
+                                      darkMode
+                                        ? 'text-slate-200'
+                                        : 'text-stone-700'
+                                    }`}
+                                  >
                                     {t.catalog.vehicleFlatNote}
                                   </span>
                                   <span>{t.catalog.upTo10xShort}</span>
@@ -1270,7 +1568,11 @@ function AppContent() {
                                 )
                               }
                               title={t.catalog.shareTourTitle}
-                              className="w-10 h-10 rounded-full border border-stone-200 hover:border-[#162847] flex items-center justify-center text-[#162847] transition shrink-0 cursor-pointer"
+                              className={`w-10 h-10 rounded-full border flex items-center justify-center transition shrink-0 cursor-pointer ${
+                                darkMode
+                                  ? 'border-slate-700 hover:border-amber-400 text-slate-200'
+                                  : 'border-stone-200 hover:border-[#162847] text-[#162847]'
+                              }`}
                             >
                               <Share2 className="w-4 h-4" />
                             </button>
@@ -1303,7 +1605,11 @@ function AppContent() {
 
                           <button
                             onClick={() => addToCart(item, selectedType)}
-                            className="w-full h-9 rounded-full border border-stone-200 hover:border-[#162847] hover:bg-stone-50 text-[#162847] text-[11px] font-extrabold tracking-wider uppercase inline-flex items-center justify-center gap-1 transition cursor-pointer"
+                            className={`w-full h-9 rounded-full border text-[11px] font-extrabold tracking-wider uppercase inline-flex items-center justify-center gap-1 transition cursor-pointer ${
+                              darkMode
+                                ? 'border-slate-700 hover:border-amber-400 hover:bg-slate-800/70 text-slate-200'
+                                : 'border-stone-200 hover:border-[#162847] hover:bg-stone-50 text-[#162847]'
+                            }`}
                           >
                             <Plus className="w-3.5 h-3.5" />
                             {t.catalog.addToCartBtn}
@@ -1316,12 +1622,24 @@ function AppContent() {
               </div>
             )}
 
-            <div className="mt-8 bg-white/90 border border-stone-200/90 rounded-xl px-5 py-3.5 text-xs text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+            <div
+              className={`mt-8 border rounded-xl px-5 py-3.5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs ${
+                darkMode
+                  ? 'bg-[#111827] border-slate-800 text-slate-300'
+                  : 'bg-white/90 border-stone-200/90 text-stone-600'
+              }`}
+            >
               <span>
-                <strong>{t.catalog.bannerBold}</strong>
+                <strong className={darkMode ? 'text-white' : ''}>
+                  {t.catalog.bannerBold}
+                </strong>
                 {t.catalog.bannerText}
               </span>
-              <span className="font-bold text-[#162847] shrink-0">
+              <span
+                className={`font-bold shrink-0 ${
+                  darkMode ? 'text-amber-300' : 'text-[#162847]'
+                }`}
+              >
                 {t.catalog.bannerInstallments}
               </span>
             </div>
@@ -1332,7 +1650,11 @@ function AppContent() {
       {/* FROTA PRIVATIVA */}
       <section
         id="frota"
-        className="w-full py-16 sm:py-20 bg-white border-t border-b border-stone-200/80"
+        className={`w-full py-16 sm:py-20 border-t border-b transition-colors ${
+          darkMode
+            ? 'bg-[#0F172A] border-slate-800/80'
+            : 'bg-white border-stone-200/80'
+        }`}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -1340,15 +1662,29 @@ function AppContent() {
               <p className="text-xs font-extrabold tracking-[0.22em] text-[#B8864B] uppercase mb-1.5">
                 {t.fleet.eyebrow}
               </p>
-              <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#162847] uppercase tracking-tight">
+              <h2
+                className={`font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight ${
+                  darkMode ? 'text-white' : 'text-[#162847]'
+                }`}
+              >
                 {t.fleet.title}
               </h2>
-              <p className="text-sm sm:text-base text-stone-600 max-w-2xl mt-2">
+              <p
+                className={`text-sm sm:text-base max-w-2xl mt-2 ${
+                  darkMode ? 'text-slate-300' : 'text-stone-600'
+                }`}
+              >
                 {t.fleet.desc}
               </p>
             </div>
 
-            <div className="inline-flex bg-[#FAF7F2] p-1.5 rounded-full border border-stone-200 self-start">
+            <div
+              className={`inline-flex p-1.5 rounded-full border self-start ${
+                darkMode
+                  ? 'bg-[#111827] border-slate-800'
+                  : 'bg-[#FAF7F2] border-stone-200'
+              }`}
+            >
               {localizedFleet.map((vehicle) => {
                 const active = vehicle.id === selectedVehicleId;
                 return (
@@ -1361,7 +1697,11 @@ function AppContent() {
                     }}
                     className={`px-4 py-2 rounded-full text-xs font-extrabold transition cursor-pointer ${
                       active
-                        ? 'bg-[#162847] text-white shadow-sm'
+                        ? darkMode
+                          ? 'bg-[#F59331] text-white shadow-sm'
+                          : 'bg-[#162847] text-white shadow-sm'
+                        : darkMode
+                        ? 'text-slate-300 hover:text-white'
                         : 'text-stone-600 hover:text-[#162847]'
                     }`}
                   >
@@ -1374,7 +1714,11 @@ function AppContent() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-4">
-              <div className="relative rounded-2xl overflow-hidden bg-[#162847] border border-stone-200 shadow-lg aspect-[4/3] group">
+              <div
+                className={`relative rounded-2xl overflow-hidden bg-[#162847] border shadow-lg aspect-[4/3] group ${
+                  darkMode ? 'border-slate-800' : 'border-stone-200'
+                }`}
+              >
                 {!imgErrors[currentPhoto.src] ? (
                   <img
                     src={currentPhoto.src}
@@ -1462,7 +1806,13 @@ function AppContent() {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-[#FAF7F2] p-4 rounded-2xl border border-stone-200/80">
+              <div
+                className={`flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-2xl border ${
+                  darkMode
+                    ? 'bg-[#111827] border-slate-800'
+                    : 'bg-[#FAF7F2] border-stone-200/80'
+                }`}
+              >
                 <div className="flex-1">
                   {(() => {
                     const spot =
@@ -1477,7 +1827,11 @@ function AppContent() {
                           </span>
                           {spot.title}
                         </div>
-                        <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                        <p
+                          className={`text-xs sm:text-sm mt-1 ${
+                            darkMode ? 'text-slate-300' : 'text-stone-600'
+                          }`}
+                        >
                           {spot.desc}
                         </p>
                       </div>
@@ -1495,7 +1849,11 @@ function AppContent() {
                       }}
                       className={`px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
                         selectedPhotoIdx === idx
-                          ? 'bg-[#162847] text-white border-[#162847]'
+                          ? darkMode
+                            ? 'bg-[#F59331] text-white border-[#F59331]'
+                            : 'bg-[#162847] text-white border-[#162847]'
+                          : darkMode
+                          ? 'bg-[#1E293B] text-slate-200 border-slate-700 hover:border-[#F59331]'
                           : 'bg-white text-[#162847] border-stone-200 hover:border-[#F59331]'
                       }`}
                     >
@@ -1506,15 +1864,29 @@ function AppContent() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#FAF7F2] rounded-2xl p-6 border border-stone-200/90 space-y-6">
+            <div
+              className={`lg:col-span-5 rounded-2xl p-6 border space-y-6 ${
+                darkMode
+                  ? 'bg-[#111827] border-slate-800'
+                  : 'bg-[#FAF7F2] border-stone-200/90'
+              }`}
+            >
               <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-[#F59331]/15 text-[#D96B14] text-[11px] font-extrabold tracking-wider uppercase">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#F59331]/15 text-[#F59331] text-[11px] font-extrabold tracking-wider uppercase">
                   {currentVehicle.badge}
                 </span>
-                <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#162847] uppercase mt-2">
+                <h3
+                  className={`font-display text-2xl sm:text-3xl font-bold uppercase mt-2 ${
+                    darkMode ? 'text-white' : 'text-[#162847]'
+                  }`}
+                >
                   {currentVehicle.name}
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                <p
+                  className={`text-xs sm:text-sm mt-1 ${
+                    darkMode ? 'text-slate-300' : 'text-stone-600'
+                  }`}
+                >
                   {currentVehicle.subtitle}
                 </p>
               </div>
@@ -1525,10 +1897,18 @@ function AppContent() {
                   return (
                     <div
                       key={idx}
-                      className="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-stone-200/70"
+                      className={`flex items-center gap-2.5 p-3 rounded-xl border ${
+                        darkMode
+                          ? 'bg-[#0F172A] border-slate-800'
+                          : 'bg-white border-stone-200/70'
+                      }`}
                     >
                       <Icon className="w-4 h-4 text-[#F59331] shrink-0" />
-                      <span className="text-xs font-semibold text-[#162847]">
+                      <span
+                        className={`text-xs font-semibold ${
+                          darkMode ? 'text-slate-200' : 'text-[#162847]'
+                        }`}
+                      >
                         {spec.label}
                       </span>
                     </div>
@@ -1536,9 +1916,19 @@ function AppContent() {
                 })}
               </div>
 
-              <div className="bg-white p-4 rounded-xl border border-stone-200 space-y-3">
+              <div
+                className={`p-4 rounded-xl border space-y-3 ${
+                  darkMode
+                    ? 'bg-[#0F172A] border-slate-800'
+                    : 'bg-white border-stone-200'
+                }`}
+              >
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-[#162847]">
+                  <span
+                    className={`font-bold ${
+                      darkMode ? 'text-slate-200' : 'text-[#162847]'
+                    }`}
+                  >
                     {t.fleet.simulatorLabel}
                   </span>
                   <span className="font-extrabold text-[#F59331]">
@@ -1556,18 +1946,32 @@ function AppContent() {
                   onChange={(e) => handleGroupSliderChange(e.target.value)}
                   className="w-full accent-[#F59331] cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-stone-400 font-semibold">
+                <div
+                  className={`flex justify-between text-[10px] font-semibold ${
+                    darkMode ? 'text-slate-400' : 'text-stone-400'
+                  }`}
+                >
                   <span>1</span>
                   <span>{t.fleet.sliderMid}</span>
                   <span>{t.fleet.sliderMax}</span>
                 </div>
-                <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
-                  <span className="text-stone-600">
+                <div
+                  className={`pt-2 border-t flex items-center justify-between text-xs ${
+                    darkMode ? 'border-slate-800' : 'border-stone-100'
+                  }`}
+                >
+                  <span
+                    className={darkMode ? 'text-slate-300' : 'text-stone-600'}
+                  >
                     {t.fleet.estimatedSplit(
                       formatBRL(currentVehicle.basePrice)
                     )}
                   </span>
-                  <span className="font-extrabold text-[#162847] text-sm">
+                  <span
+                    className={`font-extrabold text-sm ${
+                      darkMode ? 'text-amber-300' : 'text-[#162847]'
+                    }`}
+                  >
                     {formatBRL(currentVehicle.basePrice / groupSize)}
                   </span>
                 </div>
@@ -1592,12 +1996,24 @@ function AppContent() {
       {/* QUEM RECEBE VOCÊ + FORMAS DE PAGAMENTO */}
       <section
         id="sobre"
-        className="w-full py-16 sm:py-20 bg-topo-pattern border-b border-stone-200/80"
+        className={`w-full py-16 sm:py-20 bg-topo-pattern border-b ${
+          darkMode ? 'border-slate-800/80' : 'border-stone-200/80'
+        }`}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
-          <div className="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div
+            className={`rounded-2xl border shadow-sm p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${
+              darkMode
+                ? 'bg-[#111827] border-slate-800'
+                : 'bg-white border-stone-200/80'
+            }`}
+          >
             <div className="lg:col-span-4">
-              <div className="relative rounded-2xl overflow-hidden bg-[#162847] border border-stone-200 aspect-[4/5] shadow-md">
+              <div
+                className={`relative rounded-2xl overflow-hidden bg-[#162847] border aspect-[4/5] shadow-md ${
+                  darkMode ? 'border-slate-800' : 'border-stone-200'
+                }`}
+              >
                 <SmartImage
                   src="/fotos/rafael-2r.jpg"
                   fallbacks={[
@@ -1618,12 +2034,22 @@ function AppContent() {
                 <p className="text-xs font-extrabold tracking-[0.22em] text-[#B8864B] uppercase mb-1.5">
                   {extraT.aboutEyebrow}
                 </p>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#162847] uppercase tracking-tight">
+                <h2
+                  className={`font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight ${
+                    darkMode ? 'text-white' : 'text-[#162847]'
+                  }`}
+                >
                   {extraT.aboutTitle}
                 </h2>
-                <p className="text-sm sm:text-base text-stone-600 mt-3 leading-relaxed">
+                <p
+                  className={`text-sm sm:text-base mt-3 leading-relaxed ${
+                    darkMode ? 'text-slate-300' : 'text-stone-600'
+                  }`}
+                >
                   {extraT.aboutBodyPrefix}
-                  <strong className="text-[#162847]">
+                  <strong
+                    className={darkMode ? 'text-white' : 'text-[#162847]'}
+                  >
                     {extraT.aboutBodyBrand}
                   </strong>
                   {extraT.aboutBodySuffix}
@@ -1636,16 +2062,28 @@ function AppContent() {
                   return (
                     <div
                       key={idx}
-                      className="bg-[#FAF7F2] rounded-xl p-4 border border-stone-200/80 flex items-start gap-3"
+                      className={`rounded-xl p-4 border flex items-start gap-3 ${
+                        darkMode
+                          ? 'bg-[#0F172A] border-slate-800'
+                          : 'bg-[#FAF7F2] border-stone-200/80'
+                      }`}
                     >
                       <div className="w-9 h-9 rounded-xl bg-[#F59331]/15 text-[#F59331] flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-xs sm:text-sm font-extrabold text-[#162847]">
+                        <div
+                          className={`text-xs sm:text-sm font-extrabold ${
+                            darkMode ? 'text-slate-100' : 'text-[#162847]'
+                          }`}
+                        >
                           {badge.title}
                         </div>
-                        <p className="text-xs text-stone-600 mt-0.5">
+                        <p
+                          className={`text-xs mt-0.5 ${
+                            darkMode ? 'text-slate-400' : 'text-stone-600'
+                          }`}
+                        >
                           {badge.desc}
                         </p>
                       </div>
@@ -1662,7 +2100,11 @@ function AppContent() {
               <p className="text-xs font-extrabold tracking-[0.22em] text-[#B8864B] uppercase mb-1.5">
                 {extraT.paymentEyebrow}
               </p>
-              <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#162847] uppercase tracking-tight">
+              <h2
+                className={`font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight ${
+                  darkMode ? 'text-white' : 'text-[#162847]'
+                }`}
+              >
                 {extraT.paymentTitle}
               </h2>
             </div>
@@ -1673,16 +2115,34 @@ function AppContent() {
                 return (
                   <div
                     key={idx}
-                    className="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-xs flex items-start gap-4"
+                    className={`rounded-2xl p-6 border shadow-xs flex items-start gap-4 ${
+                      darkMode
+                        ? 'bg-[#111827] border-slate-800'
+                        : 'bg-white border-stone-200/80'
+                    }`}
                   >
-                    <div className="w-11 h-11 rounded-2xl bg-[#162847] text-[#F3C669] flex items-center justify-center shrink-0">
+                    <div
+                      className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${
+                        darkMode
+                          ? 'bg-[#1E293B] text-[#F3C669] border border-slate-700'
+                          : 'bg-[#162847] text-[#F3C669]'
+                      }`}
+                    >
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-base font-extrabold text-[#162847]">
+                      <h3
+                        className={`text-base font-extrabold ${
+                          darkMode ? 'text-white' : 'text-[#162847]'
+                        }`}
+                      >
                         {method.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed">
+                      <p
+                        className={`text-xs sm:text-sm mt-1.5 leading-relaxed ${
+                          darkMode ? 'text-slate-300' : 'text-stone-600'
+                        }`}
+                      >
                         {method.desc}
                       </p>
                     </div>
@@ -1697,14 +2157,22 @@ function AppContent() {
       {/* PERGUNTAS FREQUENTES (FAQ) */}
       <section
         id="faq"
-        className="w-full py-16 sm:py-20 bg-white border-b border-stone-200/80"
+        className={`w-full py-16 sm:py-20 border-b transition-colors ${
+          darkMode
+            ? 'bg-[#0F172A] border-slate-800/80'
+            : 'bg-white border-stone-200/80'
+        }`}
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10">
             <p className="text-xs font-extrabold tracking-[0.22em] text-[#B8864B] uppercase mb-1.5">
               {extraT.faqEyebrow}
             </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#162847] uppercase tracking-tight">
+            <h2
+              className={`font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight ${
+                darkMode ? 'text-white' : 'text-[#162847]'
+              }`}
+            >
               {extraT.faqTitle}
             </h2>
           </div>
@@ -1715,25 +2183,45 @@ function AppContent() {
               return (
                 <div
                   key={faq.id}
-                  className="bg-[#FAF7F2] rounded-2xl border border-stone-200/80 overflow-hidden transition-all"
+                  className={`rounded-2xl border overflow-hidden transition-all ${
+                    darkMode
+                      ? 'bg-[#111827] border-slate-800'
+                      : 'bg-[#FAF7F2] border-stone-200/80'
+                  }`}
                 >
                   <button
                     type="button"
                     onClick={() => toggleFaq(faq.id)}
-                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-stone-100/70 transition cursor-pointer"
+                    className={`w-full px-5 py-4 text-left flex items-center justify-between gap-4 transition cursor-pointer ${
+                      darkMode ? 'hover:bg-slate-800/60' : 'hover:bg-stone-100/70'
+                    }`}
                   >
-                    <span className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-extrabold text-[#162847]">
+                    <span
+                      className={`inline-flex items-center gap-2.5 text-xs sm:text-sm font-extrabold ${
+                        darkMode ? 'text-slate-100' : 'text-[#162847]'
+                      }`}
+                    >
                       <HelpCircle className="w-4 h-4 text-[#F59331] shrink-0" />
                       <span>{faq.q}</span>
                     </span>
                     {isOpen ? (
                       <ChevronUp className="w-4 h-4 text-[#F59331] shrink-0" />
                     ) : (
-                      <ChevronDown className="w-4 h-4 text-stone-400 shrink-0" />
+                      <ChevronDown
+                        className={`w-4 h-4 shrink-0 ${
+                          darkMode ? 'text-slate-400' : 'text-stone-400'
+                        }`}
+                      />
                     )}
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-4 pt-1 border-t border-stone-200/60 text-xs sm:text-sm text-stone-600 leading-relaxed bg-white">
+                    <div
+                      className={`px-5 pb-4 pt-2 border-t text-xs sm:text-sm leading-relaxed ${
+                        darkMode
+                          ? 'border-slate-800 text-slate-300 bg-[#0B1120]/70'
+                          : 'border-stone-200/60 text-stone-600 bg-white'
+                      }`}
+                    >
                       {faq.a}
                     </div>
                   )}
@@ -1745,15 +2233,27 @@ function AppContent() {
       </section>
 
       {/* ATENDIMENTO PERSONALIZADO */}
-      <section className="w-full py-16 sm:py-20 bg-[#FAF7F2]">
+      <section
+        className={`w-full py-16 sm:py-20 transition-colors ${
+          darkMode ? 'bg-[#0B1120]' : 'bg-[#FAF7F2]'
+        }`}
+      >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <p className="text-xs font-extrabold tracking-[0.24em] text-[#B8864B] uppercase mb-2">
             {t.customService.eyebrow}
           </p>
-          <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#162847] uppercase tracking-tight">
+          <h2
+            className={`font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight ${
+              darkMode ? 'text-white' : 'text-[#162847]'
+            }`}
+          >
             {t.customService.title}
           </h2>
-          <p className="text-sm sm:text-base text-stone-600 max-w-2xl mx-auto mt-3 leading-relaxed">
+          <p
+            className={`text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed ${
+              darkMode ? 'text-slate-300' : 'text-stone-600'
+            }`}
+          >
             {t.customService.desc}
           </p>
 
@@ -1768,7 +2268,11 @@ function AppContent() {
 
             <button
               onClick={() => handleShare(BRAND_CONFIG.name, t.shareCardText)}
-              className="px-6 py-3.5 rounded-full bg-white hover:bg-stone-50 border border-stone-300 text-[#162847] text-xs sm:text-sm font-extrabold tracking-wider uppercase inline-flex items-center gap-2 transition cursor-pointer"
+              className={`px-6 py-3.5 rounded-full border text-xs sm:text-sm font-extrabold tracking-wider uppercase inline-flex items-center gap-2 transition cursor-pointer ${
+                darkMode
+                  ? 'bg-[#111827] hover:bg-slate-800 border-slate-700 text-slate-100'
+                  : 'bg-white hover:bg-stone-50 border-stone-300 text-[#162847]'
+              }`}
             >
               <Share2 className="w-4 h-4" />
               {t.customService.shareCardBtn}
@@ -1778,17 +2282,37 @@ function AppContent() {
       </section>
 
       {/* FOOTER */}
-      <footer className="w-full bg-[#F3EFE8] border-t border-stone-200/90 pt-14 pb-10">
+      <footer
+        className={`w-full border-t pt-14 pb-10 transition-colors ${
+          darkMode
+            ? 'bg-[#080D1A] border-slate-800'
+            : 'bg-[#F3EFE8] border-stone-200/90'
+        }`}
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-[11px] font-extrabold tracking-[0.22em] text-[#8C7A6B] uppercase">
+            <p
+              className={`text-[11px] font-extrabold tracking-[0.22em] uppercase ${
+                darkMode ? 'text-slate-400' : 'text-[#8C7A6B]'
+              }`}
+            >
               {t.footer.googleEyebrow}
             </p>
-            <h3 className="font-script text-3xl sm:text-4xl font-bold text-[#162847] mt-1">
+            <h3
+              className={`font-script text-3xl sm:text-4xl font-bold mt-1 ${
+                darkMode ? 'text-white' : 'text-[#162847]'
+              }`}
+            >
               {t.footer.googleHeadline}
             </h3>
 
-            <div className="inline-flex flex-wrap items-center justify-center gap-2 mt-3 bg-white px-4 py-2 rounded-full border border-stone-200/80 shadow-2xs">
+            <div
+              className={`inline-flex flex-wrap items-center justify-center gap-2 mt-3 px-4 py-2 rounded-full border shadow-2xs ${
+                darkMode
+                  ? 'bg-[#111827] border-slate-800'
+                  : 'bg-white border-stone-200/80'
+              }`}
+            >
               <div className="flex items-center gap-0.5 text-[#F59331]">
                 {[...Array(5)].map((_, i) => (
                   <Star
@@ -1797,18 +2321,34 @@ function AppContent() {
                   />
                 ))}
               </div>
-              <span className="text-sm font-extrabold text-[#162847]">
+              <span
+                className={`text-sm font-extrabold ${
+                  darkMode ? 'text-white' : 'text-[#162847]'
+                }`}
+              >
                 {t.footer.ratingValue}
               </span>
-              <span className="text-xs text-stone-500">
+              <span
+                className={`text-xs ${
+                  darkMode ? 'text-slate-400' : 'text-stone-500'
+                }`}
+              >
                 ({t.footer.reviewsCount})
               </span>
-              <span className="text-xs font-bold text-[#162847]">
+              <span
+                className={`text-xs font-bold ${
+                  darkMode ? 'text-slate-200' : 'text-[#162847]'
+                }`}
+              >
                 {t.footer.agencyLabel}
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-stone-600 mt-3 leading-relaxed">
+            <p
+              className={`text-xs sm:text-sm mt-3 leading-relaxed ${
+                darkMode ? 'text-slate-300' : 'text-stone-600'
+              }`}
+            >
               {t.footer.googleBody}
             </p>
 
@@ -1817,20 +2357,34 @@ function AppContent() {
                 href={BRAND_CONFIG.googleReviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-full bg-[#162847] hover:bg-[#1F3761] text-white text-xs font-extrabold tracking-wider uppercase transition"
+                className={`px-5 py-2.5 rounded-full text-xs font-extrabold tracking-wider uppercase transition ${
+                  darkMode
+                    ? 'bg-[#F59331] hover:bg-[#E07E1E] text-white'
+                    : 'bg-[#162847] hover:bg-[#1F3761] text-white'
+                }`}
               >
                 {t.footer.rateGoogleBtn}
               </a>
               <button
                 onClick={() => setShowReviewsModal(true)}
-                className="px-5 py-2.5 rounded-full bg-white hover:bg-stone-50 border border-stone-300 text-[#162847] text-xs font-extrabold tracking-wider uppercase transition cursor-pointer"
+                className={`px-5 py-2.5 rounded-full border text-xs font-extrabold tracking-wider uppercase transition cursor-pointer ${
+                  darkMode
+                    ? 'bg-[#111827] hover:bg-slate-800 border-slate-700 text-slate-100'
+                    : 'bg-white hover:bg-stone-50 border-stone-300 text-[#162847]'
+                }`}
               >
                 {t.footer.viewReviewsBtn}
               </button>
             </div>
           </div>
 
-          <div className="border-t border-stone-300/70 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-600">
+          <div
+            className={`border-t pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs ${
+              darkMode
+                ? 'border-slate-800 text-slate-400'
+                : 'border-stone-300/70 text-stone-600'
+            }`}
+          >
             <div className="flex items-center gap-3">
               <BrandLogo
                 sizeClass="w-9 h-9"
@@ -1838,7 +2392,11 @@ function AppContent() {
                 onImgError={() => setLogoError(true)}
               />
               <div>
-                <span className="font-extrabold text-[#162847]">
+                <span
+                  className={`font-extrabold ${
+                    darkMode ? 'text-slate-100' : 'text-[#162847]'
+                  }`}
+                >
                   {BRAND_CONFIG.name}
                 </span>
                 <span className="mx-1.5">·</span>
@@ -1846,7 +2404,9 @@ function AppContent() {
                   href="https://cadastur.turismo.gov.br/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline hover:text-[#162847]"
+                  className={`underline ${
+                    darkMode ? 'hover:text-white' : 'hover:text-[#162847]'
+                  }`}
                 >
                   {t.footer.checkCadastur}
                 </a>
@@ -1857,7 +2417,11 @@ function AppContent() {
 
             <button
               onClick={() => triggerToast(t.cookieToast)}
-              className="text-stone-500 hover:text-[#162847] underline cursor-pointer"
+              className={`underline cursor-pointer ${
+                darkMode
+                  ? 'text-slate-400 hover:text-white'
+                  : 'text-stone-500 hover:text-[#162847]'
+              }`}
             >
               {t.footer.cookiePrefs}
             </button>
@@ -1868,11 +2432,15 @@ function AppContent() {
       {/* MODAL DETALHES DO PASSEIO */}
       {selectedTour && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setSelectedTourId(null)}
         >
           <div
-            className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200"
+            className={`rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border ${
+              darkMode
+                ? 'bg-[#111827] border-slate-800 text-slate-100'
+                : 'bg-white border-stone-200 text-[#162847]'
+            }`}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative h-60 sm:h-72 bg-stone-900">
@@ -1906,15 +2474,33 @@ function AppContent() {
             </div>
 
             <div className="p-6 space-y-5">
-              <p className="text-sm text-stone-700 leading-relaxed">
+              <p
+                className={`text-sm leading-relaxed ${
+                  darkMode ? 'text-slate-300' : 'text-stone-700'
+                }`}
+              >
                 {selectedTour.shortDesc}
               </p>
 
               {selectedTour.docWarningText && (
-                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 flex items-start gap-2.5 text-xs text-red-900">
-                  <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                <div
+                  className={`p-3.5 rounded-xl border flex items-start gap-2.5 text-xs ${
+                    darkMode
+                      ? 'bg-red-950/50 border-red-500/30 text-red-200'
+                      : 'bg-red-50 border-red-200 text-red-900'
+                  }`}
+                >
+                  <AlertTriangle
+                    className={`w-4 h-4 shrink-0 mt-0.5 ${
+                      darkMode ? 'text-red-400' : 'text-red-600'
+                    }`}
+                  />
                   <div>
-                    <strong className="block font-extrabold uppercase text-[11px] text-red-700 mb-0.5">
+                    <strong
+                      className={`block font-extrabold uppercase text-[11px] mb-0.5 ${
+                        darkMode ? 'text-red-300' : 'text-red-700'
+                      }`}
+                    >
                       {t.tourModal.docHeading}
                     </strong>
                     <span>{selectedTour.docWarningText}</span>
@@ -1923,16 +2509,22 @@ function AppContent() {
               )}
 
               <div>
-                <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#162847] mb-2.5">
+                <h4
+                  className={`text-xs font-extrabold uppercase tracking-wider mb-2.5 ${
+                    darkMode ? 'text-amber-300' : 'text-[#162847]'
+                  }`}
+                >
                   {t.tourModal.detailsHeading}
                 </h4>
                 <ul className="space-y-2">
                   {selectedTour.highlights.map((h, i) => (
                     <li
                       key={i}
-                      className="flex items-start gap-2 text-xs sm:text-sm text-stone-700"
+                      className={`flex items-start gap-2 text-xs sm:text-sm ${
+                        darkMode ? 'text-slate-300' : 'text-stone-700'
+                      }`}
                     >
-                      <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -1940,15 +2532,31 @@ function AppContent() {
               </div>
 
               {selectedTour.notes && (
-                <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 flex items-start gap-2 text-xs text-amber-900">
+                <div
+                  className={`p-3.5 rounded-xl border flex items-start gap-2 text-xs ${
+                    darkMode
+                      ? 'bg-amber-950/40 border-amber-500/30 text-amber-200'
+                      : 'bg-amber-50 border-amber-200/80 text-amber-900'
+                  }`}
+                >
                   <Info className="w-4 h-4 text-[#F59331] shrink-0 mt-0.5" />
                   <span>{selectedTour.notes}</span>
                 </div>
               )}
 
               {!selectedTour.consultPrice && !selectedTour.perPerson && (
-                <div className="bg-[#FAF7F2] p-4 rounded-xl border border-stone-200 space-y-2.5">
-                  <span className="block text-xs font-bold text-[#162847]">
+                <div
+                  className={`p-4 rounded-xl border space-y-2.5 ${
+                    darkMode
+                      ? 'bg-[#0F172A] border-slate-800'
+                      : 'bg-[#FAF7F2] border-stone-200'
+                  }`}
+                >
+                  <span
+                    className={`block text-xs font-bold ${
+                      darkMode ? 'text-slate-200' : 'text-[#162847]'
+                    }`}
+                  >
                     {t.tourModal.selectVehicleHeading}
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1957,7 +2565,11 @@ function AppContent() {
                       onClick={() => setModalVehicleType('car')}
                       className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                         modalVehicleType === 'car'
-                          ? 'bg-[#162847] text-white border-[#162847]'
+                          ? darkMode
+                            ? 'bg-[#F59331] text-white border-[#F59331]'
+                            : 'bg-[#162847] text-white border-[#162847]'
+                          : darkMode
+                          ? 'bg-[#1E293B] text-slate-200 border-slate-700'
                           : 'bg-white text-[#162847] border-stone-200'
                       }`}
                     >
@@ -1974,7 +2586,11 @@ function AppContent() {
                       onClick={() => setModalVehicleType('van')}
                       className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                         modalVehicleType === 'van'
-                          ? 'bg-[#162847] text-white border-[#162847]'
+                          ? darkMode
+                            ? 'bg-[#F59331] text-white border-[#F59331]'
+                            : 'bg-[#162847] text-white border-[#162847]'
+                          : darkMode
+                          ? 'bg-[#1E293B] text-slate-200 border-slate-700'
                           : 'bg-white text-[#162847] border-stone-200'
                       }`}
                     >
@@ -1997,7 +2613,11 @@ function AppContent() {
                     addToCart(selectedTour, modalVehicleType);
                     setSelectedTourId(null);
                   }}
-                  className="flex-1 py-3 px-4 rounded-full border border-[#162847] text-[#162847] hover:bg-stone-50 text-xs font-extrabold uppercase tracking-wider cursor-pointer"
+                  className={`flex-1 py-3 px-4 rounded-full border text-xs font-extrabold uppercase tracking-wider cursor-pointer ${
+                    darkMode
+                      ? 'border-slate-700 text-slate-100 hover:bg-slate-800'
+                      : 'border-[#162847] text-[#162847] hover:bg-stone-50'
+                  }`}
                 >
                   {t.tourModal.addToCart}
                 </button>
@@ -2036,23 +2656,39 @@ function AppContent() {
       {/* GAVETA DO CARRINHO / ROTEIRO */}
       {isCartOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex justify-end"
+          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex justify-end"
           onClick={() => setIsCartOpen(false)}
         >
           <div
-            className="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl"
+            className={`w-full max-w-md h-full flex flex-col justify-between shadow-2xl border-l ${
+              darkMode
+                ? 'bg-[#111827] border-slate-800 text-slate-100'
+                : 'bg-white border-stone-200 text-[#162847]'
+            }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-5 border-b border-stone-200 flex items-center justify-between">
+            <div
+              className={`p-5 border-b flex items-center justify-between ${
+                darkMode ? 'border-slate-800' : 'border-stone-200'
+              }`}
+            >
               <div className="flex items-center gap-2">
                 <ShoppingCart className="w-5 h-5 text-[#F59331]" />
-                <h3 className="font-display text-xl font-bold text-[#162847] uppercase">
+                <h3
+                  className={`font-display text-xl font-bold uppercase ${
+                    darkMode ? 'text-white' : 'text-[#162847]'
+                  }`}
+                >
                   {t.cart.title}
                 </h3>
               </div>
               <button
                 onClick={() => setIsCartOpen(false)}
-                className="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-600 cursor-pointer"
+                className={`w-8 h-8 rounded-full flex items-center justify-center cursor-pointer ${
+                  darkMode
+                    ? 'hover:bg-slate-800 text-slate-400'
+                    : 'hover:bg-stone-100 text-stone-600'
+                }`}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2061,11 +2697,23 @@ function AppContent() {
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {hydratedCart.length === 0 ? (
                 <div className="text-center py-12 space-y-2">
-                  <ShoppingCart className="w-10 h-10 text-stone-300 mx-auto" />
-                  <p className="text-sm font-bold text-[#162847]">
+                  <ShoppingCart
+                    className={`w-10 h-10 mx-auto ${
+                      darkMode ? 'text-slate-700' : 'text-stone-300'
+                    }`}
+                  />
+                  <p
+                    className={`text-sm font-bold ${
+                      darkMode ? 'text-slate-200' : 'text-[#162847]'
+                    }`}
+                  >
                     {t.cart.emptyTitle}
                   </p>
-                  <p className="text-xs text-stone-500 max-w-xs mx-auto">
+                  <p
+                    className={`text-xs max-w-xs mx-auto ${
+                      darkMode ? 'text-slate-400' : 'text-stone-500'
+                    }`}
+                  >
                     {t.cart.emptyDesc}
                   </p>
                 </div>
@@ -2073,17 +2721,29 @@ function AppContent() {
                 hydratedCart.map((item) => (
                   <div
                     key={item.cartKey}
-                    className="bg-[#FAF7F2] p-3.5 rounded-xl border border-stone-200/80 space-y-2.5"
+                    className={`p-3.5 rounded-xl border space-y-2.5 ${
+                      darkMode
+                        ? 'bg-[#0F172A] border-slate-800'
+                        : 'bg-[#FAF7F2] border-stone-200/80'
+                    }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#B8864B]">
                           {item.countryLabel}
                         </span>
-                        <h4 className="text-xs font-extrabold text-[#162847] leading-snug">
+                        <h4
+                          className={`text-xs font-extrabold leading-snug ${
+                            darkMode ? 'text-slate-100' : 'text-[#162847]'
+                          }`}
+                        >
                           {item.title}
                         </h4>
-                        <p className="text-[11px] text-stone-500">
+                        <p
+                          className={`text-[11px] ${
+                            darkMode ? 'text-slate-400' : 'text-stone-500'
+                          }`}
+                        >
                           {item.vehicleLabel}
                         </p>
                       </div>
@@ -2097,25 +2757,47 @@ function AppContent() {
                     </div>
 
                     <div className="flex items-center justify-between pt-1">
-                      <div className="inline-flex items-center gap-2 bg-white border border-stone-200 rounded-full px-2 py-0.5">
+                      <div
+                        className={`inline-flex items-center gap-2 border rounded-full px-2 py-0.5 ${
+                          darkMode
+                            ? 'bg-[#1E293B] border-slate-700'
+                            : 'bg-white border-stone-200'
+                        }`}
+                      >
                         <button
                           onClick={() => updateCartQty(item.cartKey, -1)}
-                          className="w-5 h-5 flex items-center justify-center text-stone-600 hover:text-[#162847] cursor-pointer"
+                          className={`w-5 h-5 flex items-center justify-center cursor-pointer ${
+                            darkMode
+                              ? 'text-slate-300 hover:text-white'
+                              : 'text-stone-600 hover:text-[#162847]'
+                          }`}
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="text-xs font-extrabold text-[#162847] w-4 text-center">
+                        <span
+                          className={`text-xs font-extrabold w-4 text-center ${
+                            darkMode ? 'text-white' : 'text-[#162847]'
+                          }`}
+                        >
                           {item.qty}
                         </span>
                         <button
                           onClick={() => updateCartQty(item.cartKey, 1)}
-                          className="w-5 h-5 flex items-center justify-center text-stone-600 hover:text-[#162847] cursor-pointer"
+                          className={`w-5 h-5 flex items-center justify-center cursor-pointer ${
+                            darkMode
+                              ? 'text-slate-300 hover:text-white'
+                              : 'text-stone-600 hover:text-[#162847]'
+                          }`}
                         >
                           <Plus className="w-3 h-3" />
                         </button>
                       </div>
 
-                      <span className="text-xs font-extrabold text-[#162847]">
+                      <span
+                        className={`text-xs font-extrabold ${
+                          darkMode ? 'text-amber-300' : 'text-[#162847]'
+                        }`}
+                      >
                         {item.isConsult
                           ? t.catalog.consultPrice
                           : item.priceDisplayOverride
@@ -2128,9 +2810,17 @@ function AppContent() {
               )}
 
               {hydratedCart.length > 0 && (
-                <div className="space-y-3 pt-2 border-t border-stone-200">
+                <div
+                  className={`space-y-3 pt-2 border-t ${
+                    darkMode ? 'border-slate-800' : 'border-stone-200'
+                  }`}
+                >
                   <div>
-                    <label className="block text-[11px] font-bold text-stone-600 mb-1">
+                    <label
+                      className={`block text-[11px] font-bold mb-1 ${
+                        darkMode ? 'text-slate-300' : 'text-stone-600'
+                      }`}
+                    >
                       <Calendar className="w-3.5 h-3.5 inline mr-1 text-[#F59331]" />
                       {t.cart.travelDateLabel}
                     </label>
@@ -2138,12 +2828,20 @@ function AppContent() {
                       type="date"
                       value={travelDate}
                       onChange={(e) => setTravelDate(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#162847]"
+                      className={`w-full px-3 py-2 rounded-xl border text-xs ${
+                        darkMode
+                          ? 'bg-[#0F172A] border-slate-700 text-slate-100'
+                          : 'border-stone-200 text-[#162847]'
+                      }`}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-stone-600 mb-1">
+                    <label
+                      className={`block text-[11px] font-bold mb-1 ${
+                        darkMode ? 'text-slate-300' : 'text-stone-600'
+                      }`}
+                    >
                       <Users className="w-3.5 h-3.5 inline mr-1 text-[#F59331]" />
                       {t.cart.travelersCountLabel}
                     </label>
@@ -2155,7 +2853,11 @@ function AppContent() {
                         setTravelersCount(e.target.value);
                       }}
                       placeholder={t.cart.travelersPlaceholder}
-                      className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#162847]"
+                      className={`w-full px-3 py-2 rounded-xl border text-xs ${
+                        darkMode
+                          ? 'bg-[#0F172A] border-slate-700 text-slate-100 placeholder:text-slate-500'
+                          : 'border-stone-200 text-[#162847]'
+                      }`}
                     />
                   </div>
                 </div>
@@ -2163,16 +2865,34 @@ function AppContent() {
             </div>
 
             {hydratedCart.length > 0 && (
-              <div className="p-5 border-t border-stone-200 bg-[#FAF7F2] space-y-3">
+              <div
+                className={`p-5 border-t space-y-3 ${
+                  darkMode
+                    ? 'border-slate-800 bg-[#0F172A]'
+                    : 'border-stone-200 bg-[#FAF7F2]'
+                }`}
+              >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-stone-600">
+                  <span
+                    className={`text-xs font-bold ${
+                      darkMode ? 'text-slate-300' : 'text-stone-600'
+                    }`}
+                  >
                     {t.cart.estimatedTotal}
                   </span>
                   <div className="text-right">
-                    <span className="text-lg font-extrabold text-[#162847] block">
+                    <span
+                      className={`text-lg font-extrabold block ${
+                        darkMode ? 'text-amber-300' : 'text-[#162847]'
+                      }`}
+                    >
                       {formatBRL(cartTotal)}
                     </span>
-                    <span className="text-[10px] text-stone-500">
+                    <span
+                      className={`text-[10px] ${
+                        darkMode ? 'text-slate-400' : 'text-stone-500'
+                      }`}
+                    >
                       {t.cart.installmentsNote}
                       {hasConsultItems ? ` ${t.cart.plusConsult}` : ''}
                     </span>
@@ -2195,25 +2915,39 @@ function AppContent() {
       {/* MODAL DEPOIMENTOS */}
       {showReviewsModal && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setShowReviewsModal(false)}
         >
           <div
-            className="bg-white rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl space-y-4"
+            className={`rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl space-y-4 border ${
+              darkMode
+                ? 'bg-[#111827] border-slate-800 text-slate-100'
+                : 'bg-white border-stone-200 text-[#162847]'
+            }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-stone-200 pb-3">
+            <div
+              className={`flex items-center justify-between border-b pb-3 ${
+                darkMode ? 'border-slate-800' : 'border-stone-200'
+              }`}
+            >
               <div>
                 <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#F59331]">
                   {t.reviewsModal.googleBadge}
                 </span>
-                <h3 className="font-display text-2xl font-bold text-[#162847] uppercase">
+                <h3
+                  className={`font-display text-2xl font-bold uppercase ${
+                    darkMode ? 'text-white' : 'text-[#162847]'
+                  }`}
+                >
                   {t.reviewsModal.title}
                 </h3>
               </div>
               <button
                 onClick={() => setShowReviewsModal(false)}
-                className="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center cursor-pointer"
+                className={`w-8 h-8 rounded-full flex items-center justify-center cursor-pointer ${
+                  darkMode ? 'hover:bg-slate-800' : 'hover:bg-stone-100'
+                }`}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2223,12 +2957,24 @@ function AppContent() {
               {localizedReviews.map((rev, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-xl bg-[#FAF7F2] border border-stone-200/80 space-y-1.5"
+                  className={`p-4 rounded-xl border space-y-1.5 ${
+                    darkMode
+                      ? 'bg-[#0F172A] border-slate-800'
+                      : 'bg-[#FAF7F2] border-stone-200/80'
+                  }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold text-[#162847]">
+                    <span
+                      className={`text-xs font-extrabold ${
+                        darkMode ? 'text-slate-100' : 'text-[#162847]'
+                      }`}
+                    >
                       {rev.name} ·{' '}
-                      <span className="font-normal text-stone-500">
+                      <span
+                        className={`font-normal ${
+                          darkMode ? 'text-slate-400' : 'text-stone-500'
+                        }`}
+                      >
                         {rev.origin}
                       </span>
                     </span>
@@ -2244,7 +2990,11 @@ function AppContent() {
                   <p className="text-[11px] font-semibold text-[#B8864B]">
                     {rev.tour}
                   </p>
-                  <p className="text-xs text-stone-700 leading-relaxed">
+                  <p
+                    className={`text-xs leading-relaxed ${
+                      darkMode ? 'text-slate-300' : 'text-stone-700'
+                    }`}
+                  >
                     “{rev.text}”
                   </p>
                 </div>
@@ -2281,7 +3031,13 @@ function AppContent() {
 
       {/* TOAST */}
       {toastMsg && (
-        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#162847] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-white/15">
+        <div
+          className={`fixed bottom-5 left-1/2 -translate-x-1/2 z-50 text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border ${
+            darkMode
+              ? 'bg-[#1E293B] text-amber-200 border-amber-400/30'
+              : 'bg-[#162847] text-white border-white/15'
+          }`}
+        >
           {toastMsg}
         </div>
       )}
