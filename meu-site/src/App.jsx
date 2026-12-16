@@ -791,6 +791,13 @@ function AppContent() {
         }
 
         .font-display { font-family: 'Oswald', sans-serif; }
+        .font-display { font-family: 'Oswald', sans-serif; }
+        .font-script { font-family: 'Caveat', cursive; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        #topo h1 {
+          color: #FFFFFF !important;
+        }
         .font-script { font-family: 'Caveat', cursive; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
 
@@ -1113,6 +1120,12 @@ function AppContent() {
         id="topo"
         className="w-full relative pt-32 sm:pt-36 pb-16 min-h-[85vh] sm:min-h-[88vh] flex items-center justify-center overflow-hidden bg-[#0C0C0B]"
       >
+        <h1
+            style={{ color: '#FFFFFF' }}
+            className="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight uppercase leading-[0.95] drop-shadow-lg !text-white"
+          >
+            {t.hero.title}
+          </h1>
         <SmartImage
           src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=2000&q=85"
           fallbacks={[
