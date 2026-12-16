@@ -36,6 +36,33 @@ import BrandLogo from './components/BrandLogo';
 import SmartImage from './components/SmartImage';
 import TicketsSection from './components/TicketsSection';
 
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="min-h-screen bg-zinc-950 p-6 text-zinc-100">
+          <div className="mx-auto max-w-2xl rounded-2xl border border-rose-500/40 bg-zinc-900 p-6">
+            <h2 className="text-lg font-bold text-rose-400">
+              Erro ao renderizar a interface
+            </h2>
+            <pre className="mt-3 overflow-x-auto rounded-lg bg-zinc-950 p-4 text-xs text-rose-200">
+              {String(this.state.error?.stack || this.state.error)}
+            </pre>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 const FAQ_ITEMS = [
   {
     id: 'docs-fronteira',
