@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  Camera,
   Check,
   ChevronDown,
   ChevronUp,
@@ -26,7 +27,7 @@ import {
   X,
   ZoomIn
 } from 'lucide-react';
-import { BRAND_CONFIG } from './config/brand';
+import { BRAND_CONFIG, ARGENTINA_DOC_WARNING } from './config/brand';
 import { CATALOG_ITEMS } from './data/catalog';
 import { FLEET_DATA } from './data/fleet';
 import { TICKET_ATTRACTIONS } from './data/tickets';
@@ -35,33 +36,6 @@ import { UI_TRANSLATIONS } from './data/translations';
 import BrandLogo from './components/BrandLogo';
 import SmartImage from './components/SmartImage';
 import TicketsSection from './components/TicketsSection';
-
-export class ErrorBoundary extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { error: null };
-  }
-  static getDerivedStateFromError(error) {
-    return { error };
-  }
-  render() {
-    if (this.state.error) {
-      return (
-        <div className="min-h-screen bg-zinc-950 p-6 text-zinc-100">
-          <div className="mx-auto max-w-2xl rounded-2xl border border-rose-500/40 bg-zinc-900 p-6">
-            <h2 className="text-lg font-bold text-rose-400">
-              Erro ao renderizar a interface
-            </h2>
-            <pre className="mt-3 overflow-x-auto rounded-lg bg-zinc-950 p-4 text-xs text-rose-200">
-              {String(this.state.error?.stack || this.state.error)}
-            </pre>
-          </div>
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
 
 const FAQ_ITEMS = [
   {
@@ -982,7 +956,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Formas de pagamento */}
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
               SEM SURPRESA
