@@ -1,4 +1,3 @@
-import React, { useEffect, useMemo, useState } from 'react';
 import {
   Camera,
   Check,
@@ -10,7 +9,6 @@ import {
   FileCheck2,
   Globe,
   HelpCircle,
-  Instagram,
   MapPin,
   MessageCircle,
   Phone,
@@ -34,9 +32,9 @@ import { FLEET_DATA } from './data/fleet';
 import { TICKET_ATTRACTIONS } from './data/tickets';
 import { REVIEWS } from './data/reviews';
 import { UI_TRANSLATIONS } from './data/translations';
-import { BrandLogo } from './components/BrandLogo';
-import { SmartImage } from './components/SmartImage';
-import { TicketsSection } from './components/TicketsSection';
+import BrandLogo from './components/BrandLogo';
+import SmartImage from './components/SmartImage';
+import TicketsSection from './components/TicketsSection';
 
 const FAQ_ITEMS = [
   {
@@ -1084,7 +1082,10 @@ export default function App() {
                   {BRAND_CONFIG.phoneDisplay}
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <Instagram className="h-3.5 w-3.5 text-amber-400" />
+                  <span className="inline-flex items-center gap-1">
+  <Globe className="h-3.5 w-3.5 text-amber-400" />
+  @{BRAND_CONFIG.instagram}
+</span>
                   @{BRAND_CONFIG.instagram}
                 </span>
               </div>
