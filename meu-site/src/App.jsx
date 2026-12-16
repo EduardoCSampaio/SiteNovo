@@ -1,954 +1,1654 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
-  Camera,
+  Share2,
+  MessageCircle,
+  MapPin,
+  Ticket,
+  Car,
+  Utensils,
+  ShoppingCart,
+  Search,
+  Plus,
+  Minus,
+  Trash2,
+  X,
   Check,
+  Star,
+  Users,
+  ShieldCheck,
+  Maximize2,
+  ChevronLeft,
+  ChevronRight,
   ChevronDown,
   ChevronUp,
+  Globe,
+  Calendar,
+  Info,
+  BadgeCheck,
   Clock,
   CreditCard,
-  Eye,
-  FileCheck2,
-  Globe,
-  HelpCircle,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Plus,
-  Search,
-  Share2,
-  ShieldCheck,
-  ShoppingBag,
-  Sparkles,
-  Star,
-  Trash2,
+  AlertTriangle,
   UserCheck,
-  Users,
   Wallet,
-  X,
-  ZoomIn
+  HelpCircle
 } from 'lucide-react';
-import { BRAND_CONFIG, ARGENTINA_DOC_WARNING } from './config/brand';
+
+import { BRAND_CONFIG } from './config/brand';
+import { UI_TRANSLATIONS } from './data/translations';
+import { TICKET_ATTRACTIONS } from './data/tickets';
 import { CATALOG_ITEMS } from './data/catalog';
 import { FLEET_DATA } from './data/fleet';
-import { TICKET_ATTRACTIONS } from './data/tickets';
 import { REVIEWS } from './data/reviews';
-import { UI_TRANSLATIONS } from './data/translations';
 import BrandLogo from './components/BrandLogo';
 import SmartImage from './components/SmartImage';
 import TicketsSection from './components/TicketsSection';
 
-const FAQ_ITEMS = [
-  {
-    id: 'docs-fronteira',
-    q: 'Quais documentos preciso para ir à Argentina e ao Paraguai?',
-    a: 'É obrigatório apresentar documento oficial físico original e em bom estado com foto (RG com menos de 10 anos, CNH válida ou Passaporte). Para menores de 18 anos desacompanhados ou viajando com apenas um dos responsáveis, aplicam-se regras específicas de autorização.'
+const EXTRA_SECTIONS_I18N = {
+  PT: {
+    navSobre: 'Sobre',
+    navFaq: 'FAQ',
+    gargantaNotice:
+      'A passarela da Garganta do Diabo está sujeita às condições operacionais do parque; consulte o status no dia do passeio.',
+    aboutEyebrow: 'QUEM RECEBE VOCÊ',
+    aboutTitle: 'Prazer, eu sou o Rafael',
+    aboutBodyPrefix: 'A ',
+    aboutBodyBrand: '2R Turismo Foz',
+    aboutBodySuffix:
+      ' é especializada em passeios privativos pela Tríplice Fronteira: Cataratas dos dois lados, Parque das Aves, Itaipu, compras no Paraguai e noites em Puerto Iguazú, sempre no ritmo do seu grupo e com valor fechado por veículo.',
+    aboutBadges: [
+      {
+        icon: Clock,
+        title: 'Busca combinada',
+        desc: 'Horários alinhados no WhatsApp'
+      },
+      {
+        icon: Users,
+        title: 'Grupos de até 10',
+        desc: 'Spin até 6p ou Van até 10p'
+      },
+      {
+        icon: ShieldCheck,
+        title: 'Empresa regularizada',
+        desc: 'Cadastur & COOP-IGU ativos'
+      },
+      {
+        icon: UserCheck,
+        title: 'Atendimento direto',
+        desc: 'Fale direto com quem organiza'
+      }
+    ],
+    paymentEyebrow: 'SEM SURPRESA',
+    paymentTitle: 'Formas de pagamento',
+    paymentMethods: [
+      {
+        icon: Wallet,
+        title: 'Pix à vista',
+        desc: 'Pague o valor do veículo no Pix conforme combinado na reserva e garanta seu horário com praticidade.'
+      },
+      {
+        icon: CreditCard,
+        title: 'Cartão de crédito em até 10x',
+        desc: 'Parcelamento em até 10x no cartão de crédito, com juros da maquininha conforme condições combinadas no WhatsApp.'
+      }
+    ],
+    faqEyebrow: 'ANTES DE EMBARCAR',
+    faqTitle: 'Perguntas frequentes',
+    faqs: [
+      {
+        id: 'docs-fronteira',
+        q: 'Quais documentos preciso para ir à Argentina e ao Paraguai?',
+        a: 'É obrigatório apresentar documento oficial físico original e em bom estado com foto (RG com menos de 10 anos, CNH válida ou Passaporte). Para menores de 18 anos desacompanhados ou viajando com apenas um dos responsáveis, aplicam-se regras específicas de autorização.'
+      },
+      {
+        id: 'criancas-adolescentes',
+        q: 'Crianças e adolescentes podem fazer os passeios?',
+        a: 'Sim! Nossos passeios privativos atendem famílias com crianças e adolescentes, com embarque e desembarque porta a porta e ritmo ajustado ao grupo.'
+      },
+      {
+        id: 'o-que-esta-incluso',
+        q: 'O que está incluso no valor do passeio?',
+        a: 'O valor refere-se ao transporte privativo com o veículo escolhido (Spin até 6 passageiros ou Van até 10 passageiros), sem cobrança por pessoa. Ingressos de atrativos, refeições, compras e eventuais horas extras não estão inclusos, salvo quando indicado.'
+      },
+      {
+        id: 'moedas-fronteira',
+        q: 'Quais moedas e formas de pagamento são aceitas na fronteira?',
+        a: 'No Brasil o pagamento é em Reais (R$, Pix ou cartão). Na Argentina e no Paraguai, muitos estabelecimentos aceitam Reais, Pesos Argentinos, Guaranis ou cartão, mas vale confirmar previamente e levar dinheiro ou meios adequados para cada parada.'
+      },
+      {
+        id: 'tempo-travessia',
+        q: 'Quanto tempo leva a travessia de fronteira?',
+        a: 'O tempo varia conforme o movimento nas aduanas (Ponte da Amizade ou Ponte Tancredo Neves), dia da semana e horário. Planejamos os horários de saída para otimizar o roteiro com segurança.'
+      },
+      {
+        id: 'remarcar-cancelar',
+        q: 'Posso remarcar ou cancelar?',
+        a: 'Sim, consulte nossa equipe diretamente pelo WhatsApp com antecedência para verificar condições de remarcação ou cancelamento conforme a data e o serviço reservado.'
+      }
+    ]
   },
-  {
-    id: 'criancas-adolescentes',
-    q: 'Crianças e adolescentes podem fazer os passeios?',
-    a: 'Sim! Nossos passeios privativos atendem famílias com crianças e adolescentes, com embarque e desembarque porta a porta e ritmo ajustado ao grupo.'
+  ES: {
+    navSobre: 'Sobre',
+    navFaq: 'FAQ',
+    gargantaNotice:
+      'La pasarela de la Garganta del Diablo está sujeta a las condiciones operativas del parque; consulte el estado el día del paseo.',
+    aboutEyebrow: 'QUIÉN TE RECIBE',
+    aboutTitle: 'Mucho gusto, soy Rafael',
+    aboutBodyPrefix: '',
+    aboutBodyBrand: '2R Turismo Foz',
+    aboutBodySuffix:
+      ' se especializa en paseos privados por la Triple Frontera: Cataratas de ambos lados, Parque das Aves, Itaipú, compras en Paraguay y noches en Puerto Iguazú, siempre al ritmo de tu grupo y con tarifa cerrada por vehículo.',
+    aboutBadges: [
+      {
+        icon: Clock,
+        title: 'Recogida acordada',
+        desc: 'Horarios coordinados por WhatsApp'
+      },
+      {
+        icon: Users,
+        title: 'Grupos de hasta 10',
+        desc: 'Spin hasta 6p o Van hasta 10p'
+      },
+      {
+        icon: ShieldCheck,
+        title: 'Empresa habilitada',
+        desc: 'Cadastur & COOP-IGU activos'
+      },
+      {
+        icon: UserCheck,
+        title: 'Atención directa',
+        desc: 'Habla directo con quien organiza'
+      }
+    ],
+    paymentEyebrow: 'SIN SORPRESAS',
+    paymentTitle: 'Formas de pago',
+    paymentMethods: [
+      {
+        icon: Wallet,
+        title: 'Pix al contado',
+        desc: 'Abona el valor del vehículo por Pix según lo acordado en la reserva con total practicidad.'
+      },
+      {
+        icon: CreditCard,
+        title: 'Tarjeta de crédito hasta 10 cuotas',
+        desc: 'Pago en hasta 10 cuotas con tarjeta de crédito, con intereses de la terminal según condiciones acordadas por WhatsApp.'
+      }
+    ],
+    faqEyebrow: 'ANTES DE EMBARCAR',
+    faqTitle: 'Preguntas frecuentes',
+    faqs: [
+      {
+        id: 'docs-fronteira',
+        q: '¿Qué documentos necesito para cruzar a Argentina y Paraguay?',
+        a: 'Es obligatorio presentar documento oficial físico original y en buen estado con foto (DNI/RG vigente o Pasaporte). Para menores de 18 años que viajan sin ambos padres se aplican reglas específicas de autorización.'
+      },
+      {
+        id: 'criancas-adolescentes',
+        q: '¿Pueden participar niños y adolescentes?',
+        a: '¡Sí! Nuestros paseos privados reciben familias con niños y adolescentes, con traslado puerta a puerta y ritmo adaptado al grupo.'
+      },
+      {
+        id: 'o-que-esta-incluso',
+        q: '¿Qué incluye el valor del paseo?',
+        a: 'Incluye el transporte privado en el vehículo elegido (Spin hasta 6 pasajeros o Van hasta 10 pasajeros), sin cobro por persona. Entradas a atractivos, comidas y horas extras no están incluidas salvo indicación.'
+      },
+      {
+        id: 'moedas-fronteira',
+        q: '¿Qué monedas y medios de pago se aceptan en la frontera?',
+        a: 'En Brasil se paga en Reales (R$, Pix o tarjeta). En Argentina y Paraguay muchos comercios aceptan Reales, Pesos Argentinos, Guaraníes o tarjeta, pero conviene llevar efectivo adecuado para cada parada.'
+      },
+      {
+        id: 'tempo-travessia',
+        q: '¿Cuánto tiempo lleva el cruce de frontera?',
+        a: 'Depende del flujo en las aduanas (Puente de la Amistad o Puente Tancredo Neves), día y horario. Planificamos las salidas para aprovechar mejor tu recorrido.'
+      },
+      {
+        id: 'remarcar-cancelar',
+        q: '¿Puedo reprogramar o cancelar?',
+        a: 'Sí, contáctanos por WhatsApp con anticipación para revisar las condiciones de reprogramación o cancelación según la fecha reservada.'
+      }
+    ]
   },
-  {
-    id: 'o-que-esta-incluso',
-    q: 'O que está incluso no valor do passeio?',
-    a: 'O valor refere-se ao transporte privativo com o veículo escolhido (Spin até 6 passageiros ou Van até 10 passageiros), sem cobrança por pessoa. Ingressos de atrativos, refeições, compras e eventuais horas extras não estão inclusos, salvo quando indicado.'
-  },
-  {
-    id: 'moedas-fronteira',
-    q: 'Quais moedas e formas de pagamento são aceitas na fronteira?',
-    a: 'No Brasil o pagamento é em Reais (R$, Pix ou cartão). Na Argentina e no Paraguai, muitos estabelecimentos aceitam Reais, Pesos Argentinos, Guaranis ou cartão, mas vale confirmar previamente e levar dinheiro/meios adequados para cada parada.'
-  },
-  {
-    id: 'tempo-travessia',
-    q: 'Quanto tempo leva a travessia de fronteira?',
-    a: 'O tempo varia conforme o movimento nas aduanas (Ponte da Amizade ou Ponte Tancredo Neves), dia da semana e horário. Planejamos os horários de saída para otimizar o roteiro com segurança.'
-  },
-  {
-    id: 'remarcar-cancelar',
-    q: 'Posso remarcar ou cancelar?',
-    a: 'Sim, consulte nossa equipe diretamente pelo WhatsApp com antecedência para verificar condições de remarcação ou cancelamento conforme a data e o serviço reservado.'
+  EN: {
+    navSobre: 'About',
+    navFaq: 'FAQ',
+    gargantaNotice:
+      'The Devil’s Throat walkway is subject to park operational conditions; check status on the day of your tour.',
+    aboutEyebrow: 'YOUR HOST',
+    aboutTitle: 'Nice to meet you, I’m Rafael',
+    aboutBodyPrefix: '',
+    aboutBodyBrand: '2R Turismo Foz',
+    aboutBodySuffix:
+      ' specializes in private tours across the Triple Frontier: both sides of Iguazu Falls, Bird Park, Itaipu Dam, shopping in Paraguay, and evenings in Puerto Iguazú—always at your group’s pace with flat per-vehicle pricing.',
+    aboutBadges: [
+      {
+        icon: Clock,
+        title: 'Scheduled pickup',
+        desc: 'Times arranged via WhatsApp'
+      },
+      {
+        icon: Users,
+        title: 'Groups up to 10',
+        desc: 'Spin up to 6p or Van up to 10p'
+      },
+      {
+        icon: ShieldCheck,
+        title: 'Licensed operator',
+        desc: 'Active Cadastur & COOP-IGU'
+      },
+      {
+        icon: UserCheck,
+        title: 'Direct service',
+        desc: 'Talk directly with your host'
+      }
+    ],
+    paymentEyebrow: 'NO SURPRISES',
+    paymentTitle: 'Payment methods',
+    paymentMethods: [
+      {
+        icon: Wallet,
+        title: 'Instant Pix',
+        desc: 'Pay the flat vehicle rate via Pix as arranged upon booking.'
+      },
+      {
+        icon: CreditCard,
+        title: 'Credit card up to 10x',
+        desc: 'Installments up to 10x by credit card, with card-terminal fees confirmed on WhatsApp.'
+      }
+    ],
+    faqEyebrow: 'BEFORE YOU GO',
+    faqTitle: 'Frequently asked questions',
+    faqs: [
+      {
+        id: 'docs-fronteira',
+        q: 'What documents do I need to cross into Argentina and Paraguay?',
+        a: 'You must carry a valid physical government-issued photo ID (Passport or eligible Mercosur ID). Minors under 18 traveling without both parents are subject to specific authorization rules.'
+      },
+      {
+        id: 'criancas-adolescentes',
+        q: 'Can children and teenagers join the tours?',
+        a: 'Yes! Our private tours welcome families with children and teens, offering door-to-door pickup and flexible pacing.'
+      },
+      {
+        id: 'o-que-esta-incluso',
+        q: 'What is included in the tour price?',
+        a: 'The rate covers private transportation in your chosen vehicle (Spin up to 6 passengers or Van up to 10 passengers), never charged per person. Attraction tickets, meals, and extra hours are not included unless stated.'
+      },
+      {
+        id: 'moedas-fronteira',
+        q: 'Which currencies and payment methods are accepted at the border?',
+        a: 'In Brazil, payments are in BRL (Pix or card). In Argentina and Paraguay, many venues accept BRL, ARS, PYG, or cards, though carrying local/accepted cash for border stops is recommended.'
+      },
+      {
+        id: 'tempo-travessia',
+        q: 'How long does the border crossing take?',
+        a: 'Crossing times vary depending on customs traffic (Friendship Bridge or Tancredo Neves Bridge), day of the week, and time of day. We schedule departures to optimize your itinerary.'
+      },
+      {
+        id: 'remarcar-cancelar',
+        q: 'Can I reschedule or cancel?',
+        a: 'Yes—reach out on WhatsApp in advance to check rescheduling or cancellation terms for your booking date.'
+      }
+    ]
   }
-];
+};
 
-function formatBRL(value) {
-  return Number(value || 0).toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL'
-  });
+function InstagramIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
 }
 
-function buildWhatsAppUrl(phone, message) {
-  const digits = String(phone || '').replace(/\D/g, '');
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+class SafeBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error, info) {
+    console.error('Erro capturado na aplicação:', error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen bg-[#FAF7F2] text-[#162847] flex flex-col items-center justify-center p-6 text-center">
+          <h2 className="font-display text-2xl font-bold uppercase mb-2">
+            Ops! Algo interrompeu a exibição
+          </h2>
+          <p className="text-sm text-stone-600 max-w-md mb-5">
+            Clique abaixo para recarregar a página e continuar montando seu
+            roteiro.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="px-5 py-2.5 rounded-full bg-[#0D5C46] text-white text-xs font-extrabold uppercase cursor-pointer"
+          >
+            Recarregar página
+          </button>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
 }
 
-export default function App() {
-  const [lang, setLang] = useState('PT');
+function AppContent() {
   const [activeCategory, setActiveCategory] = useState('passeios');
   const [countryFilter, setCountryFilter] = useState('TODOS');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedVehicleByItem, setSelectedVehicleByItem] = useState({});
-  const [selectedTourModal, setSelectedTourModal] = useState(null);
-  const [modalVehicle, setModalVehicle] = useState('car');
-  const [cartOpen, setCartOpen] = useState(false);
-  const [cartItems, setCartItems] = useState([]);
-  const [travelDate, setTravelDate] = useState('');
-  const [travelersCount, setTravelersCount] = useState('');
-  const [reviewsModalOpen, setReviewsModalOpen] = useState(false);
-  const [cookieBannerVisible, setCookieBannerVisible] = useState(false);
-  const [toastMessage, setToastMessage] = useState('');
-
-  // Estados da Frota e Simulador
-  const [fleetPhotoIdx, setFleetPhotoIdx] = useState({ spin: 0, van: 0 });
-  const [activeHotspot, setActiveHotspot] = useState({});
-  const [zoomPhoto, setZoomPhoto] = useState(null);
-  const [groupSize, setGroupSize] = useState(4);
-
-  // Estado do acordeão de Perguntas Frequentes
-  const [openFaqIds, setOpenFaqIds] = useState({});
+  const [lang, setLang] = useState('PT');
+  const [scrolled, setScrolled] = useState(false);
+  const [logoError, setLogoError] = useState(false);
 
   const t = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.PT;
+  const extraT = EXTRA_SECTIONS_I18N[lang] || EXTRA_SECTIONS_I18N.PT;
+
+  const [cardVehicles, setCardVehicles] = useState({});
+  const [selectedVehicleId, setSelectedVehicleId] = useState('spin');
+  const [selectedPhotoIdx, setSelectedPhotoIdx] = useState(0);
+  const [activeHotspot, setActiveHotspot] = useState(1);
+  const [groupSize, setGroupSize] = useState(4);
+  const [lightboxPhoto, setLightboxPhoto] = useState(null);
+  const [imgErrors, setImgErrors] = useState({});
+  const [openFaqIds, setOpenFaqIds] = useState({});
+
+  const [selectedTourId, setSelectedTourId] = useState(null);
+  const [modalVehicleType, setModalVehicleType] = useState('car');
+  const [cart, setCart] = useState([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [travelDate, setTravelDate] = useState('');
+  const [travelersCount, setTravelersCount] = useState(
+    UI_TRANSLATIONS.PT.cart.defaultTravelers
+  );
+  const [travelersEdited, setTravelersEdited] = useState(false);
+  const [showReviewsModal, setShowReviewsModal] = useState(false);
+  const [toastMsg, setToastMsg] = useState('');
 
   useEffect(() => {
     document.title = t.pageTitle;
   }, [t.pageTitle]);
 
-  const showToast = (msg) => {
-    setToastMessage(msg);
-    window.clearTimeout(window.__2rToastTimer);
-    window.__2rToastTimer = window.setTimeout(() => {
-      setToastMessage('');
-    }, 3200);
+  useEffect(() => {
+    if (!travelersEdited) {
+      setTravelersCount(t.cart.defaultTravelers);
+    }
+  }, [t.cart.defaultTravelers, travelersEdited]);
+
+  useEffect(() => {
+    document.documentElement.style.scrollBehavior = 'smooth';
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const triggerToast = (msg) => {
+    setToastMsg(String(msg || ''));
+    setTimeout(() => setToastMsg(''), 3200);
   };
 
-  const handleLangChange = (nextLang) => {
-    setLang(nextLang);
-    showToast(t.langChanged(nextLang));
-  };
-
-  const toggleFaqItem = (id) => {
+  const toggleFaq = (id) => {
     setOpenFaqIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const getItemVehicle = (item) => {
-    const chosen = selectedVehicleByItem[item.id];
-    if (chosen === 'van' && item.priceVan != null) return 'van';
-    if (chosen === 'car' && item.priceCar != null) return 'car';
-    if (item.priceCar != null) return 'car';
-    return 'van';
-  };
-
-  const handleShare = async (customTitle, customText, customUrl) => {
-    const shareData = {
-      title: customTitle || t.shareDefaultTitle,
-      text: customText || t.shareDefaultText,
-      url: customUrl || window.location.href
+  const getLocalizedTour = (item) => {
+    const loc = (item.i18n && (item.i18n[lang] || item.i18n.PT)) || {};
+    return {
+      ...item,
+      tag: loc.tag || '',
+      title: loc.title || '',
+      duration: loc.duration || '',
+      shortDesc: loc.shortDesc || '',
+      highlights: Array.isArray(loc.highlights) ? loc.highlights : [],
+      notes: loc.notes || '',
+      countryLabel: t.catalog.countries[item.country] || item.country,
+      docWarningText: item.docWarning
+        ? item.docWarning[lang] || item.docWarning.PT
+        : null
     };
-    try {
-      if (navigator.share) {
-        await navigator.share(shareData);
-        showToast(t.shareReadyToast);
-        return;
-      }
-    } catch {
-      // Fallback para copiar link
-    }
-    try {
-      await navigator.clipboard.writeText(shareData.url);
-      showToast(t.shareCopiedToast);
-    } catch {
-      showToast(t.shareReadyToast);
-    }
   };
 
-  const addTourToCart = (item, vehicleType = null) => {
-    const vType = vehicleType || getItemVehicle(item);
-    const isVan = vType === 'van';
-    const unitPrice = item.consultPrice
-      ? null
-      : isVan
-      ? item.priceVan
-      : item.priceCar;
+  const selectedTour = useMemo(() => {
+    if (!selectedTourId) return null;
+    const raw = CATALOG_ITEMS.find((item) => item.id === selectedTourId);
+    return raw ? getLocalizedTour(raw) : null;
+  }, [selectedTourId, lang, t]);
 
-    const vehicleLabel = item.consultPrice
-      ? t.cart.vehicleLabels.transferConsult
-      : isVan
-      ? t.cart.vehicleLabels.vanWithPrice
-      : t.cart.vehicleLabels.car;
-
-    const title = item.i18n?.[lang]?.title || item.i18n?.PT?.title || item.id;
-
-    setCartItems((prev) => [
-      ...prev,
-      {
-        uid: `${item.id}-${vType}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        kind: 'tour',
-        id: item.id,
-        title,
-        vehicleLabel,
-        unitPrice,
-        quantity: 1,
-        consult: Boolean(item.consultPrice || unitPrice == null)
-      }
-    ]);
-    showToast(t.addedToCartToast(title));
-  };
-
-  const handleAddTicketToCart = (attraction, option) => {
-    const isConsult = Boolean(option.consult);
-    const unitPrice = isConsult ? null : Number(option.brlPrice || 0);
-    const title = `${attraction.title} — ${option.label}`;
-
-    setCartItems((prev) => [
-      ...prev,
-      {
-        uid: `${attraction.id}-${option.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        kind: 'ticket',
-        id: `${attraction.id}-${option.id}`,
-        title,
-        vehicleLabel: t.cart.vehicleLabels.perPerson,
-        unitPrice,
-        quantity: 1,
-        consult: isConsult
-      }
-    ]);
-    showToast(t.addedToCartToast(title));
-  };
-
-  const handleQuoteTicketWhatsApp = (attraction, option) => {
-    const msg = t.whatsapp.ticketQuote(
-      attraction.title,
-      option.label,
-      option.display
-    );
-    window.open(buildWhatsAppUrl(BRAND_CONFIG.whatsapp, msg), '_blank', 'noopener,noreferrer');
-  };
-
-  const handleDirectTourWhatsApp = (item) => {
-    const vType = getItemVehicle(item);
-    const title = item.i18n?.[lang]?.title || item.i18n?.PT?.title || item.id;
-    const vehicleText = item.consultPrice
-      ? ''
-      : vType === 'van'
-      ? ` (${t.catalog.vanPill})`
-      : ` (${t.catalog.carPill})`;
-    const msg = t.whatsapp.cardBook(title, vehicleText);
-    window.open(buildWhatsAppUrl(BRAND_CONFIG.whatsapp, msg), '_blank', 'noopener,noreferrer');
-  };
-
-  const removeCartItem = (uid) => {
-    setCartItems((prev) => prev.filter((entry) => entry.uid !== uid));
-  };
-
-  const filteredCatalog = useMemo(() => {
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return CATALOG_ITEMS.filter((item) => {
-      const matchesCat =
-        !activeCategory ||
-        activeCategory === 'todos' ||
-        (Array.isArray(item.categories) && item.categories.includes(activeCategory));
-      const matchesCountry =
+      const matchCat = item.categories.includes(activeCategory);
+      const matchCountry =
         countryFilter === 'TODOS' || item.country === countryFilter;
+      if (!q) return matchCat && matchCountry;
 
-      const q = searchQuery.trim().toLowerCase();
-      if (!q) return matchesCat && matchesCountry;
+      const locActive = (item.i18n && (item.i18n[lang] || item.i18n.PT)) || {};
+      const locPt = (item.i18n && item.i18n.PT) || {};
+      const matchSearch =
+        (locActive.title || '').toLowerCase().includes(q) ||
+        (locActive.shortDesc || '').toLowerCase().includes(q) ||
+        (locPt.title || '').toLowerCase().includes(q) ||
+        (locPt.shortDesc || '').toLowerCase().includes(q);
+      return matchCat && matchCountry && matchSearch;
+    }).map(getLocalizedTour);
+  }, [activeCategory, countryFilter, searchQuery, lang, t]);
 
-      const content = item.i18n?.[lang] || item.i18n?.PT || {};
-      const haystack = [
-        content.title,
-        content.shortDesc,
-        content.duration,
-        item.country,
-        ...(content.highlights || [])
-      ]
-        .join(' ')
-        .toLowerCase();
-
-      return matchesCat && matchesCountry && haystack.includes(q);
-    });
-  }, [activeCategory, countryFilter, searchQuery, lang]);
-
-  // Simulador de frota (Spin até 6p / Van até 10p)
-  const simulatedVehicle = useMemo(() => {
-    const data =
-      groupSize <= 6
-        ? FLEET_DATA.find((f) => f.id === 'spin') || FLEET_DATA[0]
-        : FLEET_DATA.find((f) => f.id === 'van') || FLEET_DATA[1];
-    const i18nData = data.i18n?.[lang] || data.i18n?.PT;
-    const perPersonEstimate = data.basePrice / Math.max(1, groupSize);
-    return {
-      ...data,
-      localizedName: i18nData.name,
-      perPersonEstimate
-    };
-  }, [groupSize, lang]);
-
-  const cartSummary = useMemo(() => {
-    let total = 0;
-    let hasConsultItems = false;
-    const lines = cartItems.map((entry, idx) => {
-      if (entry.consult || entry.unitPrice == null) {
-        hasConsultItems = true;
-        return `${idx + 1}. *${entry.title}* — ${entry.vehicleLabel} (Sob consulta)`;
-      }
-      const lineTotal = Number(entry.unitPrice) * Number(entry.quantity || 1);
-      total += lineTotal;
-      return `${idx + 1}. *${entry.title}* — ${entry.vehicleLabel} (${formatBRL(lineTotal)})`;
-    });
-
-    return {
-      lines,
-      total,
-      totalFormatted: formatBRL(total),
-      hasConsultItems
-    };
-  }, [cartItems]);
-
-  const handleSendCartWhatsApp = () => {
-    const msg = t.whatsapp.cartMessage({
-      lines: cartSummary.lines.length
-        ? cartSummary.lines
-        : ['• Consulta geral de roteiro em Foz do Iguaçu'],
-      travelDate,
-      travelersCount: travelersCount.trim() || t.cart.defaultTravelers,
-      totalFormatted: cartSummary.totalFormatted,
-      hasConsultItems: cartSummary.hasConsultItems
-    });
-    window.open(buildWhatsAppUrl(BRAND_CONFIG.whatsapp, msg), '_blank', 'noopener,noreferrer');
+  const openWhatsApp = (text) => {
+    const url = `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+      text
+    )}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
+
+  const handleShare = async (
+    title = t.shareDefaultTitle,
+    text = t.shareDefaultText
+  ) => {
+    const shareUrl = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text, url: shareUrl });
+        return;
+      } catch {
+        // Fallback para clipboard
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(`${title} - ${shareUrl}`);
+      triggerToast(t.shareCopiedToast);
+    } catch {
+      triggerToast(t.shareReadyToast);
+    }
+  };
+
+  const formatBRL = (value) => {
+    const num = Number(value) || 0;
+    return lang === 'EN'
+      ? `R$ ${num.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}`
+      : `R$ ${num.toLocaleString('pt-BR', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}`;
+  };
+
+  const addToCart = (item, vehicleType = 'car') => {
+    if (!item) return;
+    const locItem = item.i18n ? getLocalizedTour(item) : item;
+    const cartKey = `${item.id}-${vehicleType}`;
+
+    setCart((prev) => {
+      const existing = prev.find((c) => c.cartKey === cartKey);
+      if (existing) {
+        return prev.map((c) =>
+          c.cartKey === cartKey ? { ...c, qty: c.qty + 1 } : c
+        );
+      }
+      return [
+        ...prev,
+        {
+          cartKey,
+          kind: 'tour',
+          id: item.id,
+          vehicleType,
+          qty: 1
+        }
+      ];
+    });
+
+    triggerToast(t.addedToCartToast(locItem.title || item.title || 'Item'));
+  };
+
+  const addTicketToCart = (attraction, option) => {
+    if (!attraction || !option) return;
+    const safeOptionId = option.id || 'default';
+    const cartKey = `ticket-${attraction.id}-${safeOptionId}`;
+
+    setCart((prev) => {
+      const existing = prev.find((c) => c.cartKey === cartKey);
+      if (existing) {
+        return prev.map((c) =>
+          c.cartKey === cartKey ? { ...c, qty: c.qty + 1 } : c
+        );
+      }
+      return [
+        ...prev,
+        {
+          cartKey,
+          kind: 'ticket',
+          attractionId: attraction.id,
+          optionId: safeOptionId,
+          qty: 1
+        }
+      ];
+    });
+
+    const optLabel = option.label || option.display || '';
+    const displayLabel = optLabel
+      ? `${attraction.title} (${optLabel})`
+      : attraction.title;
+    triggerToast(t.addedToCartToast(displayLabel));
+  };
+
+  const updateCartQty = (cartKey, delta) => {
+    setCart((prev) =>
+      prev
+        .map((item) =>
+          item.cartKey === cartKey ? { ...item, qty: item.qty + delta } : item
+        )
+        .filter((item) => item.qty > 0)
+    );
+  };
+
+  const removeFromCart = (cartKey) => {
+    setCart((prev) => prev.filter((item) => item.cartKey !== cartKey));
+  };
+
+  const hydratedCart = useMemo(() => {
+    return cart
+      .map((entry) => {
+        if (entry.kind === 'ticket') {
+          const attr = TICKET_ATTRACTIONS.find(
+            (a) => a.id === entry.attractionId
+          );
+          if (!attr) return null;
+          const loc = (attr.i18n && (attr.i18n[lang] || attr.i18n.PT)) || {};
+          const availableOptions = Array.isArray(loc.options)
+            ? loc.options
+            : Array.isArray(attr.options)
+            ? attr.options
+            : [];
+          const opt =
+            availableOptions.find((o) => o && o.id === entry.optionId) ||
+            availableOptions[0] || {
+              label: loc.priceCaption || attr.priceCaption || attr.title,
+              display:
+                loc.priceDisplay ||
+                attr.priceDisplay ||
+                t.catalog.consultPrice,
+              brlPrice: 0,
+              consult: Boolean(attr.consultPrice || attr.seasonalRate)
+            };
+
+          return {
+            ...entry,
+            title: attr.title,
+            countryLabel: t.catalog.countries[attr.country] || attr.country,
+            vehicleLabel: opt.label || opt.display || attr.title,
+            price: Number(opt.brlPrice) || 0,
+            priceDisplayOverride: opt.display || '',
+            isConsult: Boolean(opt.consult)
+          };
+        }
+
+        const raw = CATALOG_ITEMS.find((c) => c.id === entry.id);
+        if (!raw) return null;
+        const loc = getLocalizedTour(raw);
+        const useVan = entry.vehicleType === 'van';
+        const isConsult =
+          raw.consultPrice || (useVan && !raw.perPerson && raw.priceVan === null);
+
+        const price = raw.consultPrice
+          ? 0
+          : raw.perPerson
+          ? raw.priceCar
+          : useVan
+          ? raw.priceVan || 0
+          : raw.priceCar;
+
+        const vehicleLabel = raw.consultPrice
+          ? t.cart.vehicleLabels.transferConsult
+          : raw.perPerson
+          ? t.cart.vehicleLabels.perPerson
+          : useVan
+          ? raw.priceVan
+            ? t.cart.vehicleLabels.vanWithPrice
+            : t.cart.vehicleLabels.vanConsult
+          : t.cart.vehicleLabels.car;
+
+        return {
+          ...entry,
+          title: loc.title,
+          countryLabel: loc.countryLabel,
+          vehicleLabel,
+          price,
+          isConsult
+        };
+      })
+      .filter(Boolean);
+  }, [cart, lang, t]);
+
+  const cartTotal = useMemo(
+    () => hydratedCart.reduce((sum, item) => sum + item.price * item.qty, 0),
+    [hydratedCart]
+  );
+
+  const hasConsultItems = useMemo(
+    () => hydratedCart.some((item) => item.isConsult),
+    [hydratedCart]
+  );
+
+  const sendCartToWhatsApp = () => {
+    if (hydratedCart.length === 0) return;
+    const lines = hydratedCart.map((item, idx) => {
+      const priceText = item.isConsult
+        ? t.catalog.consultPrice
+        : item.priceDisplayOverride
+        ? `${item.qty}x ${item.priceDisplayOverride}`
+        : `${item.qty}x ${formatBRL(item.price)}`;
+      return `${idx + 1}. *${item.title}* (${item.vehicleLabel}) — ${priceText}`;
+    });
+    const msg = t.whatsapp.cartMessage({
+      lines,
+      travelDate,
+      travelersCount,
+      totalFormatted: formatBRL(cartTotal),
+      hasConsultItems
+    });
+
+    openWhatsApp(msg);
+  };
+
+  const localizedFleet = useMemo(() => {
+    return FLEET_DATA.map((vehicle) => {
+      const vLoc = vehicle.i18n[lang] || vehicle.i18n.PT;
+      return {
+        ...vehicle,
+        badge: vLoc.badge,
+        name: vLoc.name,
+        subtitle: vLoc.subtitle,
+        luggage: vLoc.luggage,
+        specs: vLoc.specs.map((label, idx) => ({
+          icon: vehicle.specIcons[idx],
+          label
+        })),
+        photos: vehicle.photos.map((photo) => {
+          const pLoc = photo.i18n[lang] || photo.i18n.PT;
+          return {
+            src: photo.src,
+            alt: pLoc.alt,
+            angleLabel: pLoc.angleLabel,
+            hotspots: pLoc.hotspots
+          };
+        })
+      };
+    });
+  }, [lang]);
+
+  const currentVehicle =
+    localizedFleet.find((v) => v.id === selectedVehicleId) || localizedFleet[0];
+  const currentPhoto =
+    currentVehicle.photos[selectedPhotoIdx] || currentVehicle.photos[0];
+
+  const handleGroupSliderChange = (val) => {
+    const num = Number(val);
+    setGroupSize(num);
+    if (num > 6 && selectedVehicleId !== 'van') {
+      setSelectedVehicleId('van');
+      setSelectedPhotoIdx(0);
+      setActiveHotspot(1);
+    } else if (num <= 6 && selectedVehicleId !== 'spin') {
+      setSelectedVehicleId('spin');
+      setSelectedPhotoIdx(0);
+      setActiveHotspot(1);
+    }
+  };
+
+  const scrollToSection = (id, category) => {
+    if (category) setActiveCategory(category);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const localizedReviews = useMemo(() => {
+    return REVIEWS.map((rev) => {
+      const rLoc = rev.i18n[lang] || rev.i18n.PT;
+      return {
+        ...rev,
+        origin: rLoc.origin,
+        tour: rLoc.tour,
+        text: rLoc.text
+      };
+    });
+  }, [lang]);
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 selection:bg-amber-400/30 selection:text-amber-200">
-      {/* Toast */}
-      {toastMessage && (
-        <div className="fixed bottom-5 right-5 z-50 rounded-xl border border-amber-400/40 bg-zinc-900/95 px-4 py-3 text-sm font-medium text-amber-200 shadow-2xl backdrop-blur">
-          {toastMessage}
-        </div>
-      )}
+    <div className="w-full min-h-screen bg-[#FAF7F2] text-[#162847] font-sans antialiased selection:bg-[#D4A23E] selection:text-white overflow-x-hidden">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-      {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-zinc-800/90 bg-zinc-950/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <a href="#top" className="flex items-center gap-3">
-            <BrandLogo />
-            <div>
-              <div className="text-sm font-bold tracking-wider text-amber-400">
-                {BRAND_CONFIG.name}
+        html, body, #root {
+          width: 100% !important;
+          max-width: 100% !important;
+          min-height: 100vh;
+          margin: 0 !important;
+          padding: 0 !important;
+          display: block !important;
+          text-align: left !important;
+          background-color: #FAF7F2 !important;
+          overflow-x: hidden;
+        }
+
+        .font-display { font-family: 'Oswald', sans-serif; }
+        .font-script { font-family: 'Caveat', cursive; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        @keyframes floatParticle {
+          0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.35; }
+          50% { transform: translateY(-18px) translateX(8px); opacity: 0.9; }
+        }
+        .particle {
+          animation: floatParticle var(--dur, 6s) ease-in-out infinite;
+          animation-delay: var(--delay, 0s);
+        }
+        .bg-topo-pattern {
+          background-image: radial-gradient(#D9CEBE 1px, transparent 1px), radial-gradient(#E5DDD0 1px, #FAF7F2 1px);
+          background-size: 40px 40px;
+          background-position: 0 0, 20px 20px;
+        }
+      `}</style>
+
+      {/* HEADER FIXO */}
+      <header
+        className={`fixed top-0 left-0 right-0 w-full z-40 transition-all duration-300 ${
+          scrolled
+            ? 'bg-white/95 backdrop-blur-md shadow-md py-2'
+            : 'bg-white/95 backdrop-blur-sm py-2.5 shadow-sm'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+          <a
+            href="#topo"
+            className="flex items-center gap-3 group focus:outline-none"
+          >
+            <div className="group-hover:scale-105 transition-transform">
+              <BrandLogo
+                sizeClass="w-11 h-11 sm:w-12 sm:h-12"
+                imgError={logoError}
+                onImgError={() => setLogoError(true)}
+              />
+            </div>
+
+            <div className="leading-none">
+              <div className="font-display text-xl sm:text-2xl font-bold text-[#162847] tracking-tight uppercase flex items-center gap-1">
+                <span>2R</span>
+                <span className="text-[#C88A23]">TURISMO</span>
               </div>
-              <div className="text-[11px] uppercase tracking-widest text-zinc-400">
-                {t.tagline} · {t.subtitleTitle}
+              <div className="text-[9px] font-bold tracking-[0.18em] text-[#8C7A6B] uppercase mt-0.5">
+                {t.tagline}
+              </div>
+            </div>
+
+            <div className="hidden sm:block h-7 w-[1px] bg-stone-200 mx-1" />
+
+            <div className="hidden sm:block leading-tight">
+              <div className="text-sm font-extrabold text-[#162847]">
+                {t.subtitleTitle}
+              </div>
+              <div className="text-[10px] font-bold tracking-[0.14em] text-[#B8864B] uppercase">
+                {t.subtitleRole}
               </div>
             </div>
           </a>
 
-          <nav className="hidden items-center gap-5 text-sm text-zinc-300 lg:flex">
-            <a
-              href="#passeios"
-              onClick={() => setActiveCategory('passeios')}
-              className="hover:text-amber-400 transition-colors"
-            >
-              {t.nav.passeios}
-            </a>
-            <a href="#ingressos" className="hover:text-amber-400 transition-colors">
-              {t.nav.ingressos}
-            </a>
-            <a
-              href="#passeios"
-              onClick={() => setActiveCategory('transfers')}
-              className="hover:text-amber-400 transition-colors"
-            >
-              {t.nav.transfers}
-            </a>
-            <a
-              href="#passeios"
-              onClick={() => setActiveCategory('gastronomia')}
-              className="hover:text-amber-400 transition-colors"
-            >
-              {t.nav.gastronomia}
-            </a>
-            <a href="#frota" className="hover:text-amber-400 transition-colors">
-              {t.nav.frota}
-            </a>
-            <a href="#sobre" className="hover:text-amber-400 transition-colors">
-              Sobre
-            </a>
-            <a href="#faq" className="hover:text-amber-400 transition-colors">
-              FAQ
-            </a>
-          </nav>
-
           <div className="flex items-center gap-2">
-            {/* Idiomas */}
-            <div
-              aria-label={t.langAria}
-              className="flex items-center rounded-lg border border-zinc-800 bg-zinc-900 p-0.5 text-xs font-semibold"
+            <button
+              onClick={() => handleShare()}
+              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold tracking-wider text-[#162847] hover:bg-stone-100 transition cursor-pointer"
             >
-              {['PT', 'ES', 'EN'].map((code) => (
+              <Share2 className="w-3.5 h-3.5 text-[#8C7A6B]" />
+              {t.shareBtn}
+            </button>
+
+            <a
+              href={BRAND_CONFIG.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold tracking-wider bg-[#F8EDF2] text-[#A62C63] hover:bg-[#F2DCE6] transition"
+            >
+              <InstagramIcon className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">INSTAGRAM</span>
+            </a>
+
+            <button
+              onClick={() => openWhatsApp(t.whatsapp.headerGreeting)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold tracking-wider bg-[#F59331] hover:bg-[#E07E1E] text-white shadow-sm hover:shadow transition cursor-pointer"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              WHATSAPP
+            </button>
+
+            <div className="relative">
+              <select
+                aria-label={t.langAria}
+                value={lang}
+                onChange={(e) => {
+                  const nextLang = e.target.value;
+                  setLang(nextLang);
+                  const nextT = UI_TRANSLATIONS[nextLang] || UI_TRANSLATIONS.PT;
+                  triggerToast(nextT.langChanged(nextLang));
+                }}
+                className="appearance-none bg-stone-100 hover:bg-stone-200 text-[#162847] text-xs font-bold pl-3 pr-6 py-2 rounded-full cursor-pointer focus:outline-none"
+              >
+                <option value="PT">🇧🇷 PT</option>
+                <option value="ES">🇦🇷 ES</option>
+                <option value="EN">🇺🇸 EN</option>
+              </select>
+              <Globe className="w-3 h-3 text-stone-500 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" />
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-fit mx-auto mt-2 px-2">
+          <nav className="flex items-center gap-1 bg-white border border-stone-200/80 shadow-md rounded-full p-1 overflow-x-auto max-w-[95vw]">
+            {[
+              { id: 'passeios', label: t.nav.passeios, icon: MapPin },
+              { id: 'ingressos', label: t.nav.ingressos, icon: Ticket },
+              { id: 'transfers', label: t.nav.transfers, icon: Car },
+              { id: 'gastronomia', label: t.nav.gastronomia, icon: Utensils }
+            ].map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeCategory === tab.id;
+              return (
                 <button
-                  key={code}
-                  type="button"
-                  onClick={() => handleLangChange(code)}
-                  className={`rounded-md px-2.5 py-1 transition-colors ${
-                    lang === code
-                      ? 'bg-amber-400 text-zinc-950'
-                      : 'text-zinc-300 hover:text-white'
+                  key={tab.id}
+                  onClick={() => scrollToSection('catalogo', tab.id)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-[#F59331] text-white shadow-sm'
+                      : 'text-[#162847] hover:bg-stone-100'
                   }`}
                 >
-                  {code}
+                  <Icon className="w-3.5 h-3.5" />
+                  {tab.label}
                 </button>
-              ))}
-            </div>
+              );
+            })}
 
-            {/* Compartilhar */}
             <button
-              type="button"
-              onClick={() => handleShare()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300 transition-colors"
+              onClick={() => scrollToSection('frota')}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-[#162847] hover:bg-stone-100 transition cursor-pointer"
             >
-              <Share2 className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{t.shareBtn}</span>
+              <ShieldCheck className="w-3.5 h-3.5 text-[#B8864B]" />
+              {t.nav.frota}
             </button>
 
-            {/* Carrinho / Roteiro */}
             <button
-              type="button"
-              onClick={() => setCartOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-bold text-zinc-950 hover:bg-amber-300 transition-colors"
+              onClick={() => scrollToSection('sobre')}
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-[#162847] hover:bg-stone-100 transition cursor-pointer"
             >
-              <ShoppingBag className="h-4 w-4" />
+              {extraT.navSobre}
+            </button>
+
+            <button
+              onClick={() => scrollToSection('faq')}
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-[#162847] hover:bg-stone-100 transition cursor-pointer"
+            >
+              {extraT.navFaq}
+            </button>
+
+            <div className="h-4 w-[1px] bg-stone-200 mx-0.5" />
+
+            <button
+              onClick={() => setIsCartOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-[#162847] hover:bg-amber-50 transition cursor-pointer relative"
+            >
+              <ShoppingCart className="w-3.5 h-3.5 text-[#F59331]" />
               <span>{t.nav.carrinho}</span>
-              <span className="rounded-full bg-zinc-950 px-1.5 py-0.5 text-[11px] font-bold text-amber-400">
-                {cartItems.length}
-              </span>
+              {cart.length > 0 && (
+                <span className="ml-0.5 px-1.5 py-0.2 text-[10px] font-extrabold bg-[#162847] text-white rounded-full">
+                  {cart.reduce((acc, i) => acc + i.qty, 0)}
+                </span>
+              )}
             </button>
-          </div>
+          </nav>
         </div>
       </header>
 
-      {/* Hero */}
-      <section id="top" className="relative overflow-hidden border-b border-zinc-800/80">
-        <div className="relative mx-auto max-w-7xl px-4 py-16 md:py-24">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-amber-400">
-              {t.hero.eyebrow}
-            </p>
-            <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
-              {t.hero.title}{' '}
-              <span className="block text-amber-400">{t.hero.subtitle}</span>
-            </h1>
-            <p className="mt-5 text-base text-zinc-300 sm:text-lg">{t.hero.lead}</p>
+      {/* HERO */}
+      <section
+        id="topo"
+        className="w-full relative pt-32 sm:pt-36 pb-16 min-h-[85vh] sm:min-h-[88vh] flex items-center justify-center overflow-hidden bg-[#0E1E2F]"
+      >
+        <SmartImage
+          src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=2000&q=85"
+          fallbacks={[
+            'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2000&q=85',
+            'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=85'
+          ]}
+          alt={t.hero.alt}
+          className="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0E1E2F]/65 via-[#0E1E2F]/45 to-[#0E1E2F]/80" />
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs text-zinc-300">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/90 px-3.5 py-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-amber-400" />
-                Cadastur: {BRAND_CONFIG.cadastur}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/90 px-3.5 py-1.5">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                Google {t.footer.ratingValue} ({t.footer.reviewsCount})
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1.5 text-amber-300">
-                <CreditCard className="h-3.5 w-3.5" />
-                {t.hero.installmentsBadge}
-              </span>
-            </div>
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          {[
+            { top: '24%', left: '16%', dur: '5s', delay: '0s' },
+            { top: '38%', left: '34%', dur: '7s', delay: '1.2s' },
+            { top: '52%', left: '22%', dur: '6s', delay: '2.1s' },
+            { top: '30%', left: '68%', dur: '8s', delay: '0.5s' },
+            { top: '62%', left: '76%', dur: '5.5s', delay: '1.8s' },
+            { top: '46%', left: '84%', dur: '6.5s', delay: '2.6s' },
+            { top: '70%', left: '45%', dur: '7.5s', delay: '0.9s' }
+          ].map((p, idx) => (
+            <span
+              key={idx}
+              style={{
+                top: p.top,
+                left: p.left,
+                '--dur': p.dur,
+                '--delay': p.delay
+              }}
+              className="particle absolute w-1.5 h-1.5 rounded-full bg-white/80 shadow-[0_0_8px_rgba(255,255,255,0.9)]"
+            />
+          ))}
+        </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="#passeios"
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-bold text-zinc-950 hover:bg-amber-300 transition-colors"
-              >
-                {t.hero.ctaTours}
-              </a>
-              <a
-                href="#frota"
-                className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-6 py-3 text-sm font-semibold text-zinc-100 hover:border-amber-400/60 transition-colors"
-              >
-                {t.hero.ctaFleet}
-              </a>
+        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center text-white flex flex-col items-center">
+          <div className="mb-5 drop-shadow-[0_10px_25px_rgba(0,0,0,0.65)]">
+            <BrandLogo
+              sizeClass="w-24 h-24 sm:w-28 sm:h-28"
+              imgError={logoError}
+              onImgError={() => setLogoError(true)}
+            />
+          </div>
+
+          <p className="text-xs sm:text-sm font-extrabold tracking-[0.28em] uppercase text-[#F3C669] mb-1.5 drop-shadow">
+            {t.hero.eyebrow}
+          </p>
+
+          <h1 className="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight uppercase leading-[0.95] drop-shadow-lg">
+            {t.hero.title}
+          </h1>
+
+          <p className="text-xl sm:text-3xl font-medium text-white/95 mt-2 drop-shadow">
+            {t.hero.subtitle}
+          </p>
+
+          <p className="text-sm sm:text-base text-white/90 max-w-xl mx-auto mt-4 font-medium drop-shadow">
+            {t.hero.lead}
+          </p>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-xs font-semibold text-white/95">
+              <BadgeCheck className="w-4 h-4 text-[#F3C669]" />
+              <span>Cadastur & COOP-IGU</span>
             </div>
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-xs font-semibold text-white/95">
+              <CreditCard className="w-4 h-4 text-[#F3C669]" />
+              <span>{t.hero.installmentsBadge}</span>
+            </div>
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <button
+              onClick={() => scrollToSection('catalogo', 'passeios')}
+              className="px-6 py-3 rounded-full bg-[#F59331] hover:bg-[#E07E1E] text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase shadow-lg hover:shadow-xl transition cursor-pointer"
+            >
+              {t.hero.ctaTours}
+            </button>
+            <button
+              onClick={() => scrollToSection('frota')}
+              className="px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/40 text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase transition cursor-pointer"
+            >
+              {t.hero.ctaFleet}
+            </button>
           </div>
         </div>
       </section>
 
-      {/* Catálogo de Passeios, Transfers e Gastronomia */}
-      <section id="passeios" className="mx-auto max-w-7xl px-4 py-14">
-        <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
-            {t.catalog.eyebrow}
-          </p>
-          <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">
-            {t.catalog.titles[activeCategory] || t.catalog.titles.passeios}
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-zinc-400">
-            {t.catalog.descBeforeCar}
-            <strong className="text-zinc-200">{t.catalog.descCarBold}</strong>
-            {t.catalog.descBetween}
-            <strong className="text-zinc-200">{t.catalog.descVanBold}</strong>
-            {t.catalog.descAfterVan}
-            <strong className="text-amber-400">{t.catalog.descInstallmentsBold}</strong>.
-          </p>
-        </div>
-
-        {/* Filtros de Categoria, País e Busca */}
-        <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap gap-2">
-            {[
-              { id: 'passeios', label: t.nav.passeios },
-              { id: 'transfers', label: t.nav.transfers },
-              { id: 'gastronomia', label: t.nav.gastronomia },
-              { id: 'todos', label: t.catalog.countries.TODOS }
-            ].map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setActiveCategory(cat.id)}
-                className={`rounded-lg px-3.5 py-2 text-xs font-bold uppercase tracking-wider transition-colors ${
-                  activeCategory === cat.id
-                    ? 'bg-amber-400 text-zinc-950'
-                    : 'bg-zinc-800/80 text-zinc-300 hover:bg-zinc-800'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {['TODOS', 'BRASIL', 'ARGENTINA', 'PARAGUAI'].map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => setCountryFilter(c)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  countryFilter === c
-                    ? 'border border-amber-400 bg-amber-400/15 text-amber-300'
-                    : 'border border-zinc-700 bg-zinc-950 text-zinc-400 hover:text-zinc-200'
-                }`}
-              >
-                {t.catalog.countries[c] || c}
-              </button>
-            ))}
-
-            <div className="relative min-w-[210px] flex-1 sm:flex-initial">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t.catalog.searchPlaceholder}
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-950 py-1.5 pl-9 pr-3 text-sm text-zinc-100 placeholder-zinc-500 focus:border-amber-400 focus:outline-none"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Grid de Cards */}
-        {filteredCatalog.length === 0 ? (
-          <div className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-10 text-center">
-            <p className="text-zinc-300">{t.catalog.emptyText}</p>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveCategory('passeios');
-                setCountryFilter('TODOS');
-                setSearchQuery('');
-              }}
-              className="mt-4 rounded-lg bg-amber-400 px-4 py-2 text-xs font-bold text-zinc-950"
-            >
-              {t.catalog.clearFilters}
-            </button>
-          </div>
+      {/* CATÁLOGO / INGRESSOS */}
+      <section
+        id="catalogo"
+        className="w-full py-16 sm:py-20 bg-topo-pattern relative"
+      >
+        {activeCategory === 'ingressos' ? (
+          <TicketsSection
+            t={t}
+            lang={lang}
+            brandName={BRAND_CONFIG.name}
+            onShare={handleShare}
+            onAddTicketToCart={addTicketToCart}
+            onOpenWhatsApp={openWhatsApp}
+          />
         ) : (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredCatalog.map((item) => {
-              const content = item.i18n?.[lang] || item.i18n?.PT || {};
-              const activeVeh = getItemVehicle(item);
-              const displayPrice = item.consultPrice
-                ? t.catalog.consultPrice
-                : activeVeh === 'van' && item.priceVan != null
-                ? formatBRL(item.priceVan)
-                : formatBRL(item.priceCar);
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div>
+                <p className="text-xs font-extrabold tracking-[0.22em] text-[#B8864B] uppercase mb-1.5">
+                  {t.catalog.eyebrow}
+                </p>
+                <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#162847] uppercase tracking-tight">
+                  {t.catalog.titles[activeCategory]}
+                </h2>
+                <p className="text-sm sm:text-base text-stone-600 max-w-2xl mt-2 leading-relaxed">
+                  {t.catalog.descBeforeCar}
+                  <strong>{t.catalog.descCarBold}</strong>
+                  {t.catalog.descBetween}
+                  <strong>{t.catalog.descVanBold}</strong>
+                  {t.catalog.descAfterVan}
+                  <strong>{t.catalog.descInstallmentsBold}</strong>.
+                </p>
+              </div>
 
-              return (
-                <article
-                  key={item.id}
-                  className="flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/70 transition-colors hover:border-amber-400/40"
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                <div className="inline-flex bg-white p-1 rounded-full border border-stone-200 shadow-xs">
+                  {['TODOS', 'BRASIL', 'ARGENTINA', 'PARAGUAI'].map((pais) => (
+                    <button
+                      key={pais}
+                      onClick={() => setCountryFilter(pais)}
+                      className={`px-3 py-1.5 rounded-full text-[11px] font-extrabold tracking-wider transition cursor-pointer ${
+                        countryFilter === pais
+                          ? 'bg-[#162847] text-white'
+                          : 'text-stone-600 hover:text-[#162847]'
+                      }`}
+                    >
+                      {t.catalog.countries[pais]}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="relative">
+                  <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={t.catalog.searchPlaceholder}
+                    className="w-full sm:w-48 pl-9 pr-4 py-2 rounded-full bg-white border border-stone-200 text-xs font-medium text-[#162847] placeholder:text-stone-400 focus:outline-none focus:border-[#F59331]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {filteredItems.length === 0 ? (
+              <div className="bg-white rounded-2xl p-10 text-center border border-stone-200">
+                <p className="text-stone-600 font-medium">
+                  {t.catalog.emptyText}
+                </p>
+                <button
+                  onClick={() => {
+                    setCountryFilter('TODOS');
+                    setSearchQuery('');
+                  }}
+                  className="mt-3 px-4 py-2 rounded-full bg-[#F59331] text-white text-xs font-bold cursor-pointer"
                 >
-                  <div>
-                    <div className="relative h-48 w-full overflow-hidden bg-zinc-950">
-                      <SmartImage
-                        src={item.image}
-                        fallbackSrcs={item.fallbackImages}
-                        alt={content.title || item.id}
-                        className="h-full w-full object-cover"
-                      />
-                      <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                        <span className="rounded-md bg-zinc-950/90 px-2.5 py-1 text-[11px] font-bold text-amber-400">
-                          {item.countryFlag} {item.country}
-                        </span>
-                        {content.tag && (
-                          <span className="rounded-md bg-amber-400/95 px-2.5 py-1 text-[11px] font-bold text-zinc-950">
-                            {content.tag}
-                          </span>
-                        )}
-                      </div>
-                    </div>
+                  {t.catalog.clearFilters}
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredItems.map((item) => {
+                  const selectedType = cardVehicles[item.id] || 'car';
+                  const hasVanPrice =
+                    !item.perPerson &&
+                    !item.consultPrice &&
+                    item.priceVan !== null;
+                  const activePrice =
+                    selectedType === 'van' && hasVanPrice
+                      ? item.priceVan
+                      : item.priceCar;
 
-                    <div className="p-5">
-                      <h3 className="text-lg font-bold text-white">{content.title}</h3>
-                      {content.duration && (
-                        <p className="mt-1 flex items-center gap-1.5 text-xs text-amber-300/90">
-                          <Clock className="h-3.5 w-3.5" />
-                          {content.duration}
-                        </p>
-                      )}
-                      <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
-                        {content.shortDesc}
-                      </p>
+                  return (
+                    <article
+                      key={item.id}
+                      className="bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
+                    >
+                      <div className="relative h-56 overflow-hidden bg-stone-200">
+                        <SmartImage
+                          src={item.image}
+                          fallbacks={item.fallbackImages}
+                          alt={item.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0E1E2F]/90 via-[#0E1E2F]/25 to-transparent" />
 
-                      {item.id === 'cataratas-argentinas' && (
-                        <div className="mt-3 rounded-lg border border-amber-400/30 bg-amber-400/10 p-2.5 text-xs text-amber-200">
-                          A passarela da Garganta do Diabo está sujeita a condições operacionais do parque; consulte o status no dia do passeio.
-                        </div>
-                      )}
+                        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-1.5">
+                          <div className="flex items-center gap-1.5">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 text-[#162847] text-[10px] font-extrabold tracking-wider shadow-xs">
+                              <span>{item.countryFlag}</span>
+                              {item.countryLabel}
+                            </span>
+                            <span className="px-2.5 py-1 rounded-full backdrop-blur-xs bg-[#162847]/85 text-white text-[10px] font-extrabold tracking-wider">
+                              {item.tag}
+                            </span>
+                          </div>
 
-                      {!item.consultPrice && item.priceVan != null && (
-                        <div className="mt-4 flex gap-2">
                           <button
-                            type="button"
-                            onClick={() =>
-                              setSelectedVehicleByItem((prev) => ({
-                                ...prev,
-                                [item.id]: 'car'
-                              }))
-                            }
-                            className={`flex-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
-                              activeVeh === 'car'
-                                ? 'border-amber-400 bg-amber-400/15 text-amber-300'
-                                : 'border-zinc-700 bg-zinc-950 text-zinc-400'
-                            }`}
+                            onClick={() => {
+                              setSelectedTourId(item.id);
+                              setModalVehicleType(selectedType);
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 hover:bg-[#F59331] text-[#162847] hover:text-white text-[10px] font-extrabold tracking-wider shadow-xs transition cursor-pointer"
                           >
-                            {t.catalog.carPill}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setSelectedVehicleByItem((prev) => ({
-                                ...prev,
-                                [item.id]: 'van'
-                              }))
-                            }
-                            className={`flex-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
-                              activeVeh === 'van'
-                                ? 'border-amber-400 bg-amber-400/15 text-amber-300'
-                                : 'border-zinc-700 bg-zinc-950 text-zinc-400'
-                            }`}
-                          >
-                            {t.catalog.vanPill}
+                            <Search className="w-3 h-3" />
+                            {t.catalog.detailsBtn}
                           </button>
                         </div>
-                      )}
-                    </div>
-                  </div>
 
-                  <div className="border-t border-zinc-800/80 bg-zinc-950/60 p-5">
-                    <div className="flex items-end justify-between gap-2">
-                      <div>
-                        <span className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                          {t.catalog.vehicleRateLabel}
-                        </span>
-                        <span className="text-xl font-extrabold text-amber-400">
-                          {displayPrice}
-                        </span>
+                        <h3 className="absolute bottom-3 left-4 right-4 font-display text-lg sm:text-xl font-bold text-white uppercase tracking-tight leading-snug drop-shadow">
+                          {item.title}
+                        </h3>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedTourModal(item);
-                          setModalVehicle(activeVeh);
-                        }}
-                        className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-amber-400/60"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        {t.catalog.detailsBtn}
-                      </button>
-                    </div>
 
-                    <div className="mt-4 flex flex-col gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleDirectTourWhatsApp(item)}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-zinc-950 hover:bg-emerald-400 transition-colors"
-                      >
-                        <MessageCircle className="h-4 w-4" />
-                        {t.catalog.bookWhatsappBtn}
-                      </button>
+                      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                          <p className="text-xs text-stone-600 line-clamp-2 mb-3 leading-relaxed">
+                            {item.shortDesc}
+                          </p>
 
-                      <button
-                        type="button"
-                        onClick={() => addTourToCart(item, activeVeh)}
-                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2 text-xs font-bold text-amber-300 hover:bg-amber-400/20 transition-colors"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                        {t.catalog.addToCartBtn}
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+                          {item.id === 'cataratas-argentinas' && (
+                            <div className="mb-3 rounded-xl bg-amber-50 border border-amber-200/90 px-3 py-2 text-[11px] text-amber-900 flex items-start gap-1.5 leading-snug">
+                              <AlertTriangle className="w-3.5 h-3.5 text-[#F59331] shrink-0 mt-0.5" />
+                              <span>{extraT.gargantaNotice}</span>
+                            </div>
+                          )}
+
+                          {hasVanPrice && (
+                            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#FAF7F2] border border-stone-200/80 mb-3">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setCardVehicles((prev) => ({
+                                    ...prev,
+                                    [item.id]: 'car'
+                                  }))
+                                }
+                                className={`py-1.5 px-2 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${
+                                  selectedType === 'car'
+                                    ? 'bg-[#162847] text-white shadow-2xs'
+                                    : 'text-stone-600 hover:text-[#162847]'
+                                }`}
+                              >
+                                {t.catalog.carPill}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setCardVehicles((prev) => ({
+                                    ...prev,
+                                    [item.id]: 'van'
+                                  }))
+                                }
+                                className={`py-1.5 px-2 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${
+                                  selectedType === 'van'
+                                    ? 'bg-[#162847] text-white shadow-2xs'
+                                    : 'text-stone-600 hover:text-[#162847]'
+                                }`}
+                              >
+                                {t.catalog.vanPill}
+                              </button>
+                            </div>
+                          )}
+
+                          <div className="flex items-end justify-between border-t border-b border-stone-100 py-3 mb-3.5">
+                            <div>
+                              {item.consultPrice ? (
+                                <>
+                                  <span className="block text-[10px] font-bold tracking-wider text-stone-400 uppercase">
+                                    {t.catalog.vehicleRateLabel}
+                                  </span>
+                                  <span className="text-xl font-extrabold text-[#162847]">
+                                    {t.catalog.consultPrice}
+                                  </span>
+                                </>
+                              ) : (
+                                <>
+                                  <span className="block text-[10px] font-bold tracking-wider text-stone-400 uppercase">
+                                    {item.perPerson
+                                      ? t.catalog.ticketPerPersonLabel
+                                      : selectedType === 'van' && hasVanPrice
+                                      ? t.catalog.vanUpTo10Label
+                                      : t.catalog.carUpTo6Label}
+                                  </span>
+                                  <span className="text-xl sm:text-2xl font-extrabold text-[#162847]">
+                                    {formatBRL(activePrice)}
+                                  </span>
+                                </>
+                              )}
+                            </div>
+
+                            <div className="text-right text-[11px] text-stone-500 leading-tight">
+                              {item.consultPrice ? (
+                                <>
+                                  <span className="block font-semibold text-stone-700">
+                                    {t.catalog.seats6or10}
+                                  </span>
+                                  <span>{t.catalog.noPerPersonCharge}</span>
+                                </>
+                              ) : item.perPerson ? (
+                                <>
+                                  <span className="block font-semibold text-stone-700">
+                                    {t.catalog.ticketIncluded}
+                                  </span>
+                                  <span>{t.catalog.parkHoursShort}</span>
+                                </>
+                              ) : (
+                                <>
+                                  <span className="block font-semibold text-stone-700">
+                                    {t.catalog.vehicleFlatNote}
+                                  </span>
+                                  <span>{t.catalog.upTo10xShort}</span>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <button
+                              onClick={() =>
+                                handleShare(
+                                  `${item.title} - ${BRAND_CONFIG.name}`,
+                                  item.consultPrice
+                                    ? `${item.title} · ${BRAND_CONFIG.name}`
+                                    : `${item.title} (${formatBRL(
+                                        activePrice
+                                      )}) · ${BRAND_CONFIG.name}`
+                                )
+                              }
+                              title={t.catalog.shareTourTitle}
+                              className="w-10 h-10 rounded-full border border-stone-200 hover:border-[#162847] flex items-center justify-center text-[#162847] transition shrink-0 cursor-pointer"
+                            >
+                              <Share2 className="w-4 h-4" />
+                            </button>
+
+                            <button
+                              onClick={() => {
+                                const vehicleText = item.consultPrice
+                                  ? ''
+                                  : item.perPerson
+                                  ? ` (${t.cart.vehicleLabels.perPerson})`
+                                  : selectedType === 'van' && hasVanPrice
+                                  ? ` (${
+                                      t.cart.vehicleLabels.vanWithPrice
+                                    } - ${formatBRL(activePrice)})`
+                                  : ` (${
+                                      t.cart.vehicleLabels.car
+                                    } - ${formatBRL(activePrice)})`;
+                                openWhatsApp(
+                                  t.whatsapp.cardBook(item.title, vehicleText)
+                                );
+                              }}
+                              className="flex-1 h-10 px-4 rounded-full bg-[#F59331] hover:bg-[#E07E1E] text-white text-[11px] font-extrabold tracking-wider uppercase inline-flex items-center justify-center gap-1.5 shadow-xs transition cursor-pointer"
+                            >
+                              <MessageCircle className="w-3.5 h-3.5" />
+                              {item.consultPrice
+                                ? t.catalog.consultValuesBtn
+                                : t.catalog.bookWhatsappBtn}
+                            </button>
+                          </div>
+
+                          <button
+                            onClick={() => addToCart(item, selectedType)}
+                            className="w-full h-9 rounded-full border border-stone-200 hover:border-[#162847] hover:bg-stone-50 text-[#162847] text-[11px] font-extrabold tracking-wider uppercase inline-flex items-center justify-center gap-1 transition cursor-pointer"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                            {t.catalog.addToCartBtn}
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="mt-8 bg-white/90 border border-stone-200/90 rounded-xl px-5 py-3.5 text-xs text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+              <span>
+                <strong>{t.catalog.bannerBold}</strong>
+                {t.catalog.bannerText}
+              </span>
+              <span className="font-bold text-[#162847] shrink-0">
+                {t.catalog.bannerInstallments}
+              </span>
+            </div>
           </div>
         )}
       </section>
 
-      {/* Ingressos e Atrativos */}
-      <section id="ingressos" className="border-t border-zinc-800/80 bg-zinc-950/50 py-14">
-        <div className="mx-auto max-w-7xl px-4">
-          <TicketsSection
-            lang={lang}
-            t={t}
-            attractions={TICKET_ATTRACTIONS}
-            onAddTicketToCart={handleAddTicketToCart}
-            onQuoteTicketWhatsApp={handleQuoteTicketWhatsApp}
-            onShareTickets={() =>
-              handleShare(t.shareTicketsTitle, t.shareTicketsText)
-            }
-          />
-        </div>
-      </section>
+      {/* FROTA PRIVATIVA */}
+      <section
+        id="frota"
+        className="w-full py-16 sm:py-20 bg-white border-t border-b border-stone-200/80"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+              <p className="text-xs font-extrabold tracking-[0.22em] text-[#B8864B] uppercase mb-1.5">
+                {t.fleet.eyebrow}
+              </p>
+              <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#162847] uppercase tracking-tight">
+                {t.fleet.title}
+              </h2>
+              <p className="text-sm sm:text-base text-stone-600 max-w-2xl mt-2">
+                {t.fleet.desc}
+              </p>
+            </div>
 
-      {/* Frota e Simulador de Rateio */}
-      <section id="frota" className="mx-auto max-w-7xl px-4 py-14">
-        <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
-            {t.fleet.eyebrow}
-          </p>
-          <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">
-            {t.fleet.title}
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-zinc-400">{t.fleet.desc}</p>
-        </div>
-
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {FLEET_DATA.map((vehicle) => {
-            const vInfo = vehicle.i18n?.[lang] || vehicle.i18n?.PT;
-            const currentIdx = fleetPhotoIdx[vehicle.id] || 0;
-            const photo = vehicle.photos[currentIdx] || vehicle.photos[0];
-            const photoInfo = photo?.i18n?.[lang] || photo?.i18n?.PT;
-            const activeSpot = activeHotspot[vehicle.id];
-
-            return (
-              <div
-                key={vehicle.id}
-                className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/70"
-              >
-                <div className="relative h-64 w-full overflow-hidden bg-zinc-950">
-                  <SmartImage
-                    src={photo.src}
-                    alt={photoInfo?.alt || vInfo.name}
-                    className="h-full w-full object-cover"
-                  />
-
-                  {/* Hotspots */}
-                  {(photoInfo?.hotspots || []).map((spot) => (
-                    <button
-                      key={spot.id}
-                      type="button"
-                      style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-                      onClick={() =>
-                        setActiveHotspot((prev) => ({
-                          ...prev,
-                          [vehicle.id]:
-                            prev[vehicle.id]?.id === spot.id ? null : spot
-                        }))
-                      }
-                      className="absolute -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full border-2 border-zinc-950 bg-amber-400 text-xs font-extrabold text-zinc-950 shadow-lg hover:scale-110 transition-transform"
-                    >
-                      {spot.id}
-                    </button>
-                  ))}
-
+            <div className="inline-flex bg-[#FAF7F2] p-1.5 rounded-full border border-stone-200 self-start">
+              {localizedFleet.map((vehicle) => {
+                const active = vehicle.id === selectedVehicleId;
+                return (
                   <button
-                    type="button"
-                    onClick={() => setZoomPhoto({ src: photo.src, alt: photoInfo?.alt })}
-                    title={t.fleet.zoomTitle}
-                    className="absolute bottom-3 right-3 rounded-lg bg-zinc-950/85 p-2 text-zinc-200 hover:text-amber-400"
+                    key={vehicle.id}
+                    onClick={() => {
+                      setSelectedVehicleId(vehicle.id);
+                      setSelectedPhotoIdx(0);
+                      setActiveHotspot(1);
+                    }}
+                    className={`px-4 py-2 rounded-full text-xs font-extrabold transition cursor-pointer ${
+                      active
+                        ? 'bg-[#162847] text-white shadow-sm'
+                        : 'text-stone-600 hover:text-[#162847]'
+                    }`}
                   >
-                    <ZoomIn className="h-4 w-4" />
+                    {vehicle.name}
                   </button>
-                </div>
+                );
+              })}
+            </div>
+          </div>
 
-                {activeSpot && (
-                  <div className="border-b border-zinc-800 bg-amber-400/10 px-5 py-3 text-xs">
-                    <div className="flex items-center justify-between font-bold text-amber-300">
-                      <span>{activeSpot.title}</span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveHotspot((prev) => ({ ...prev, [vehicle.id]: null }))
-                        }
-                      >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                    <p className="mt-1 text-zinc-200">{activeSpot.desc}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="relative rounded-2xl overflow-hidden bg-[#162847] border border-stone-200 shadow-lg aspect-[4/3] group">
+                {!imgErrors[currentPhoto.src] ? (
+                  <img
+                    src={currentPhoto.src}
+                    alt={currentPhoto.alt}
+                    onError={() =>
+                      setImgErrors((prev) => ({
+                        ...prev,
+                        [currentPhoto.src]: true
+                      }))
+                    }
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center text-white bg-gradient-to-br from-[#162847] to-[#27467A]">
+                    <Car className="w-14 h-14 text-[#F59331] mb-3" />
+                    <p className="font-display text-2xl uppercase">
+                      {currentVehicle.name}
+                    </p>
+                    <p className="text-xs text-white/80 max-w-md mt-2">
+                      {t.fleet.missingPhotoHint}{' '}
+                      <code className="px-2 py-0.5 rounded bg-black/30 text-[#F59331] font-mono">
+                        public{currentPhoto.src}
+                      </code>
+                    </p>
                   </div>
                 )}
 
-                <div className="p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-md bg-amber-400/15 px-2.5 py-1 text-[11px] font-bold text-amber-300">
-                      {vInfo.badge}
-                    </span>
-                    <div className="flex gap-1.5">
-                      {vehicle.photos.map((p, idx) => (
-                        <button
-                          key={p.src}
-                          type="button"
-                          onClick={() =>
-                            setFleetPhotoIdx((prev) => ({ ...prev, [vehicle.id]: idx }))
-                          }
-                          className={`rounded px-2 py-1 text-[11px] font-semibold ${
-                            currentIdx === idx
-                              ? 'bg-amber-400 text-zinc-950'
-                              : 'bg-zinc-800 text-zinc-300'
-                          }`}
-                        >
-                          {p.i18n?.[lang]?.angleLabel || `${t.fleet.photoLabel} ${idx + 1}`}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#162847]/90 backdrop-blur-xs text-white text-[11px] font-extrabold tracking-wider">
+                  {currentVehicle.badge} · {currentPhoto.angleLabel}
+                </div>
 
-                  <h3 className="mt-3 text-xl font-bold text-white">{vInfo.name}</h3>
-                  <p className="mt-1 text-sm text-zinc-400">{vInfo.subtitle}</p>
+                <button
+                  onClick={() => setLightboxPhoto(currentPhoto)}
+                  title={t.fleet.zoomTitle}
+                  className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 hover:bg-[#F59331] text-[#162847] hover:text-white flex items-center justify-center shadow transition cursor-pointer"
+                >
+                  <Maximize2 className="w-4 h-4" />
+                </button>
 
-                  <ul className="mt-4 space-y-2 text-xs text-zinc-300">
-                    {(vInfo.specs || []).map((spec, idx) => {
-                      const IconComp = vehicle.specIcons?.[idx] || Check;
-                      return (
-                        <li key={spec} className="flex items-center gap-2">
-                          <IconComp className="h-4 w-4 shrink-0 text-amber-400" />
-                          <span>{spec}</span>
-                        </li>
+                {currentPhoto.hotspots.map((spot) => {
+                  const isSelected = activeHotspot === spot.id;
+                  return (
+                    <button
+                      key={spot.id}
+                      onClick={() => setActiveHotspot(spot.id)}
+                      style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+                      className={`-translate-x-1/2 -translate-y-1/2 absolute w-8 h-8 rounded-full font-extrabold text-xs flex items-center justify-center transition-all cursor-pointer shadow-lg ${
+                        isSelected
+                          ? 'bg-[#F59331] text-white scale-115 ring-4 ring-white'
+                          : 'bg-[#162847]/90 text-white hover:bg-[#F59331] ring-2 ring-white/80'
+                      }`}
+                    >
+                      {spot.id}
+                    </button>
+                  );
+                })}
+
+                <div className="absolute bottom-3.5 right-3.5 flex items-center gap-1.5">
+                  <button
+                    onClick={() => {
+                      setSelectedPhotoIdx((prev) =>
+                        prev === 0
+                          ? currentVehicle.photos.length - 1
+                          : prev - 1
                       );
-                    })}
-                  </ul>
+                      setActiveHotspot(1);
+                    }}
+                    className="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#162847] flex items-center justify-center shadow cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => {
+                      setSelectedPhotoIdx((prev) =>
+                        prev === currentVehicle.photos.length - 1
+                          ? 0
+                          : prev + 1
+                      );
+                      setActiveHotspot(1);
+                    }}
+                    className="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#162847] flex items-center justify-center shadow cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
-            );
-          })}
-        </div>
 
-        {/* Simulador de Rateio por Pessoa */}
-        <div className="mt-8 rounded-2xl border border-amber-400/30 bg-zinc-900/80 p-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
-                {t.fleet.simulatorLabel}
-              </span>
-              <h3 className="mt-1 text-xl font-bold text-white">
-                {groupSize}{' '}
-                {groupSize === 1 ? t.fleet.personSingular : t.fleet.personPlural}
-              </h3>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-[#FAF7F2] p-4 rounded-2xl border border-stone-200/80">
+                <div className="flex-1">
+                  {(() => {
+                    const spot =
+                      currentPhoto.hotspots.find(
+                        (h) => h.id === activeHotspot
+                      ) || currentPhoto.hotspots[0];
+                    return (
+                      <div>
+                        <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#F59331] uppercase">
+                          <span className="w-5 h-5 rounded-full bg-[#F59331] text-white inline-flex items-center justify-center text-[10px]">
+                            {spot.id}
+                          </span>
+                          {spot.title}
+                        </div>
+                        <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                          {spot.desc}
+                        </p>
+                      </div>
+                    );
+                  })()}
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  {currentVehicle.photos.map((photo, idx) => (
+                    <button
+                      key={photo.src}
+                      onClick={() => {
+                        setSelectedPhotoIdx(idx);
+                        setActiveHotspot(1);
+                      }}
+                      className={`px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                        selectedPhotoIdx === idx
+                          ? 'bg-[#162847] text-white border-[#162847]'
+                          : 'bg-white text-[#162847] border-stone-200 hover:border-[#F59331]'
+                      }`}
+                    >
+                      {t.fleet.photoLabel} {idx + 1}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className="text-right">
-              <span className="block text-xs text-zinc-400">
-                {t.fleet.estimatedSplit(formatBRL(simulatedVehicle.basePrice))}
-              </span>
-              <span className="text-2xl font-extrabold text-amber-400">
-                {formatBRL(simulatedVehicle.perPersonEstimate)}
-              </span>
+
+            <div className="lg:col-span-5 bg-[#FAF7F2] rounded-2xl p-6 border border-stone-200/90 space-y-6">
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full bg-[#F59331]/15 text-[#D96B14] text-[11px] font-extrabold tracking-wider uppercase">
+                  {currentVehicle.badge}
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#162847] uppercase mt-2">
+                  {currentVehicle.name}
+                </h3>
+                <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  {currentVehicle.subtitle}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {currentVehicle.specs.map((spec, idx) => {
+                  const Icon = spec.icon;
+                  return (
+                    <div
+                      key={idx}
+                      className="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-stone-200/70"
+                    >
+                      <Icon className="w-4 h-4 text-[#F59331] shrink-0" />
+                      <span className="text-xs font-semibold text-[#162847]">
+                        {spec.label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="bg-white p-4 rounded-xl border border-stone-200 space-y-3">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-bold text-[#162847]">
+                    {t.fleet.simulatorLabel}
+                  </span>
+                  <span className="font-extrabold text-[#F59331]">
+                    {groupSize}{' '}
+                    {groupSize === 1
+                      ? t.fleet.personSingular
+                      : t.fleet.personPlural}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min="1"
+                  max="10"
+                  value={groupSize}
+                  onChange={(e) => handleGroupSliderChange(e.target.value)}
+                  className="w-full accent-[#F59331] cursor-pointer"
+                />
+                <div className="flex justify-between text-[10px] text-stone-400 font-semibold">
+                  <span>1</span>
+                  <span>{t.fleet.sliderMid}</span>
+                  <span>{t.fleet.sliderMax}</span>
+                </div>
+                <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
+                  <span className="text-stone-600">
+                    {t.fleet.estimatedSplit(
+                      formatBRL(currentVehicle.basePrice)
+                    )}
+                  </span>
+                  <span className="font-extrabold text-[#162847] text-sm">
+                    {formatBRL(currentVehicle.basePrice / groupSize)}
+                  </span>
+                </div>
+              </div>
+
+              <button
+                onClick={() =>
+                  openWhatsApp(
+                    t.whatsapp.quoteFleet(groupSize, currentVehicle.name)
+                  )
+                }
+                className="w-full py-3.5 px-5 rounded-full bg-[#F59331] hover:bg-[#E07E1E] text-white text-xs font-extrabold tracking-wider uppercase inline-flex items-center justify-center gap-2 shadow-md transition cursor-pointer"
+              >
+                <MessageCircle className="w-4 h-4" />
+                {t.fleet.quoteBtn(currentVehicle.name, groupSize)}
+              </button>
             </div>
-          </div>
-
-          <input
-            type="range"
-            min={1}
-            max={10}
-            value={groupSize}
-            onChange={(e) => setGroupSize(Number(e.target.value))}
-            className="mt-4 w-full accent-amber-400"
-          />
-          <div className="mt-1 flex justify-between text-[11px] text-zinc-400">
-            <span>1</span>
-            <span>{t.fleet.sliderMid}</span>
-            <span>{t.fleet.sliderMax}</span>
-          </div>
-
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 pt-4">
-            <span className="text-xs text-zinc-300">
-              Veículo sugerido:{' '}
-              <strong className="text-white">{simulatedVehicle.localizedName}</strong>
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                const msg = t.whatsapp.quoteFleet(
-                  groupSize,
-                  simulatedVehicle.localizedName
-                );
-                window.open(
-                  buildWhatsAppUrl(BRAND_CONFIG.whatsapp, msg),
-                  '_blank',
-                  'noopener,noreferrer'
-                );
-              }}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-zinc-950 hover:bg-emerald-400"
-            >
-              <MessageCircle className="h-4 w-4" />
-              {t.fleet.quoteBtn(simulatedVehicle.localizedName, groupSize)}
-            </button>
           </div>
         </div>
       </section>
 
-      {/* Quem recebe você + Formas de pagamento */}
-      <section id="sobre" className="border-t border-zinc-800/80 bg-zinc-950/60 py-14">
-        <div className="mx-auto max-w-7xl space-y-12 px-4">
-          <div className="grid gap-8 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 md:grid-cols-12 md:items-center">
-            <div className="md:col-span-4">
-              <div className="overflow-hidden rounded-xl border border-zinc-700 bg-zinc-950">
+      {/* QUEM RECEBE VOCÊ + FORMAS DE PAGAMENTO */}
+      <section
+        id="sobre"
+        className="w-full py-16 sm:py-20 bg-topo-pattern border-b border-stone-200/80"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
+          <div className="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-4">
+              <div className="relative rounded-2xl overflow-hidden bg-[#162847] border border-stone-200 aspect-[4/5] shadow-md">
                 <SmartImage
                   src="/fotos/rafael-2r.jpg"
+                  fallbacks={[
+                    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80'
+                  ]}
                   alt="Rafael — 2R Turismo Foz"
-                  className="h-72 w-full object-cover"
+                  className="w-full h-full object-cover"
                 />
+                <div className="absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-xl bg-[#162847]/90 backdrop-blur-xs text-white text-[11px] font-bold flex items-center gap-1.5">
+                  <BadgeCheck className="w-4 h-4 text-[#F3C669] shrink-0" />
+                  <span>Cadastur & COOP-IGU</span>
+                </div>
               </div>
             </div>
 
-            <div className="md:col-span-8">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
-                QUEM RECEBE VOCÊ
-              </p>
-              <h2 className="mt-1 text-3xl font-extrabold text-white">
-                Prazer, eu sou o Rafael
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-                A <strong className="text-white">2R Turismo Foz</strong> é especializada em
-                passeios privativos pela Tríplice Fronteira: Cataratas dos dois lados,
-                Parque das Aves, Itaipu, compras no Paraguai e noites em Puerto Iguazú,
-                sempre no ritmo do seu grupo e com valor fechado por veículo.
-              </p>
+            <div className="lg:col-span-8 space-y-5">
+              <div>
+                <p className="text-xs font-extrabold tracking-[0.22em] text-[#B8864B] uppercase mb-1.5">
+                  {extraT.aboutEyebrow}
+                </p>
+                <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#162847] uppercase tracking-tight">
+                  {extraT.aboutTitle}
+                </h2>
+                <p className="text-sm sm:text-base text-stone-600 mt-3 leading-relaxed">
+                  {extraT.aboutBodyPrefix}
+                  <strong className="text-[#162847]">
+                    {extraT.aboutBodyBrand}
+                  </strong>
+                  {extraT.aboutBodySuffix}
+                </p>
+              </div>
 
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                {[
-                  { icon: Clock, title: 'Busca combinada', desc: 'Horários alinhados no WhatsApp' },
-                  { icon: Users, title: 'Grupos de até 10', desc: 'Spin até 6p ou Van até 10p' },
-                  { icon: ShieldCheck, title: 'Empresa regularizada', desc: `Cadastur ${BRAND_CONFIG.cadastur}` },
-                  { icon: UserCheck, title: 'Atendimento direto', desc: 'Fale direto com a equipe' }
-                ].map((box) => {
-                  const Icon = box.icon;
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {extraT.aboutBadges.map((badge, idx) => {
+                  const Icon = badge.icon;
                   return (
                     <div
-                      key={box.title}
-                      className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-3.5"
+                      key={idx}
+                      className="bg-[#FAF7F2] rounded-xl p-4 border border-stone-200/80 flex items-start gap-3"
                     >
-                      <div className="flex items-center gap-2 text-sm font-bold text-amber-300">
-                        <Icon className="h-4 w-4" />
-                        <span>{box.title}</span>
+                      <div className="w-9 h-9 rounded-xl bg-[#F59331]/15 text-[#F59331] flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4" />
                       </div>
-                      <p className="mt-1 text-xs text-zinc-400">{box.desc}</p>
+                      <div>
+                        <div className="text-xs sm:text-sm font-extrabold text-[#162847]">
+                          {badge.title}
+                        </div>
+                        <p className="text-xs text-stone-600 mt-0.5">
+                          {badge.desc}
+                        </p>
+                      </div>
                     </div>
                   );
                 })}
@@ -956,483 +1656,643 @@ export default function App() {
             </div>
           </div>
 
+          {/* FORMAS DE PAGAMENTO */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
-              SEM SURPRESA
-            </p>
-            <h2 className="mt-1 text-2xl font-extrabold text-white">
-              Formas de pagamento
-            </h2>
-
-            <div className="mt-5 grid gap-5 md:grid-cols-2">
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5">
-                <div className="flex items-center gap-2.5 text-lg font-bold text-white">
-                  <Wallet className="h-5 w-5 text-amber-400" />
-                  <span>Pix à vista</span>
-                </div>
-                <p className="mt-2 text-sm text-zinc-300">
-                  Pague o valor do veículo no Pix conforme combinado na reserva e
-                  garanta seu horário com praticidade.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5">
-                <div className="flex items-center gap-2.5 text-lg font-bold text-white">
-                  <CreditCard className="h-5 w-5 text-amber-400" />
-                  <span>Cartão de crédito em até 10x</span>
-                </div>
-                <p className="mt-2 text-sm text-zinc-300">
-                  Parcelamento em até 10x no cartão de crédito, com juros da
-                  maquininha conforme condições combinadas no WhatsApp.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Perguntas Frequentes (FAQ) */}
-      <section id="faq" className="mx-auto max-w-4xl px-4 py-14">
-        <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
-            ANTES DE EMBARCAR
-          </p>
-          <h2 className="mt-1 text-3xl font-extrabold text-white">
-            Perguntas frequentes
-          </h2>
-        </div>
-
-        <div className="mt-8 space-y-3">
-          {FAQ_ITEMS.map((faq) => {
-            const isOpen = Boolean(openFaqIds[faq.id]);
-            return (
-              <div
-                key={faq.id}
-                className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/70"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFaqItem(faq.id)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-white hover:text-amber-300"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <HelpCircle className="h-4 w-4 shrink-0 text-amber-400" />
-                    <span>{faq.q}</span>
-                  </span>
-                  {isOpen ? (
-                    <ChevronUp className="h-4 w-4 shrink-0 text-amber-400" />
-                  ) : (
-                    <ChevronDown className="h-4 w-4 shrink-0 text-zinc-400" />
-                  )}
-                </button>
-                {isOpen && (
-                  <div className="border-t border-zinc-800/80 px-5 py-4 text-sm leading-relaxed text-zinc-300">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Chamada Final + Footer */}
-      <footer className="border-t border-zinc-800 bg-zinc-950">
-        <div className="mx-auto max-w-7xl px-4 py-12">
-          <div className="rounded-2xl border border-amber-400/30 bg-zinc-900/80 p-8 text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
-              {t.customService.eyebrow}
-            </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
-              {t.customService.title}
-            </h2>
-            <p className="mx-auto mt-2.5 max-w-2xl text-sm text-zinc-300">
-              {t.customService.desc}
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <a
-                href={buildWhatsAppUrl(BRAND_CONFIG.whatsapp, t.whatsapp.planGreeting)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-zinc-950 hover:bg-emerald-400"
-              >
-                <MessageCircle className="h-4 w-4" />
-                Chamar no WhatsApp ({BRAND_CONFIG.phoneDisplay})
-              </a>
-              <button
-                type="button"
-                onClick={() => setReviewsModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-950 px-5 py-3 text-sm font-semibold text-zinc-200 hover:border-amber-400/60"
-              >
-                <Star className="h-4 w-4 text-amber-400" />
-                {t.footer.viewReviewsBtn}
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-10 flex flex-col justify-between gap-6 border-t border-zinc-800/80 pt-8 text-xs text-zinc-400 sm:flex-row sm:items-center">
-            <div>
-              <div className="font-bold text-zinc-200">{BRAND_CONFIG.name}</div>
-              <div className="mt-1 flex flex-wrap items-center gap-4">
-                <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5 text-amber-400" />
-                  {t.footer.location}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <Phone className="h-3.5 w-3.5 text-amber-400" />
-                  {BRAND_CONFIG.phoneDisplay}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <Globe className="h-3.5 w-3.5 text-amber-400" />
-                  @{BRAND_CONFIG.instagram}
-                </span>
-              </div>
+            <div className="mb-6">
+              <p className="text-xs font-extrabold tracking-[0.22em] text-[#B8864B] uppercase mb-1.5">
+                {extraT.paymentEyebrow}
+              </p>
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#162847] uppercase tracking-tight">
+                {extraT.paymentTitle}
+              </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => setCookieBannerVisible((prev) => !prev)}
-                className="underline hover:text-zinc-200"
-              >
-                {t.footer.cookiePrefs}
-              </button>
-            </div>
-          </div>
-
-          {cookieBannerVisible && (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900 p-4 text-xs text-zinc-300">
-              <span>Utilizamos cookies essenciais para melhorar sua experiência no site.</span>
-              <button
-                type="button"
-                onClick={() => {
-                  setCookieBannerVisible(false);
-                  showToast(t.cookieToast);
-                }}
-                className="rounded-lg bg-amber-400 px-3 py-1.5 font-bold text-zinc-950"
-              >
-                Salvar preferências
-              </button>
-            </div>
-          )}
-        </div>
-      </footer>
-
-      {/* Modal de Detalhes do Passeio */}
-      {selectedTourModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-zinc-700 bg-zinc-900 p-6">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <span className="text-xs font-bold text-amber-400">
-                  {selectedTourModal.countryFlag} {selectedTourModal.country}
-                </span>
-                <h3 className="mt-1 text-xl font-extrabold text-white">
-                  {selectedTourModal.i18n?.[lang]?.title ||
-                    selectedTourModal.i18n?.PT?.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedTourModal(null)}
-                className="rounded-lg bg-zinc-800 p-1.5 text-zinc-300 hover:text-white"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <p className="mt-3 text-sm text-zinc-300">
-              {selectedTourModal.i18n?.[lang]?.shortDesc ||
-                selectedTourModal.i18n?.PT?.shortDesc}
-            </p>
-
-            <h4 className="mt-5 text-xs font-bold uppercase tracking-wider text-amber-400">
-              {t.tourModal.detailsHeading}
-            </h4>
-            <ul className="mt-2 space-y-2 text-xs text-zinc-200">
-              {(
-                selectedTourModal.i18n?.[lang]?.highlights ||
-                selectedTourModal.i18n?.PT?.highlights ||
-                []
-              ).map((h) => (
-                <li key={h} className="flex items-start gap-2">
-                  <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
-                  <span>{h}</span>
-                </li>
-              ))}
-            </ul>
-
-            {selectedTourModal.docWarning && (
-              <div className="mt-4 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3.5 text-xs text-amber-200">
-                <div className="flex items-center gap-1.5 font-bold">
-                  <FileCheck2 className="h-4 w-4" />
-                  <span>{t.tourModal.docHeading}</span>
-                </div>
-                <p className="mt-1">
-                  {selectedTourModal.docWarning[lang] ||
-                    selectedTourModal.docWarning.PT}
-                </p>
-              </div>
-            )}
-
-            {!selectedTourModal.consultPrice && selectedTourModal.priceVan != null && (
-              <div className="mt-5">
-                <p className="text-xs font-bold text-zinc-300">
-                  {t.tourModal.selectVehicleHeading}
-                </p>
-                <div className="mt-2 grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setModalVehicle('car')}
-                    className={`rounded-xl border p-3 text-left text-xs ${
-                      modalVehicle === 'car'
-                        ? 'border-amber-400 bg-amber-400/15 text-amber-200'
-                        : 'border-zinc-700 bg-zinc-950 text-zinc-400'
-                    }`}
-                  >
-                    <div className="font-bold">{t.tourModal.carOption}</div>
-                    <div className="mt-1 text-sm font-extrabold text-amber-400">
-                      {formatBRL(selectedTourModal.priceCar)}
-                    </div>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setModalVehicle('van')}
-                    className={`rounded-xl border p-3 text-left text-xs ${
-                      modalVehicle === 'van'
-                        ? 'border-amber-400 bg-amber-400/15 text-amber-200'
-                        : 'border-zinc-700 bg-zinc-950 text-zinc-400'
-                    }`}
-                  >
-                    <div className="font-bold">{t.tourModal.vanOption}</div>
-                    <div className="mt-1 text-sm font-extrabold text-amber-400">
-                      {formatBRL(selectedTourModal.priceVan)}
-                    </div>
-                  </button>
-                </div>
-              </div>
-            )}
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  addTourToCart(selectedTourModal, modalVehicle);
-                  setSelectedTourModal(null);
-                }}
-                className="flex-1 rounded-xl bg-amber-400 px-4 py-2.5 text-xs font-bold text-zinc-950 hover:bg-amber-300"
-              >
-                {t.tourModal.addToCart}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const title =
-                    selectedTourModal.i18n?.[lang]?.title ||
-                    selectedTourModal.i18n?.PT?.title;
-                  const chosenLabel = selectedTourModal.consultPrice
-                    ? t.catalog.consultPrice
-                    : modalVehicle === 'van'
-                    ? `${t.tourModal.vanOption} (${formatBRL(selectedTourModal.priceVan)})`
-                    : `${t.tourModal.carOption} (${formatBRL(selectedTourModal.priceCar)})`;
-                  const msg = t.whatsapp.modalBook(title, chosenLabel);
-                  window.open(
-                    buildWhatsAppUrl(BRAND_CONFIG.whatsapp, msg),
-                    '_blank',
-                    'noopener,noreferrer'
-                  );
-                }}
-                className="flex-1 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-zinc-950 hover:bg-emerald-400"
-              >
-                {t.tourModal.bookWhatsapp}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Drawer / Modal do Carrinho (Roteiro) */}
-      {cartOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm">
-          <div className="flex h-full w-full max-w-md flex-col justify-between border-l border-zinc-800 bg-zinc-950 p-6">
-            <div className="overflow-y-auto pr-1">
-              <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
-                <h3 className="text-lg font-extrabold text-white">{t.cart.title}</h3>
-                <button
-                  type="button"
-                  onClick={() => setCartOpen(false)}
-                  className="rounded-lg bg-zinc-900 p-1.5 text-zinc-400 hover:text-white"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              {cartItems.length === 0 ? (
-                <div className="mt-10 text-center">
-                  <p className="text-sm font-semibold text-zinc-200">{t.cart.emptyTitle}</p>
-                  <p className="mt-1 text-xs text-zinc-400">{t.cart.emptyDesc}</p>
-                </div>
-              ) : (
-                <ul className="mt-4 space-y-3">
-                  {cartItems.map((entry) => (
-                    <li
-                      key={entry.uid}
-                      className="flex items-start justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/70 p-3.5"
-                    >
-                      <div>
-                        <div className="text-sm font-bold text-white">{entry.title}</div>
-                        <div className="mt-0.5 text-xs text-zinc-400">
-                          {entry.vehicleLabel}
-                        </div>
-                        <div className="mt-1.5 text-xs font-extrabold text-amber-400">
-                          {entry.consult || entry.unitPrice == null
-                            ? t.catalog.consultPrice
-                            : formatBRL(entry.unitPrice)}
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => removeCartItem(entry.uid)}
-                        title={t.cart.removeItemTitle}
-                        className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-rose-400"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <div className="mt-6 space-y-3 border-t border-zinc-800 pt-4 text-xs">
-                <div>
-                  <label className="block font-semibold text-zinc-300">
-                    {t.cart.travelDateLabel}
-                  </label>
-                  <input
-                    type="date"
-                    value={travelDate}
-                    onChange={(e) => setTravelDate(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100"
-                  />
-                </div>
-                <div>
-                  <label className="block font-semibold text-zinc-300">
-                    {t.cart.travelersCountLabel}
-                  </label>
-                  <input
-                    type="text"
-                    value={travelersCount}
-                    onChange={(e) => setTravelersCount(e.target.value)}
-                    placeholder={t.cart.travelersPlaceholder}
-                    className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="border-t border-zinc-800 pt-4">
-              <div className="flex items-baseline justify-between">
-                <span className="text-xs font-semibold text-zinc-400">
-                  {t.cart.estimatedTotal}
-                </span>
-                <span className="text-xl font-extrabold text-amber-400">
-                  {cartSummary.totalFormatted}
-                </span>
-              </div>
-              {cartSummary.hasConsultItems && (
-                <p className="mt-0.5 text-right text-[11px] text-amber-300">
-                  {t.cart.plusConsult}
-                </p>
-              )}
-              <button
-                type="button"
-                onClick={handleSendCartWhatsApp}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-xs font-extrabold text-zinc-950 hover:bg-emerald-400"
-              >
-                <MessageCircle className="h-4 w-4" />
-                {t.cart.sendWhatsappBtn}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Modal de Avaliações */}
-      {reviewsModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-          <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-zinc-700 bg-zinc-900 p-6">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
-              <div>
-                <span className="rounded-md bg-amber-400/15 px-2.5 py-1 text-xs font-bold text-amber-300">
-                  {t.reviewsModal.googleBadge}
-                </span>
-                <h3 className="mt-2 text-xl font-extrabold text-white">
-                  {t.reviewsModal.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setReviewsModalOpen(false)}
-                className="rounded-lg bg-zinc-800 p-1.5 text-zinc-300 hover:text-white"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="mt-5 space-y-4">
-              {REVIEWS.map((rev) => {
-                const info = rev.i18n?.[lang] || rev.i18n?.PT;
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {extraT.paymentMethods.map((method, idx) => {
+                const Icon = method.icon;
                 return (
                   <div
-                    key={rev.name}
-                    className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4"
+                    key={idx}
+                    className="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-xs flex items-start gap-4"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <div>
-                        <div className="text-sm font-bold text-white">{rev.name}</div>
-                        <div className="text-xs text-zinc-400">
-                          {info.origin} · {info.tour}
-                        </div>
-                      </div>
-                      <div className="flex gap-0.5 text-amber-400">
-                        {Array.from({ length: rev.rating || 5 }).map((_, i) => (
-                          <Star key={i} className="h-4 w-4 fill-amber-400" />
-                        ))}
-                      </div>
+                    <div className="w-11 h-11 rounded-2xl bg-[#162847] text-[#F3C669] flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5" />
                     </div>
-                    <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-                      “{info.text}”
-                    </p>
+                    <div>
+                      <h3 className="text-base font-extrabold text-[#162847]">
+                        {method.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed">
+                        {method.desc}
+                      </p>
+                    </div>
                   </div>
                 );
               })}
             </div>
           </div>
         </div>
+      </section>
+
+      {/* PERGUNTAS FREQUENTES (FAQ) */}
+      <section
+        id="faq"
+        className="w-full py-16 sm:py-20 bg-white border-b border-stone-200/80"
+      >
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-10">
+            <p className="text-xs font-extrabold tracking-[0.22em] text-[#B8864B] uppercase mb-1.5">
+              {extraT.faqEyebrow}
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#162847] uppercase tracking-tight">
+              {extraT.faqTitle}
+            </h2>
+          </div>
+
+          <div className="space-y-3">
+            {extraT.faqs.map((faq) => {
+              const isOpen = Boolean(openFaqIds[faq.id]);
+              return (
+                <div
+                  key={faq.id}
+                  className="bg-[#FAF7F2] rounded-2xl border border-stone-200/80 overflow-hidden transition-all"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(faq.id)}
+                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-stone-100/70 transition cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-extrabold text-[#162847]">
+                      <HelpCircle className="w-4 h-4 text-[#F59331] shrink-0" />
+                      <span>{faq.q}</span>
+                    </span>
+                    {isOpen ? (
+                      <ChevronUp className="w-4 h-4 text-[#F59331] shrink-0" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 text-stone-400 shrink-0" />
+                    )}
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 pt-1 border-t border-stone-200/60 text-xs sm:text-sm text-stone-600 leading-relaxed bg-white">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ATENDIMENTO PERSONALIZADO */}
+      <section className="w-full py-16 sm:py-20 bg-[#FAF7F2]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <p className="text-xs font-extrabold tracking-[0.24em] text-[#B8864B] uppercase mb-2">
+            {t.customService.eyebrow}
+          </p>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#162847] uppercase tracking-tight">
+            {t.customService.title}
+          </h2>
+          <p className="text-sm sm:text-base text-stone-600 max-w-2xl mx-auto mt-3 leading-relaxed">
+            {t.customService.desc}
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <button
+              onClick={() => openWhatsApp(t.whatsapp.planGreeting)}
+              className="px-6 py-3.5 rounded-full bg-[#F59331] hover:bg-[#E07E1E] text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase inline-flex items-center gap-2 shadow-md transition cursor-pointer"
+            >
+              <MessageCircle className="w-4 h-4" />
+              WHATSAPP · {BRAND_CONFIG.whatsappDisplay}
+            </button>
+
+            <button
+              onClick={() => handleShare(BRAND_CONFIG.name, t.shareCardText)}
+              className="px-6 py-3.5 rounded-full bg-white hover:bg-stone-50 border border-stone-300 text-[#162847] text-xs sm:text-sm font-extrabold tracking-wider uppercase inline-flex items-center gap-2 transition cursor-pointer"
+            >
+              <Share2 className="w-4 h-4" />
+              {t.customService.shareCardBtn}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="w-full bg-[#F3EFE8] border-t border-stone-200/90 pt-14 pb-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <p className="text-[11px] font-extrabold tracking-[0.22em] text-[#8C7A6B] uppercase">
+              {t.footer.googleEyebrow}
+            </p>
+            <h3 className="font-script text-3xl sm:text-4xl font-bold text-[#162847] mt-1">
+              {t.footer.googleHeadline}
+            </h3>
+
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 mt-3 bg-white px-4 py-2 rounded-full border border-stone-200/80 shadow-2xs">
+              <div className="flex items-center gap-0.5 text-[#F59331]">
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className="w-4 h-4 fill-[#F59331] text-[#F59331]"
+                  />
+                ))}
+              </div>
+              <span className="text-sm font-extrabold text-[#162847]">
+                {t.footer.ratingValue}
+              </span>
+              <span className="text-xs text-stone-500">
+                ({t.footer.reviewsCount})
+              </span>
+              <span className="text-xs font-bold text-[#162847]">
+                {t.footer.agencyLabel}
+              </span>
+            </div>
+
+            <p className="text-xs sm:text-sm text-stone-600 mt-3 leading-relaxed">
+              {t.footer.googleBody}
+            </p>
+
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={BRAND_CONFIG.googleReviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-full bg-[#162847] hover:bg-[#1F3761] text-white text-xs font-extrabold tracking-wider uppercase transition"
+              >
+                {t.footer.rateGoogleBtn}
+              </a>
+              <button
+                onClick={() => setShowReviewsModal(true)}
+                className="px-5 py-2.5 rounded-full bg-white hover:bg-stone-50 border border-stone-300 text-[#162847] text-xs font-extrabold tracking-wider uppercase transition cursor-pointer"
+              >
+                {t.footer.viewReviewsBtn}
+              </button>
+            </div>
+          </div>
+
+          <div className="border-t border-stone-300/70 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-600">
+            <div className="flex items-center gap-3">
+              <BrandLogo
+                sizeClass="w-9 h-9"
+                imgError={logoError}
+                onImgError={() => setLogoError(true)}
+              />
+              <div>
+                <span className="font-extrabold text-[#162847]">
+                  {BRAND_CONFIG.name}
+                </span>
+                <span className="mx-1.5">·</span>
+                <a
+                  href="https://cadastur.turismo.gov.br/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-[#162847]"
+                >
+                  {t.footer.checkCadastur}
+                </a>
+                <span className="mx-1.5">·</span>
+                <span>{t.footer.location}</span>
+              </div>
+            </div>
+
+            <button
+              onClick={() => triggerToast(t.cookieToast)}
+              className="text-stone-500 hover:text-[#162847] underline cursor-pointer"
+            >
+              {t.footer.cookiePrefs}
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      {/* MODAL DETALHES DO PASSEIO */}
+      {selectedTour && (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setSelectedTourId(null)}
+        >
+          <div
+            className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative h-60 sm:h-72 bg-stone-900">
+              <SmartImage
+                src={selectedTour.image}
+                fallbacks={selectedTour.fallbackImages}
+                alt={selectedTour.title}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+              <button
+                onClick={() => setSelectedTourId(null)}
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+              <div className="absolute bottom-4 left-6 right-6 text-white">
+                <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#F59331] text-[10px] font-extrabold uppercase tracking-wider">
+                    {selectedTour.countryFlag} {selectedTour.countryLabel}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs text-white/90 font-medium">
+                    <Clock className="w-3.5 h-3.5" />
+                    {selectedTour.duration}
+                  </span>
+                </div>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase leading-tight">
+                  {selectedTour.title}
+                </h3>
+              </div>
+            </div>
+
+            <div className="p-6 space-y-5">
+              <p className="text-sm text-stone-700 leading-relaxed">
+                {selectedTour.shortDesc}
+              </p>
+
+              {selectedTour.docWarningText && (
+                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 flex items-start gap-2.5 text-xs text-red-900">
+                  <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="block font-extrabold uppercase text-[11px] text-red-700 mb-0.5">
+                      {t.tourModal.docHeading}
+                    </strong>
+                    <span>{selectedTour.docWarningText}</span>
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#162847] mb-2.5">
+                  {t.tourModal.detailsHeading}
+                </h4>
+                <ul className="space-y-2">
+                  {selectedTour.highlights.map((h, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-2 text-xs sm:text-sm text-stone-700"
+                    >
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {selectedTour.notes && (
+                <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 flex items-start gap-2 text-xs text-amber-900">
+                  <Info className="w-4 h-4 text-[#F59331] shrink-0 mt-0.5" />
+                  <span>{selectedTour.notes}</span>
+                </div>
+              )}
+
+              {!selectedTour.consultPrice && !selectedTour.perPerson && (
+                <div className="bg-[#FAF7F2] p-4 rounded-xl border border-stone-200 space-y-2.5">
+                  <span className="block text-xs font-bold text-[#162847]">
+                    {t.tourModal.selectVehicleHeading}
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setModalVehicleType('car')}
+                      className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                        modalVehicleType === 'car'
+                          ? 'bg-[#162847] text-white border-[#162847]'
+                          : 'bg-white text-[#162847] border-stone-200'
+                      }`}
+                    >
+                      <div className="text-xs font-extrabold">
+                        {t.tourModal.carOption}
+                      </div>
+                      <div className="text-sm font-bold mt-0.5">
+                        {formatBRL(selectedTour.priceCar)}
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setModalVehicleType('van')}
+                      className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                        modalVehicleType === 'van'
+                          ? 'bg-[#162847] text-white border-[#162847]'
+                          : 'bg-white text-[#162847] border-stone-200'
+                      }`}
+                    >
+                      <div className="text-xs font-extrabold">
+                        {t.tourModal.vanOption}
+                      </div>
+                      <div className="text-sm font-bold mt-0.5">
+                        {selectedTour.priceVan
+                          ? formatBRL(selectedTour.priceVan)
+                          : t.catalog.consultPrice}
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
+                <button
+                  onClick={() => {
+                    addToCart(selectedTour, modalVehicleType);
+                    setSelectedTourId(null);
+                  }}
+                  className="flex-1 py-3 px-4 rounded-full border border-[#162847] text-[#162847] hover:bg-stone-50 text-xs font-extrabold uppercase tracking-wider cursor-pointer"
+                >
+                  {t.tourModal.addToCart}
+                </button>
+                <button
+                  onClick={() => {
+                    const chosenLabel = selectedTour.consultPrice
+                      ? t.catalog.consultPrice
+                      : selectedTour.perPerson
+                      ? `${t.cart.vehicleLabels.perPerson} (${formatBRL(
+                          selectedTour.priceCar
+                        )})`
+                      : modalVehicleType === 'van'
+                      ? `${t.tourModal.vanOption} (${
+                          selectedTour.priceVan
+                            ? formatBRL(selectedTour.priceVan)
+                            : t.catalog.consultPrice
+                        })`
+                      : `${t.tourModal.carOption} (${formatBRL(
+                          selectedTour.priceCar
+                        )})`;
+                    openWhatsApp(
+                      t.whatsapp.modalBook(selectedTour.title, chosenLabel)
+                    );
+                  }}
+                  className="flex-1 py-3 px-4 rounded-full bg-[#F59331] hover:bg-[#E07E1E] text-white text-xs font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  {t.tourModal.bookWhatsapp}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
 
-      {/* Zoom da Foto */}
-      {zoomPhoto && (
+      {/* GAVETA DO CARRINHO / ROTEIRO */}
+      {isCartOpen && (
         <div
-          onClick={() => setZoomPhoto(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex justify-end"
+          onClick={() => setIsCartOpen(false)}
         >
-          <div className="relative max-h-[90vh] max-w-4xl">
+          <div
+            className="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-5 border-b border-stone-200 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <ShoppingCart className="w-5 h-5 text-[#F59331]" />
+                <h3 className="font-display text-xl font-bold text-[#162847] uppercase">
+                  {t.cart.title}
+                </h3>
+              </div>
+              <button
+                onClick={() => setIsCartOpen(false)}
+                className="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-600 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-5 space-y-4">
+              {hydratedCart.length === 0 ? (
+                <div className="text-center py-12 space-y-2">
+                  <ShoppingCart className="w-10 h-10 text-stone-300 mx-auto" />
+                  <p className="text-sm font-bold text-[#162847]">
+                    {t.cart.emptyTitle}
+                  </p>
+                  <p className="text-xs text-stone-500 max-w-xs mx-auto">
+                    {t.cart.emptyDesc}
+                  </p>
+                </div>
+              ) : (
+                hydratedCart.map((item) => (
+                  <div
+                    key={item.cartKey}
+                    className="bg-[#FAF7F2] p-3.5 rounded-xl border border-stone-200/80 space-y-2.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#B8864B]">
+                          {item.countryLabel}
+                        </span>
+                        <h4 className="text-xs font-extrabold text-[#162847] leading-snug">
+                          {item.title}
+                        </h4>
+                        <p className="text-[11px] text-stone-500">
+                          {item.vehicleLabel}
+                        </p>
+                      </div>
+                      <button
+                        onClick={() => removeFromCart(item.cartKey)}
+                        title={t.cart.removeItemTitle}
+                        className="text-stone-400 hover:text-red-500 p-1 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-1">
+                      <div className="inline-flex items-center gap-2 bg-white border border-stone-200 rounded-full px-2 py-0.5">
+                        <button
+                          onClick={() => updateCartQty(item.cartKey, -1)}
+                          className="w-5 h-5 flex items-center justify-center text-stone-600 hover:text-[#162847] cursor-pointer"
+                        >
+                          <Minus className="w-3 h-3" />
+                        </button>
+                        <span className="text-xs font-extrabold text-[#162847] w-4 text-center">
+                          {item.qty}
+                        </span>
+                        <button
+                          onClick={() => updateCartQty(item.cartKey, 1)}
+                          className="w-5 h-5 flex items-center justify-center text-stone-600 hover:text-[#162847] cursor-pointer"
+                        >
+                          <Plus className="w-3 h-3" />
+                        </button>
+                      </div>
+
+                      <span className="text-xs font-extrabold text-[#162847]">
+                        {item.isConsult
+                          ? t.catalog.consultPrice
+                          : item.priceDisplayOverride
+                          ? `${item.qty}x ${item.priceDisplayOverride}`
+                          : formatBRL(item.price * item.qty)}
+                      </span>
+                    </div>
+                  </div>
+                ))
+              )}
+
+              {hydratedCart.length > 0 && (
+                <div className="space-y-3 pt-2 border-t border-stone-200">
+                  <div>
+                    <label className="block text-[11px] font-bold text-stone-600 mb-1">
+                      <Calendar className="w-3.5 h-3.5 inline mr-1 text-[#F59331]" />
+                      {t.cart.travelDateLabel}
+                    </label>
+                    <input
+                      type="date"
+                      value={travelDate}
+                      onChange={(e) => setTravelDate(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#162847]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-stone-600 mb-1">
+                      <Users className="w-3.5 h-3.5 inline mr-1 text-[#F59331]" />
+                      {t.cart.travelersCountLabel}
+                    </label>
+                    <input
+                      type="text"
+                      value={travelersCount}
+                      onChange={(e) => {
+                        setTravelersEdited(true);
+                        setTravelersCount(e.target.value);
+                      }}
+                      placeholder={t.cart.travelersPlaceholder}
+                      className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#162847]"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {hydratedCart.length > 0 && (
+              <div className="p-5 border-t border-stone-200 bg-[#FAF7F2] space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-stone-600">
+                    {t.cart.estimatedTotal}
+                  </span>
+                  <div className="text-right">
+                    <span className="text-lg font-extrabold text-[#162847] block">
+                      {formatBRL(cartTotal)}
+                    </span>
+                    <span className="text-[10px] text-stone-500">
+                      {t.cart.installmentsNote}
+                      {hasConsultItems ? ` ${t.cart.plusConsult}` : ''}
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  onClick={sendCartToWhatsApp}
+                  className="w-full py-3.5 px-4 rounded-full bg-[#25D366] hover:bg-[#1EBD59] text-white text-xs font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-2 shadow-md transition cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  {t.cart.sendWhatsappBtn}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* MODAL DEPOIMENTOS */}
+      {showReviewsModal && (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setShowReviewsModal(false)}
+        >
+          <div
+            className="bg-white rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-stone-200 pb-3">
+              <div>
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#F59331]">
+                  {t.reviewsModal.googleBadge}
+                </span>
+                <h3 className="font-display text-2xl font-bold text-[#162847] uppercase">
+                  {t.reviewsModal.title}
+                </h3>
+              </div>
+              <button
+                onClick={() => setShowReviewsModal(false)}
+                className="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              {localizedReviews.map((rev, idx) => (
+                <div
+                  key={idx}
+                  className="p-4 rounded-xl bg-[#FAF7F2] border border-stone-200/80 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-extrabold text-[#162847]">
+                      {rev.name} ·{' '}
+                      <span className="font-normal text-stone-500">
+                        {rev.origin}
+                      </span>
+                    </span>
+                    <div className="flex text-[#F59331]">
+                      {[...Array(rev.rating)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className="w-3.5 h-3.5 fill-[#F59331] text-[#F59331]"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-[11px] font-semibold text-[#B8864B]">
+                    {rev.tour}
+                  </p>
+                  <p className="text-xs text-stone-700 leading-relaxed">
+                    “{rev.text}”
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* LIGHTBOX FROTA */}
+      {lightboxPhoto && (
+        <div
+          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
+          onClick={() => setLightboxPhoto(null)}
+        >
+          <div
+            className="relative max-w-4xl w-full"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
-              type="button"
-              onClick={() => setZoomPhoto(null)}
-              className="absolute -right-2 -top-2 rounded-full bg-zinc-900 p-2 text-white"
+              onClick={() => setLightboxPhoto(null)}
+              className="absolute -top-10 right-0 text-white hover:text-[#F59331] flex items-center gap-1 text-xs font-bold uppercase cursor-pointer"
             >
-              <X className="h-4 w-4" />
+              <X className="w-5 h-5" /> Fechar
             </button>
             <img
-              src={zoomPhoto.src}
-              alt={zoomPhoto.alt || 'Foto ampliada'}
-              className="max-h-[85vh] rounded-xl object-contain"
+              src={lightboxPhoto.src}
+              alt={lightboxPhoto.alt}
+              className="w-full max-h-[80vh] object-contain rounded-xl"
             />
           </div>
         </div>
       )}
+
+      {/* TOAST */}
+      {toastMsg && (
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#162847] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-white/15">
+          {toastMsg}
+        </div>
+      )}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <SafeBoundary>
+      <AppContent />
+    </SafeBoundary>
   );
 }
