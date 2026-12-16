@@ -35,6 +35,7 @@ import { UI_TRANSLATIONS } from './data/translations';
 import BrandLogo from './components/BrandLogo';
 import SmartImage from './components/SmartImage';
 import TicketsSection from './components/TicketsSection';
+import React from 'react';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
