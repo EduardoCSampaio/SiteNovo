@@ -2,12 +2,121 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="/fotos/logo-2r.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>2R Turismo · Agência de Turismo | Foz do Iguaçu e Tríplice Fronteira</title>
+
+    <!-- Favicon e ícone mobile -->
+    <link rel="icon" type="image/jpeg" href="/fotos/logo-2r.jpg" />
+    <link rel="apple-touch-icon" href="/fotos/logo-2r.jpg" />
+    <meta name="theme-color" content="#162847" />
+
+    <!-- SEO principal -->
+    <title>2R Turismo | Passeios e Transfer Privativo em Foz do Iguaçu</title>
+    <meta
+      name="description"
+      content="Agência de turismo receptivo e transfer privativo em Foz do Iguaçu e na Tríplice Fronteira. Passeios para Cataratas (Brasil e Argentina), Parque das Aves, Itaipu, compras no Paraguai e Puerto Iguazú com valor fechado por veículo."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.2rturismo.com.br/" />
+
+    <!-- Open Graph (WhatsApp, Instagram, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="2R Turismo Foz" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="es_AR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="https://www.2rturismo.com.br/" />
+    <meta
+      property="og:title"
+      content="2R Turismo | Passeios e Transfer Privativo em Foz do Iguaçu"
+    />
+    <meta
+      property="og:description"
+      content="Passeios privativos pela Tríplice Fronteira com valor fechado por veículo (Spin até 6 ou Van até 10 passageiros). Fale direto com a 2R Turismo."
+    />
+    <meta
+      property="og:image"
+      content="https://www.2rturismo.com.br/fotos/logo-2r.jpg"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="2R Turismo | Passeios e Transfer Privativo em Foz do Iguaçu"
+    />
+    <meta
+      name="twitter:description"
+      content="Passeios privativos em Foz do Iguaçu e Tríplice Fronteira com valor fechado por veículo."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.2rturismo.com.br/fotos/logo-2r.jpg"
+    />
+
+    <!-- Dados estruturados iniciais (reaproveitados pelo App.jsx) -->
+    <script id="2r-turismo-jsonld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TravelAgency",
+            "@id": "https://www.2rturismo.com.br/#agency",
+            "name": "2R Turismo Foz",
+            "url": "https://www.2rturismo.com.br/",
+            "image": "https://www.2rturismo.com.br/fotos/logo-2r.jpg",
+            "description": "Agência de turismo receptivo e transfer privativo em Foz do Iguaçu e na Tríplice Fronteira. Passeios para Cataratas (Brasil e Argentina), Parque das Aves, Itaipu, compras no Paraguai e Puerto Iguazú com valor fechado por veículo.",
+            "currenciesAccepted": "BRL",
+            "paymentAccepted": "Pix, Cartão de Crédito",
+            "availableLanguage": ["pt-BR", "es", "en"],
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Foz do Iguaçu",
+                "address": { "@type": "PostalAddress", "addressCountry": "BR" }
+              },
+              {
+                "@type": "City",
+                "name": "Puerto Iguazú",
+                "address": { "@type": "PostalAddress", "addressCountry": "AR" }
+              },
+              {
+                "@type": "City",
+                "name": "Ciudad del Este",
+                "address": { "@type": "PostalAddress", "addressCountry": "PY" }
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.2rturismo.com.br/#website",
+            "url": "https://www.2rturismo.com.br/",
+            "name": "2R Turismo Foz",
+            "inLanguage": "pt-BR",
+            "publisher": { "@id": "https://www.2rturismo.com.br/#agency" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>2R Turismo — Passeios e Transfer Privativo em Foz do Iguaçu</h1>
+        <p>
+          Agência de turismo receptivo especializada em passeios privativos pela
+          Tríplice Fronteira: Cataratas dos dois lados (Brasil e Argentina),
+          Parque das Aves, Itaipu, compras no Paraguai e noites em Puerto
+          Iguazú, com valor fechado por veículo (Spin até 6 ou Van até 10
+          passageiros).
+        </p>
+        <p>
+          Empresa regularizada (Cadastur e COOP-IGU). Pagamento via Pix ou
+          cartão de crédito em até 10x. Ative o JavaScript para ver o catálogo
+          completo e montar seu roteiro.
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

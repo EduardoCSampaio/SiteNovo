@@ -45,6 +45,75 @@ import BrandLogo from './components/BrandLogo';
 import SmartImage from './components/SmartImage';
 import TicketsSection from './components/TicketsSection';
 
+const SITE_URL = 'https://www.2rturismo.com.br';
+
+const SEO_I18N = {
+  PT: {
+    htmlLang: 'pt-BR',
+    ogLocale: 'pt_BR',
+    title: '2R Turismo Foz | Passeios e Transfer Privativo em Foz do Iguaçu',
+    description:
+      'Agência de turismo receptivo e transfer privativo em Foz do Iguaçu e na Tríplice Fronteira. Passeios para Cataratas (Brasil e Argentina), Parque das Aves, Itaipu, compras no Paraguai e Puerto Iguazú com valor fechado por veículo.',
+    catalogName: 'Passeios Privativos em Foz do Iguaçu e Tríplice Fronteira',
+    navAria: 'Navegação principal',
+    prevPhotoAria: 'Foto anterior do veículo',
+    nextPhotoAria: 'Próxima foto do veículo',
+    closeAria: 'Fechar',
+    decreaseQtyAria: 'Diminuir quantidade',
+    increaseQtyAria: 'Aumentar quantidade'
+  },
+  ES: {
+    htmlLang: 'es',
+    ogLocale: 'es_AR',
+    title: '2R Turismo Foz | Paseos y Transfers Privados en Foz do Iguaçu',
+    description:
+      'Agencia de turismo receptivo y transfer privado en Foz do Iguaçu y la Triple Frontera. Cataratas (Brasil y Argentina), Parque das Aves, Itaipú, compras en Paraguay y Puerto Iguazú con tarifa cerrada por vehículo.',
+    catalogName: 'Paseos Privados en Foz do Iguaçu y Triple Frontera',
+    navAria: 'Navegación principal',
+    prevPhotoAria: 'Foto anterior del vehículo',
+    nextPhotoAria: 'Siguiente foto del vehículo',
+    closeAria: 'Cerrar',
+    decreaseQtyAria: 'Disminuir cantidad',
+    increaseQtyAria: 'Aumentar cantidad'
+  },
+  EN: {
+    htmlLang: 'en',
+    ogLocale: 'en_US',
+    title: '2R Turismo Foz | Private Tours & Transfers in Iguazu Falls',
+    description:
+      'Private receptive tourism and transfers in Foz do Iguaçu and the Triple Frontier. Iguazu Falls (Brazil & Argentina), Bird Park, Itaipu Dam, Paraguay shopping, and Puerto Iguazú with flat per-vehicle pricing.',
+    catalogName: 'Private Tours in Foz do Iguaçu and Triple Frontier',
+    navAria: 'Main navigation',
+    prevPhotoAria: 'Previous vehicle photo',
+    nextPhotoAria: 'Next vehicle photo',
+    closeAria: 'Close',
+    decreaseQtyAria: 'Decrease quantity',
+    increaseQtyAria: 'Increase quantity'
+  }
+};
+
+function upsertMetaTag(selector, attrs) {
+  let el = document.head.querySelector(selector);
+  if (!el) {
+    el = document.createElement('meta');
+    document.head.appendChild(el);
+  }
+  Object.entries(attrs).forEach(([key, value]) => {
+    el.setAttribute(key, value);
+  });
+}
+
+function upsertLinkTag(selector, attrs) {
+  let el = document.head.querySelector(selector);
+  if (!el) {
+    el = document.createElement('link');
+    document.head.appendChild(el);
+  }
+  Object.entries(attrs).forEach(([key, value]) => {
+    el.setAttribute(key, value);
+  });
+}
+
 const EXTRA_SECTIONS_I18N = {
   PT: {
     navSobre: 'Sobre',
@@ -385,6 +454,7 @@ function AppContent() {
 
   const t = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.PT;
   const extraT = EXTRA_SECTIONS_I18N[lang] || EXTRA_SECTIONS_I18N.PT;
+  const seo = SEO_I18N[lang] || SEO_I18N.PT;
 
   const [cardVehicles, setCardVehicles] = useState({});
   const [selectedVehicleId, setSelectedVehicleId] = useState('spin');
@@ -416,8 +486,177 @@ function AppContent() {
   }, [darkMode]);
 
   useEffect(() => {
-    document.title = t.pageTitle;
-  }, [t.pageTitle]);
+    const resolvedTitle = t.pageTitle || seo.title;
+    const brandName = BRAND_CONFIG.name || '2R Turismo Foz';
+    const canonicalUrl = `${SITE_URL}/`;
+
+    document.documentElement.lang = seo.htmlLang;
+    document.title = resolvedTitle;
+
+    upsertMetaTag('meta[name="description"]', {
+      name: 'description',
+      content: seo.description
+    });
+    upsertMetaTag('meta[name="robots"]', {
+      name: 'robots',
+      content: 'index, follow'
+    });
+    upsertLinkTag('link[rel="canonical"]', {
+      rel: 'canonical',
+      href: canonicalUrl
+    });
+
+    upsertMetaTag('meta[property="og:type"]', {
+      property: 'og:type',
+      content: 'website'
+    });
+    upsertMetaTag('meta[property="og:site_name"]', {
+      property: 'og:site_name',
+      content: brandName
+    });
+    upsertMetaTag('meta[property="og:url"]', {
+      property: 'og:url',
+      content: canonicalUrl
+    });
+    upsertMetaTag('meta[property="og:locale"]', {
+      property: 'og:locale',
+      content: seo.ogLocale
+    });
+    upsertMetaTag('meta[property="og:title"]', {
+      property: 'og:title',
+      content: resolvedTitle
+    });
+    upsertMetaTag('meta[property="og:description"]', {
+      property: 'og:description',
+      content: seo.description
+    });
+
+    upsertMetaTag('meta[name="twitter:card"]', {
+      name: 'twitter:card',
+      content: 'summary_large_image'
+    });
+    upsertMetaTag('meta[name="twitter:title"]', {
+      name: 'twitter:title',
+      content: resolvedTitle
+    });
+    upsertMetaTag('meta[name="twitter:description"]', {
+      name: 'twitter:description',
+      content: seo.description
+    });
+
+    const tourOffers = Array.isArray(CATALOG_ITEMS)
+      ? CATALOG_ITEMS.filter(
+          (item) =>
+            item &&
+            Array.isArray(item.categories) &&
+            item.categories.includes('passeios') &&
+            !item.consultPrice &&
+            !item.perPerson &&
+            Number(item.priceCar) > 0
+        ).map((item) => {
+          const loc = (item.i18n && (item.i18n[lang] || item.i18n.PT)) || {};
+          return {
+            '@type': 'Offer',
+            priceCurrency: 'BRL',
+            price: Number(item.priceCar).toFixed(2),
+            availability: 'https://schema.org/InStock',
+            url: `${SITE_URL}/#catalogo`,
+            itemOffered: {
+              '@type': 'TouristTrip',
+              name: loc.title || item.id,
+              description: loc.shortDesc || ''
+            }
+          };
+        })
+      : [];
+
+    const agencyNode = {
+      '@type': 'TravelAgency',
+      '@id': `${SITE_URL}/#agency`,
+      name: brandName,
+      url: canonicalUrl,
+      description: seo.description,
+      currenciesAccepted: 'BRL',
+      paymentAccepted: 'Pix, Cartão de Crédito',
+      availableLanguage: ['pt-BR', 'es', 'en'],
+      areaServed: [
+        {
+          '@type': 'City',
+          name: 'Foz do Iguaçu',
+          address: { '@type': 'PostalAddress', addressCountry: 'BR' }
+        },
+        {
+          '@type': 'City',
+          name: 'Puerto Iguazú',
+          address: { '@type': 'PostalAddress', addressCountry: 'AR' }
+        },
+        {
+          '@type': 'City',
+          name: 'Ciudad del Este',
+          address: { '@type': 'PostalAddress', addressCountry: 'PY' }
+        }
+      ]
+    };
+
+    const sameAs = [BRAND_CONFIG.instagramUrl].filter(Boolean);
+    if (sameAs.length > 0) {
+      agencyNode.sameAs = sameAs;
+    }
+
+    const cleanPhone = String(BRAND_CONFIG.whatsappNumber || '').replace(
+      /\D/g,
+      ''
+    );
+    if (cleanPhone) {
+      agencyNode.telephone = `+${cleanPhone}`;
+    }
+
+    if (tourOffers.length > 0) {
+      agencyNode.hasOfferCatalog = {
+        '@type': 'OfferCatalog',
+        name: seo.catalogName,
+        itemListElement: tourOffers
+      };
+    }
+
+    const jsonLdData = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        agencyNode,
+        {
+          '@type': 'WebSite',
+          '@id': `${SITE_URL}/#website`,
+          url: canonicalUrl,
+          name: brandName,
+          inLanguage: seo.htmlLang,
+          publisher: { '@id': `${SITE_URL}/#agency` }
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${SITE_URL}/#faq`,
+          inLanguage: seo.htmlLang,
+          mainEntity: (extraT.faqs || []).map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.a
+            }
+          }))
+        }
+      ]
+    };
+
+    const scriptId = '2r-turismo-jsonld';
+    let scriptEl = document.getElementById(scriptId);
+    if (!scriptEl) {
+      scriptEl = document.createElement('script');
+      scriptEl.id = scriptId;
+      scriptEl.type = 'application/ld+json';
+      document.head.appendChild(scriptEl);
+    }
+    scriptEl.textContent = JSON.stringify(jsonLdData);
+  }, [lang, t.pageTitle, extraT.faqs, seo]);
 
   useEffect(() => {
     if (!travelersEdited) {
@@ -791,7 +1030,6 @@ function AppContent() {
         }
 
         .font-display { font-family: 'Oswald', sans-serif; }
-        .font-display { font-family: 'Oswald', sans-serif; }
         .font-script { font-family: 'Caveat', cursive; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
 
@@ -835,8 +1073,6 @@ function AppContent() {
           transform: none !important;
           text-align: center !important;
         }
-        .font-script { font-family: 'Caveat', cursive; }
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
 
         @keyframes floatParticle {
           0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.35; }
@@ -1044,6 +1280,7 @@ function AppContent() {
 
         <div className="max-w-fit mx-auto mt-2 px-2">
           <nav
+            aria-label={seo.navAria}
             className={`flex items-center gap-1 border shadow-md rounded-full p-1 overflow-x-auto max-w-[95vw] transition-colors ${
               darkMode
                 ? 'bg-[#161614] border-[#2B2A26]'
@@ -1152,1248 +1389,1265 @@ function AppContent() {
         </div>
       </header>
 
-      {/* HERO */}
-      <section
-        id="topo"
-        className="w-full relative pt-32 sm:pt-36 pb-16 min-h-[85vh] sm:min-h-[88vh] flex flex-col items-center justify-center overflow-hidden bg-[#0C0C0B]"
-      >
-        <SmartImage
-          src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=2000&q=85"
-          fallbacks={[
-            'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2000&q=85',
-            'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=85'
-          ]}
-          alt={t.hero.alt}
-          className="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
-        />
-        <div
-          className={`absolute inset-0 bg-gradient-to-b ${
-            darkMode
-              ? 'from-[#090908]/75 via-[#0C0C0B]/55 to-[#121210]'
-              : 'from-[#0E1E2F]/65 via-[#0E1E2F]/45 to-[#0E1E2F]/80'
-          }`}
-        />
-
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          {[
-            { top: '24%', left: '16%', dur: '5s', delay: '0s' },
-            { top: '38%', left: '34%', dur: '7s', delay: '1.2s' },
-            { top: '52%', left: '22%', dur: '6s', delay: '2.1s' },
-            { top: '30%', left: '68%', dur: '8s', delay: '0.5s' },
-            { top: '62%', left: '76%', dur: '5.5s', delay: '1.8s' },
-            { top: '46%', left: '84%', dur: '6.5s', delay: '2.6s' },
-            { top: '70%', left: '45%', dur: '7.5s', delay: '0.9s' }
-          ].map((p, idx) => (
-            <span
-              key={idx}
-              style={{
-                top: p.top,
-                left: p.left,
-                '--dur': p.dur,
-                '--delay': p.delay
-              }}
-              className="particle absolute w-1.5 h-1.5 rounded-full bg-white/80 shadow-[0_0_8px_rgba(255,255,255,0.9)]"
-            />
-          ))}
-        </div>
-
-        <div className="hero-content relative z-10 w-full max-w-4xl mx-auto px-4 text-center text-white flex flex-col items-center">
-          <div className="mb-5 drop-shadow-[0_10px_25px_rgba(0,0,0,0.65)]">
-            <BrandLogo
-              sizeClass="w-24 h-24 sm:w-28 sm:h-28"
-              imgError={logoError}
-              onImgError={() => setLogoError(true)}
-            />
-          </div>
-
-          <p className="text-xs sm:text-sm font-extrabold tracking-[0.28em] uppercase text-[#E5B54F] mb-1.5 drop-shadow">
-            {t.hero.eyebrow}
-          </p>
-
-          <h1
-            style={{ color: '#FFFFFF' }}
-            className="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight uppercase leading-[0.95] drop-shadow-lg !text-white"
-          >
-            {t.hero.title}
-          </h1>
-
-          <p className="text-xl sm:text-3xl font-medium text-white/95 mt-2 drop-shadow">
-            {t.hero.subtitle}
-          </p>
-
-          <p className="text-sm sm:text-base text-white/90 max-w-xl mx-auto mt-4 font-medium drop-shadow">
-            {t.hero.lead}
-          </p>
-
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-[#D4A23E]/35 text-xs font-semibold text-[#F5F4F0]">
-              <BadgeCheck className="w-4 h-4 text-[#E5B54F]" />
-              <span>Cadastur & COOP-IGU</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-[#D4A23E]/35 text-xs font-semibold text-[#F5F4F0]">
-              <CreditCard className="w-4 h-4 text-[#E5B54F]" />
-              <span>{t.hero.installmentsBadge}</span>
-            </div>
-          </div>
-
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <button
-              onClick={() => scrollToSection('catalogo', 'passeios')}
-              className={`px-6 py-3 rounded-full text-xs sm:text-sm font-extrabold tracking-wider uppercase shadow-lg hover:shadow-xl transition cursor-pointer ${
-                darkMode
-                  ? 'bg-[#D4A23E] hover:bg-[#E5B54F] text-[#121210]'
-                  : 'bg-[#F59331] hover:bg-[#E07E1E] text-white'
-              }`}
-            >
-              {t.hero.ctaTours}
-            </button>
-            <button
-              onClick={() => scrollToSection('frota')}
-              className="px-6 py-3 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/35 text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase transition cursor-pointer"
-            >
-              {t.hero.ctaFleet}
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* CATÁLOGO / INGRESSOS */}
-      <section
-        id="catalogo"
-        className="w-full py-16 sm:py-20 bg-topo-pattern relative"
-      >
-        {activeCategory === 'ingressos' ? (
-          <TicketsSection
-            t={t}
-            lang={lang}
-            brandName={BRAND_CONFIG.name}
-            onShare={handleShare}
-            onAddTicketToCart={addTicketToCart}
-            onOpenWhatsApp={openWhatsApp}
+      <main>
+        {/* HERO */}
+        <section
+          id="topo"
+          className="w-full relative pt-32 sm:pt-36 pb-16 min-h-[85vh] sm:min-h-[88vh] flex flex-col items-center justify-center overflow-hidden bg-[#0C0C0B]"
+        >
+          <SmartImage
+            src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=2000&q=85"
+            fallbacks={[
+              'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2000&q=85',
+              'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=85'
+            ]}
+            alt={t.hero.alt}
+            className="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
           />
-        ) : (
+          <div
+            className={`absolute inset-0 bg-gradient-to-b ${
+              darkMode
+                ? 'from-[#090908]/75 via-[#0C0C0B]/55 to-[#121210]'
+                : 'from-[#0E1E2F]/65 via-[#0E1E2F]/45 to-[#0E1E2F]/80'
+            }`}
+          />
+
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            {[
+              { top: '24%', left: '16%', dur: '5s', delay: '0s' },
+              { top: '38%', left: '34%', dur: '7s', delay: '1.2s' },
+              { top: '52%', left: '22%', dur: '6s', delay: '2.1s' },
+              { top: '30%', left: '68%', dur: '8s', delay: '0.5s' },
+              { top: '62%', left: '76%', dur: '5.5s', delay: '1.8s' },
+              { top: '46%', left: '84%', dur: '6.5s', delay: '2.6s' },
+              { top: '70%', left: '45%', dur: '7.5s', delay: '0.9s' }
+            ].map((p, idx) => (
+              <span
+                key={idx}
+                style={{
+                  top: p.top,
+                  left: p.left,
+                  '--dur': p.dur,
+                  '--delay': p.delay
+                }}
+                className="particle absolute w-1.5 h-1.5 rounded-full bg-white/80 shadow-[0_0_8px_rgba(255,255,255,0.9)]"
+              />
+            ))}
+          </div>
+
+          <div className="hero-content relative z-10 w-full max-w-4xl mx-auto px-4 text-center text-white flex flex-col items-center">
+            <div className="mb-5 drop-shadow-[0_10px_25px_rgba(0,0,0,0.65)]">
+              <BrandLogo
+                sizeClass="w-24 h-24 sm:w-28 sm:h-28"
+                imgError={logoError}
+                onImgError={() => setLogoError(true)}
+              />
+            </div>
+
+            <p className="text-xs sm:text-sm font-extrabold tracking-[0.28em] uppercase text-[#E5B54F] mb-1.5 drop-shadow">
+              {t.hero.eyebrow}
+            </p>
+
+            <h1
+              style={{ color: '#FFFFFF' }}
+              className="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight uppercase leading-[0.95] drop-shadow-lg !text-white"
+            >
+              {t.hero.title}
+            </h1>
+
+            <p className="text-xl sm:text-3xl font-medium text-white/95 mt-2 drop-shadow">
+              {t.hero.subtitle}
+            </p>
+
+            <p className="text-sm sm:text-base text-white/90 max-w-xl mx-auto mt-4 font-medium drop-shadow">
+              {t.hero.lead}
+            </p>
+
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-[#D4A23E]/35 text-xs font-semibold text-[#F5F4F0]">
+                <BadgeCheck className="w-4 h-4 text-[#E5B54F]" />
+                <span>Cadastur & COOP-IGU</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-[#D4A23E]/35 text-xs font-semibold text-[#F5F4F0]">
+                <CreditCard className="w-4 h-4 text-[#E5B54F]" />
+                <span>{t.hero.installmentsBadge}</span>
+              </div>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <button
+                onClick={() => scrollToSection('catalogo', 'passeios')}
+                className={`px-6 py-3 rounded-full text-xs sm:text-sm font-extrabold tracking-wider uppercase shadow-lg hover:shadow-xl transition cursor-pointer ${
+                  darkMode
+                    ? 'bg-[#D4A23E] hover:bg-[#E5B54F] text-[#121210]'
+                    : 'bg-[#F59331] hover:bg-[#E07E1E] text-white'
+                }`}
+              >
+                {t.hero.ctaTours}
+              </button>
+              <button
+                onClick={() => scrollToSection('frota')}
+                className="px-6 py-3 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/35 text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase transition cursor-pointer"
+              >
+                {t.hero.ctaFleet}
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* CATÁLOGO / INGRESSOS */}
+        <section
+          id="catalogo"
+          className="w-full py-16 sm:py-20 bg-topo-pattern relative"
+        >
+          {activeCategory === 'ingressos' ? (
+            <TicketsSection
+              t={t}
+              lang={lang}
+              brandName={BRAND_CONFIG.name}
+              onShare={handleShare}
+              onAddTicketToCart={addTicketToCart}
+              onOpenWhatsApp={openWhatsApp}
+            />
+          ) : (
+            <div className="max-w-6xl mx-auto px-4 sm:px-6">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                  <p
+                    className={`text-xs font-extrabold tracking-[0.22em] uppercase mb-1.5 ${
+                      darkMode ? 'text-[#D4A23E]' : 'text-[#B8864B]'
+                    }`}
+                  >
+                    {t.catalog.eyebrow}
+                  </p>
+                  <h2
+                    className={`font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight ${
+                      darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
+                    }`}
+                  >
+                    {t.catalog.titles[activeCategory]}
+                  </h2>
+                  <p
+                    className={`text-sm sm:text-base max-w-2xl mt-2 leading-relaxed ${
+                      darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
+                    }`}
+                  >
+                    {t.catalog.descBeforeCar}
+                    <strong className={darkMode ? 'text-[#F5F4F0]' : ''}>
+                      {t.catalog.descCarBold}
+                    </strong>
+                    {t.catalog.descBetween}
+                    <strong className={darkMode ? 'text-[#F5F4F0]' : ''}>
+                      {t.catalog.descVanBold}
+                    </strong>
+                    {t.catalog.descAfterVan}
+                    <strong className={darkMode ? 'text-[#E5B54F]' : ''}>
+                      {t.catalog.descInstallmentsBold}
+                    </strong>
+                    .
+                  </p>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                  <div
+                    className={`inline-flex p-1 rounded-full border shadow-xs ${
+                      darkMode
+                        ? 'bg-[#1A1A18] border-[#2B2A26]'
+                        : 'bg-white border-stone-200'
+                    }`}
+                  >
+                    {['TODOS', 'BRASIL', 'ARGENTINA', 'PARAGUAI'].map((pais) => (
+                      <button
+                        key={pais}
+                        onClick={() => setCountryFilter(pais)}
+                        className={`px-3 py-1.5 rounded-full text-[11px] font-extrabold tracking-wider transition cursor-pointer ${
+                          countryFilter === pais
+                            ? darkMode
+                              ? 'bg-[#D4A23E] text-[#121210]'
+                              : 'bg-[#162847] text-white'
+                            : darkMode
+                            ? 'text-[#B8B5AD] hover:text-[#F5F4F0]'
+                            : 'text-stone-600 hover:text-[#162847]'
+                        }`}
+                      >
+                        {t.catalog.countries[pais]}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="relative">
+                    <Search
+                      className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 ${
+                        darkMode ? 'text-[#8C8980]' : 'text-stone-400'
+                      }`}
+                    />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder={t.catalog.searchPlaceholder}
+                      className={`w-full sm:w-48 pl-9 pr-4 py-2 rounded-full border text-xs font-medium focus:outline-none ${
+                        darkMode
+                          ? 'bg-[#1A1A18] border-[#2B2A26] text-[#F5F4F0] placeholder:text-[#737068] focus:border-[#D4A23E]'
+                          : 'bg-white border-stone-200 text-[#162847] placeholder:text-stone-400 focus:border-[#F59331]'
+                      }`}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {filteredItems.length === 0 ? (
+                <div
+                  className={`rounded-2xl p-10 text-center border ${
+                    darkMode
+                      ? 'bg-[#1A1A18] border-[#2B2A26]'
+                      : 'bg-white border-stone-200'
+                  }`}
+                >
+                  <p
+                    className={`font-medium ${
+                      darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
+                    }`}
+                  >
+                    {t.catalog.emptyText}
+                  </p>
+                  <button
+                    onClick={() => {
+                      setCountryFilter('TODOS');
+                      setSearchQuery('');
+                    }}
+                    className={`mt-3 px-4 py-2 rounded-full text-xs font-extrabold cursor-pointer ${
+                      darkMode
+                        ? 'bg-[#D4A23E] text-[#121210]'
+                        : 'bg-[#F59331] text-white'
+                    }`}
+                  >
+                    {t.catalog.clearFilters}
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {filteredItems.map((item) => {
+                    const selectedType = cardVehicles[item.id] || 'car';
+                    const hasVanPrice =
+                      !item.perPerson &&
+                      !item.consultPrice &&
+                      item.priceVan !== null;
+                    const activePrice =
+                      selectedType === 'van' && hasVanPrice
+                        ? item.priceVan
+                        : item.priceCar;
+
+                    return (
+                      <article
+                        key={item.id}
+                        className={`rounded-2xl overflow-hidden border shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group ${
+                          darkMode
+                            ? 'bg-[#1A1A18] border-[#2B2A26] hover:border-[#D4A23E]/40'
+                            : 'bg-white border-stone-200/80'
+                        }`}
+                      >
+                        <div
+                          className={`relative h-56 overflow-hidden ${
+                            darkMode ? 'bg-[#121210]' : 'bg-stone-200'
+                          }`}
+                        >
+                          <SmartImage
+                            src={item.image}
+                            fallbacks={item.fallbackImages}
+                            alt={item.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+
+                          <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-1.5">
+                            <div className="flex items-center gap-1.5">
+                              <span
+                                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider shadow-xs ${
+                                  darkMode
+                                    ? 'bg-[#121210]/90 text-[#F5F4F0] border border-[#2E2D29]'
+                                    : 'bg-white/95 text-[#162847]'
+                                }`}
+                              >
+                                <span>{item.countryFlag}</span>
+                                {item.countryLabel}
+                              </span>
+                              <span
+                                className={`px-2.5 py-1 rounded-full backdrop-blur-xs text-[10px] font-extrabold tracking-wider ${
+                                  darkMode
+                                    ? 'bg-[#1A1A18]/90 text-[#E5B54F] border border-[#D4A23E]/30'
+                                    : 'bg-[#162847]/85 text-white'
+                                }`}
+                              >
+                                {item.tag}
+                              </span>
+                            </div>
+
+                            <button
+                              onClick={() => {
+                                setSelectedTourId(item.id);
+                                setModalVehicleType(selectedType);
+                              }}
+                              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider shadow-xs transition cursor-pointer ${
+                                darkMode
+                                  ? 'bg-[#121210]/90 hover:bg-[#D4A23E] text-[#F5F4F0] hover:text-[#121210] border border-[#2E2D29]'
+                                  : 'bg-white/95 hover:bg-[#F59331] text-[#162847] hover:text-white'
+                              }`}
+                            >
+                              <Search className="w-3 h-3" />
+                              {t.catalog.detailsBtn}
+                            </button>
+                          </div>
+
+                          <h3 className="absolute bottom-3 left-4 right-4 font-display text-lg sm:text-xl font-bold text-white uppercase tracking-tight leading-snug drop-shadow">
+                            {item.title}
+                          </h3>
+                        </div>
+
+                        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                          <div>
+                            <p
+                              className={`text-xs line-clamp-2 mb-3 leading-relaxed ${
+                                darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
+                              }`}
+                            >
+                              {item.shortDesc}
+                            </p>
+
+                            {item.id === 'cataratas-argentinas' && (
+                              <div
+                                className={`mb-3 rounded-xl border px-3 py-2 text-[11px] flex items-start gap-1.5 leading-snug ${
+                                  darkMode
+                                    ? 'bg-[#221D12] border-[#D4A23E]/30 text-[#E5C98B]'
+                                    : 'bg-amber-50 border-amber-200/90 text-amber-900'
+                                }`}
+                              >
+                                <AlertTriangle
+                                  className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
+                                    darkMode ? 'text-[#E5B54F]' : 'text-[#F59331]'
+                                  }`}
+                                />
+                                <span>{extraT.gargantaNotice}</span>
+                              </div>
+                            )}
+
+                            {hasVanPrice && (
+                              <div
+                                className={`grid grid-cols-2 gap-1.5 p-1 rounded-xl border mb-3 ${
+                                  darkMode
+                                    ? 'bg-[#121210] border-[#2B2A26]'
+                                    : 'bg-[#FAF7F2] border-stone-200/80'
+                                }`}
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setCardVehicles((prev) => ({
+                                      ...prev,
+                                      [item.id]: 'car'
+                                    }))
+                                  }
+                                  className={`py-1.5 px-2 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${
+                                    selectedType === 'car'
+                                      ? darkMode
+                                        ? 'bg-[#D4A23E] text-[#121210] shadow-2xs'
+                                        : 'bg-[#162847] text-white shadow-2xs'
+                                      : darkMode
+                                      ? 'text-[#8C8980] hover:text-[#F5F4F0]'
+                                      : 'text-stone-600 hover:text-[#162847]'
+                                  }`}
+                                >
+                                  {t.catalog.carPill}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setCardVehicles((prev) => ({
+                                      ...prev,
+                                      [item.id]: 'van'
+                                    }))
+                                  }
+                                  className={`py-1.5 px-2 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${
+                                    selectedType === 'van'
+                                      ? darkMode
+                                        ? 'bg-[#D4A23E] text-[#121210] shadow-2xs'
+                                        : 'bg-[#162847] text-white shadow-2xs'
+                                      : darkMode
+                                      ? 'text-[#8C8980] hover:text-[#F5F4F0]'
+                                      : 'text-stone-600 hover:text-[#162847]'
+                                  }`}
+                                >
+                                  {t.catalog.vanPill}
+                                </button>
+                              </div>
+                            )}
+
+                            <div
+                              className={`flex items-end justify-between border-t border-b py-3 mb-3.5 ${
+                                darkMode
+                                  ? 'border-[#2B2A26]'
+                                  : 'border-stone-100'
+                              }`}
+                            >
+                              <div>
+                                {item.consultPrice ? (
+                                  <>
+                                    <span
+                                      className={`block text-[10px] font-bold tracking-wider uppercase ${
+                                        darkMode
+                                          ? 'text-[#8C8980]'
+                                          : 'text-stone-400'
+                                      }`}
+                                    >
+                                      {t.catalog.vehicleRateLabel}
+                                    </span>
+                                    <span
+                                      className={`text-xl font-extrabold ${
+                                        darkMode
+                                          ? 'text-[#E5B54F]'
+                                          : 'text-[#162847]'
+                                      }`}
+                                    >
+                                      {t.catalog.consultPrice}
+                                    </span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <span
+                                      className={`block text-[10px] font-bold tracking-wider uppercase ${
+                                        darkMode
+                                          ? 'text-[#8C8980]'
+                                          : 'text-stone-400'
+                                      }`}
+                                    >
+                                      {item.perPerson
+                                        ? t.catalog.ticketPerPersonLabel
+                                        : selectedType === 'van' && hasVanPrice
+                                        ? t.catalog.vanUpTo10Label
+                                        : t.catalog.carUpTo6Label}
+                                    </span>
+                                    <span
+                                      className={`text-xl sm:text-2xl font-extrabold ${
+                                        darkMode
+                                          ? 'text-[#E5B54F]'
+                                          : 'text-[#162847]'
+                                      }`}
+                                    >
+                                      {formatBRL(activePrice)}
+                                    </span>
+                                  </>
+                                )}
+                              </div>
+
+                              <div
+                                className={`text-right text-[11px] leading-tight ${
+                                  darkMode ? 'text-[#8C8980]' : 'text-stone-500'
+                                }`}
+                              >
+                                {item.consultPrice ? (
+                                  <>
+                                    <span
+                                      className={`block font-semibold ${
+                                        darkMode
+                                          ? 'text-[#D6D3CB]'
+                                          : 'text-stone-700'
+                                      }`}
+                                    >
+                                      {t.catalog.seats6or10}
+                                    </span>
+                                    <span>{t.catalog.noPerPersonCharge}</span>
+                                  </>
+                                ) : item.perPerson ? (
+                                  <>
+                                    <span
+                                      className={`block font-semibold ${
+                                        darkMode
+                                          ? 'text-[#D6D3CB]'
+                                          : 'text-stone-700'
+                                      }`}
+                                    >
+                                      {t.catalog.ticketIncluded}
+                                    </span>
+                                    <span>{t.catalog.parkHoursShort}</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <span
+                                      className={`block font-semibold ${
+                                        darkMode
+                                          ? 'text-[#D6D3CB]'
+                                          : 'text-stone-700'
+                                      }`}
+                                    >
+                                      {t.catalog.vehicleFlatNote}
+                                    </span>
+                                    <span>{t.catalog.upTo10xShort}</span>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <button
+                                onClick={() =>
+                                  handleShare(
+                                    `${item.title} - ${BRAND_CONFIG.name}`,
+                                    item.consultPrice
+                                      ? `${item.title} · ${BRAND_CONFIG.name}`
+                                      : `${item.title} (${formatBRL(
+                                          activePrice
+                                        )}) · ${BRAND_CONFIG.name}`
+                                  )
+                                }
+                                title={t.catalog.shareTourTitle}
+                                aria-label={t.catalog.shareTourTitle}
+                                className={`w-10 h-10 rounded-full border flex items-center justify-center transition shrink-0 cursor-pointer ${
+                                  darkMode
+                                    ? 'border-[#2E2D29] hover:border-[#D4A23E] text-[#D6D3CB] hover:text-[#E5B54F]'
+                                    : 'border-stone-200 hover:border-[#162847] text-[#162847]'
+                                }`}
+                              >
+                                <Share2 className="w-4 h-4" />
+                              </button>
+
+                              <button
+                                onClick={() => {
+                                  const vehicleText = item.consultPrice
+                                    ? ''
+                                    : item.perPerson
+                                    ? ` (${t.cart.vehicleLabels.perPerson})`
+                                    : selectedType === 'van' && hasVanPrice
+                                    ? ` (${
+                                        t.cart.vehicleLabels.vanWithPrice
+                                      } - ${formatBRL(activePrice)})`
+                                    : ` (${
+                                        t.cart.vehicleLabels.car
+                                      } - ${formatBRL(activePrice)})`;
+                                  openWhatsApp(
+                                    t.whatsapp.cardBook(item.title, vehicleText)
+                                  );
+                                }}
+                                className={`flex-1 h-10 px-4 rounded-full text-[11px] font-extrabold tracking-wider uppercase inline-flex items-center justify-center gap-1.5 shadow-xs transition cursor-pointer ${
+                                  darkMode
+                                    ? 'bg-[#D4A23E] hover:bg-[#E5B54F] text-[#121210]'
+                                    : 'bg-[#F59331] hover:bg-[#E07E1E] text-white'
+                                }`}
+                              >
+                                <MessageCircle className="w-3.5 h-3.5" />
+                                {item.consultPrice
+                                  ? t.catalog.consultValuesBtn
+                                  : t.catalog.bookWhatsappBtn}
+                              </button>
+                            </div>
+
+                            <button
+                              onClick={() => addToCart(item, selectedType)}
+                              className={`w-full h-9 rounded-full border text-[11px] font-extrabold tracking-wider uppercase inline-flex items-center justify-center gap-1 transition cursor-pointer ${
+                                darkMode
+                                  ? 'border-[#2E2D29] hover:border-[#D4A23E] hover:bg-[#22221F] text-[#F5F4F0]'
+                                  : 'border-stone-200 hover:border-[#162847] hover:bg-stone-50 text-[#162847]'
+                              }`}
+                            >
+                              <Plus className="w-3.5 h-3.5" />
+                              {t.catalog.addToCartBtn}
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+
+              <div
+                className={`mt-8 border rounded-xl px-5 py-3.5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs ${
+                  darkMode
+                    ? 'bg-[#1A1A18] border-[#2B2A26] text-[#B8B5AD]'
+                    : 'bg-white/90 border-stone-200/90 text-stone-600'
+                }`}
+              >
+                <span>
+                  <strong className={darkMode ? 'text-[#F5F4F0]' : ''}>
+                    {t.catalog.bannerBold}
+                  </strong>
+                  {t.catalog.bannerText}
+                </span>
+                <span
+                  className={`font-bold shrink-0 ${
+                    darkMode ? 'text-[#E5B54F]' : 'text-[#162847]'
+                  }`}
+                >
+                  {t.catalog.bannerInstallments}
+                </span>
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* FROTA PRIVATIVA */}
+        <section
+          id="frota"
+          className={`w-full py-16 sm:py-20 border-t border-b transition-colors ${
+            darkMode
+              ? 'bg-[#0E0E0D] border-[#262521]'
+              : 'bg-white border-stone-200/80'
+          }`}
+        >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
               <div>
                 <p
                   className={`text-xs font-extrabold tracking-[0.22em] uppercase mb-1.5 ${
                     darkMode ? 'text-[#D4A23E]' : 'text-[#B8864B]'
                   }`}
                 >
-                  {t.catalog.eyebrow}
+                  {t.fleet.eyebrow}
                 </p>
                 <h2
                   className={`font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight ${
                     darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
                   }`}
                 >
-                  {t.catalog.titles[activeCategory]}
+                  {t.fleet.title}
                 </h2>
                 <p
-                  className={`text-sm sm:text-base max-w-2xl mt-2 leading-relaxed ${
+                  className={`text-sm sm:text-base max-w-2xl mt-2 ${
                     darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
                   }`}
                 >
-                  {t.catalog.descBeforeCar}
-                  <strong className={darkMode ? 'text-[#F5F4F0]' : ''}>
-                    {t.catalog.descCarBold}
-                  </strong>
-                  {t.catalog.descBetween}
-                  <strong className={darkMode ? 'text-[#F5F4F0]' : ''}>
-                    {t.catalog.descVanBold}
-                  </strong>
-                  {t.catalog.descAfterVan}
-                  <strong className={darkMode ? 'text-[#E5B54F]' : ''}>
-                    {t.catalog.descInstallmentsBold}
-                  </strong>
-                  .
+                  {t.fleet.desc}
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                <div
-                  className={`inline-flex p-1 rounded-full border shadow-xs ${
-                    darkMode
-                      ? 'bg-[#1A1A18] border-[#2B2A26]'
-                      : 'bg-white border-stone-200'
-                  }`}
-                >
-                  {['TODOS', 'BRASIL', 'ARGENTINA', 'PARAGUAI'].map((pais) => (
+              <div
+                className={`inline-flex p-1.5 rounded-full border self-start ${
+                  darkMode
+                    ? 'bg-[#1A1A18] border-[#2B2A26]'
+                    : 'bg-[#FAF7F2] border-stone-200'
+                }`}
+              >
+                {localizedFleet.map((vehicle) => {
+                  const active = vehicle.id === selectedVehicleId;
+                  return (
                     <button
-                      key={pais}
-                      onClick={() => setCountryFilter(pais)}
-                      className={`px-3 py-1.5 rounded-full text-[11px] font-extrabold tracking-wider transition cursor-pointer ${
-                        countryFilter === pais
+                      key={vehicle.id}
+                      onClick={() => {
+                        setSelectedVehicleId(vehicle.id);
+                        setSelectedPhotoIdx(0);
+                        setActiveHotspot(1);
+                      }}
+                      className={`px-4 py-2 rounded-full text-xs font-extrabold transition cursor-pointer ${
+                        active
                           ? darkMode
-                            ? 'bg-[#D4A23E] text-[#121210]'
-                            : 'bg-[#162847] text-white'
+                            ? 'bg-[#D4A23E] text-[#121210] shadow-sm'
+                            : 'bg-[#162847] text-white shadow-sm'
                           : darkMode
                           ? 'text-[#B8B5AD] hover:text-[#F5F4F0]'
                           : 'text-stone-600 hover:text-[#162847]'
                       }`}
                     >
-                      {t.catalog.countries[pais]}
+                      {vehicle.name}
                     </button>
-                  ))}
-                </div>
-
-                <div className="relative">
-                  <Search
-                    className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 ${
-                      darkMode ? 'text-[#8C8980]' : 'text-stone-400'
-                    }`}
-                  />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={t.catalog.searchPlaceholder}
-                    className={`w-full sm:w-48 pl-9 pr-4 py-2 rounded-full border text-xs font-medium focus:outline-none ${
-                      darkMode
-                        ? 'bg-[#1A1A18] border-[#2B2A26] text-[#F5F4F0] placeholder:text-[#737068] focus:border-[#D4A23E]'
-                        : 'bg-white border-stone-200 text-[#162847] placeholder:text-stone-400 focus:border-[#F59331]'
-                    }`}
-                  />
-                </div>
+                  );
+                })}
               </div>
             </div>
 
-            {filteredItems.length === 0 ? (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-7 space-y-4">
+                <div
+                  className={`relative rounded-2xl overflow-hidden bg-[#121210] border shadow-lg aspect-[4/3] group ${
+                    darkMode ? 'border-[#2B2A26]' : 'border-stone-200'
+                  }`}
+                >
+                  {!imgErrors[currentPhoto.src] ? (
+                    <img
+                      src={currentPhoto.src}
+                      alt={currentPhoto.alt}
+                      loading="lazy"
+                      decoding="async"
+                      onError={() =>
+                        setImgErrors((prev) => ({
+                          ...prev,
+                          [currentPhoto.src]: true
+                        }))
+                      }
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center text-white bg-gradient-to-br from-[#1A1A18] to-[#0C0C0B]">
+                      <Car className="w-14 h-14 text-[#E5B54F] mb-3" />
+                      <p className="font-display text-2xl uppercase text-[#F5F4F0]">
+                        {currentVehicle.name}
+                      </p>
+                      <p className="text-xs text-[#B8B5AD] max-w-md mt-2">
+                        {t.fleet.missingPhotoHint}{' '}
+                        <code className="px-2 py-0.5 rounded bg-black/50 text-[#E5B54F] font-mono">
+                          public{currentPhoto.src}
+                        </code>
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#121210]/90 backdrop-blur-xs text-[#F5F4F0] border border-[#D4A23E]/30 text-[11px] font-extrabold tracking-wider">
+                    {currentVehicle.badge} · {currentPhoto.angleLabel}
+                  </div>
+
+                  <button
+                    onClick={() => setLightboxPhoto(currentPhoto)}
+                    title={t.fleet.zoomTitle}
+                    aria-label={t.fleet.zoomTitle}
+                    className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 hover:bg-[#D4A23E] text-[#121210] flex items-center justify-center shadow transition cursor-pointer"
+                  >
+                    <Maximize2 className="w-4 h-4" />
+                  </button>
+
+                  {currentPhoto.hotspots.map((spot) => {
+                    const isSelected = activeHotspot === spot.id;
+                    return (
+                      <button
+                        key={spot.id}
+                        onClick={() => setActiveHotspot(spot.id)}
+                        aria-label={`${spot.id}: ${spot.title}`}
+                        style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+                        className={`-translate-x-1/2 -translate-y-1/2 absolute w-8 h-8 rounded-full font-extrabold text-xs flex items-center justify-center transition-all cursor-pointer shadow-lg ${
+                          isSelected
+                            ? darkMode
+                              ? 'bg-[#D4A23E] text-[#121210] scale-115 ring-4 ring-white'
+                              : 'bg-[#F59331] text-white scale-115 ring-4 ring-white'
+                            : 'bg-[#121210]/90 text-white hover:bg-[#D4A23E] hover:text-[#121210] ring-2 ring-white/80'
+                        }`}
+                      >
+                        {spot.id}
+                      </button>
+                    );
+                  })}
+
+                  <div className="absolute bottom-3.5 right-3.5 flex items-center gap-1.5">
+                    <button
+                      onClick={() => {
+                        setSelectedPhotoIdx((prev) =>
+                          prev === 0
+                            ? currentVehicle.photos.length - 1
+                            : prev - 1
+                        );
+                        setActiveHotspot(1);
+                      }}
+                      aria-label={seo.prevPhotoAria}
+                      className="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#121210] flex items-center justify-center shadow cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => {
+                        setSelectedPhotoIdx((prev) =>
+                          prev === currentVehicle.photos.length - 1
+                            ? 0
+                            : prev + 1
+                        );
+                        setActiveHotspot(1);
+                      }}
+                      aria-label={seo.nextPhotoAria}
+                      className="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#121210] flex items-center justify-center shadow cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  className={`flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-2xl border ${
+                    darkMode
+                      ? 'bg-[#1A1A18] border-[#2B2A26]'
+                      : 'bg-[#FAF7F2] border-stone-200/80'
+                  }`}
+                >
+                  <div className="flex-1">
+                    {(() => {
+                      const spot =
+                        currentPhoto.hotspots.find(
+                          (h) => h.id === activeHotspot
+                        ) || currentPhoto.hotspots[0];
+                      return (
+                        <div>
+                          <div
+                            className={`inline-flex items-center gap-1.5 text-xs font-extrabold uppercase ${
+                              darkMode ? 'text-[#E5B54F]' : 'text-[#F59331]'
+                            }`}
+                          >
+                            <span
+                              className={`w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px] ${
+                                darkMode
+                                  ? 'bg-[#D4A23E] text-[#121210]'
+                                  : 'bg-[#F59331] text-white'
+                              }`}
+                            >
+                              {spot.id}
+                            </span>
+                            {spot.title}
+                          </div>
+                          <p
+                            className={`text-xs sm:text-sm mt-1 ${
+                              darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
+                            }`}
+                          >
+                            {spot.desc}
+                          </p>
+                        </div>
+                      );
+                    })()}
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    {currentVehicle.photos.map((photo, idx) => (
+                      <button
+                        key={photo.src}
+                        onClick={() => {
+                          setSelectedPhotoIdx(idx);
+                          setActiveHotspot(1);
+                        }}
+                        className={`px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                          selectedPhotoIdx === idx
+                            ? darkMode
+                              ? 'bg-[#D4A23E] text-[#121210] border-[#D4A23E]'
+                              : 'bg-[#162847] text-white border-[#162847]'
+                            : darkMode
+                            ? 'bg-[#121210] text-[#D6D3CB] border-[#2B2A26] hover:border-[#D4A23E]'
+                            : 'bg-white text-[#162847] border-stone-200 hover:border-[#F59331]'
+                        }`}
+                      >
+                        {t.fleet.photoLabel} {idx + 1}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
               <div
-                className={`rounded-2xl p-10 text-center border ${
+                className={`lg:col-span-5 rounded-2xl p-6 border space-y-6 ${
                   darkMode
                     ? 'bg-[#1A1A18] border-[#2B2A26]'
-                    : 'bg-white border-stone-200'
+                    : 'bg-[#FAF7F2] border-stone-200/90'
                 }`}
               >
-                <p
-                  className={`font-medium ${
-                    darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
-                  }`}
-                >
-                  {t.catalog.emptyText}
-                </p>
-                <button
-                  onClick={() => {
-                    setCountryFilter('TODOS');
-                    setSearchQuery('');
-                  }}
-                  className={`mt-3 px-4 py-2 rounded-full text-xs font-extrabold cursor-pointer ${
+                <div>
+                  <span
+                    className={`inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider uppercase ${
+                      darkMode
+                        ? 'bg-[#D4A23E]/15 text-[#E5B54F]'
+                        : 'bg-[#F59331]/15 text-[#D96B14]'
+                    }`}
+                  >
+                    {currentVehicle.badge}
+                  </span>
+                  <h3
+                    className={`font-display text-2xl sm:text-3xl font-bold uppercase mt-2 ${
+                      darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
+                    }`}
+                  >
+                    {currentVehicle.name}
+                  </h3>
+                  <p
+                    className={`text-xs sm:text-sm mt-1 ${
+                      darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
+                    }`}
+                  >
+                    {currentVehicle.subtitle}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {currentVehicle.specs.map((spec, idx) => {
+                    const Icon = spec.icon;
+                    return (
+                      <div
+                        key={idx}
+                        className={`flex items-center gap-2.5 p-3 rounded-xl border ${
+                          darkMode
+                            ? 'bg-[#121210] border-[#262521]'
+                            : 'bg-white border-stone-200/70'
+                        }`}
+                      >
+                        <Icon
+                          className={`w-4 h-4 shrink-0 ${
+                            darkMode ? 'text-[#D4A23E]' : 'text-[#F59331]'
+                          }`}
+                        />
+                        <span
+                          className={`text-xs font-semibold ${
+                            darkMode ? 'text-[#D6D3CB]' : 'text-[#162847]'
+                          }`}
+                        >
+                          {spec.label}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div
+                  className={`p-4 rounded-xl border space-y-3 ${
                     darkMode
-                      ? 'bg-[#D4A23E] text-[#121210]'
-                      : 'bg-[#F59331] text-white'
+                      ? 'bg-[#121210] border-[#262521]'
+                      : 'bg-white border-stone-200'
                   }`}
                 >
-                  {t.catalog.clearFilters}
+                  <div className="flex items-center justify-between text-xs">
+                    <span
+                      className={`font-bold ${
+                        darkMode ? 'text-[#D6D3CB]' : 'text-[#162847]'
+                      }`}
+                    >
+                      {t.fleet.simulatorLabel}
+                    </span>
+                    <span
+                      className={`font-extrabold ${
+                        darkMode ? 'text-[#E5B54F]' : 'text-[#F59331]'
+                      }`}
+                    >
+                      {groupSize}{' '}
+                      {groupSize === 1
+                        ? t.fleet.personSingular
+                        : t.fleet.personPlural}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min="1"
+                    max="10"
+                    value={groupSize}
+                    onChange={(e) => handleGroupSliderChange(e.target.value)}
+                    aria-label={t.fleet.simulatorLabel}
+                    className={`w-full cursor-pointer ${
+                      darkMode ? 'accent-[#D4A23E]' : 'accent-[#F59331]'
+                    }`}
+                  />
+                  <div
+                    className={`flex justify-between text-[10px] font-semibold ${
+                      darkMode ? 'text-[#8C8980]' : 'text-stone-400'
+                    }`}
+                  >
+                    <span>1</span>
+                    <span>{t.fleet.sliderMid}</span>
+                    <span>{t.fleet.sliderMax}</span>
+                  </div>
+                  <div
+                    className={`pt-2 border-t flex items-center justify-between text-xs ${
+                      darkMode ? 'border-[#262521]' : 'border-stone-100'
+                    }`}
+                  >
+                    <span
+                      className={darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'}
+                    >
+                      {t.fleet.estimatedSplit(
+                        formatBRL(currentVehicle.basePrice)
+                      )}
+                    </span>
+                    <span
+                      className={`font-extrabold text-sm ${
+                        darkMode ? 'text-[#E5B54F]' : 'text-[#162847]'
+                      }`}
+                    >
+                      {formatBRL(currentVehicle.basePrice / groupSize)}
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() =>
+                    openWhatsApp(
+                      t.whatsapp.quoteFleet(groupSize, currentVehicle.name)
+                    )
+                  }
+                  className={`w-full py-3.5 px-5 rounded-full text-xs font-extrabold tracking-wider uppercase inline-flex items-center justify-center gap-2 shadow-md transition cursor-pointer ${
+                    darkMode
+                      ? 'bg-[#D4A23E] hover:bg-[#E5B54F] text-[#121210]'
+                      : 'bg-[#F59331] hover:bg-[#E07E1E] text-white'
+                  }`}
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  {t.fleet.quoteBtn(currentVehicle.name, groupSize)}
                 </button>
               </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredItems.map((item) => {
-                  const selectedType = cardVehicles[item.id] || 'car';
-                  const hasVanPrice =
-                    !item.perPerson &&
-                    !item.consultPrice &&
-                    item.priceVan !== null;
-                  const activePrice =
-                    selectedType === 'van' && hasVanPrice
-                      ? item.priceVan
-                      : item.priceCar;
+            </div>
+          </div>
+        </section>
 
+        {/* QUEM RECEBE VOCÊ + FORMAS DE PAGAMENTO */}
+        <section
+          id="sobre"
+          className={`w-full py-16 sm:py-20 bg-topo-pattern border-b ${
+            darkMode ? 'border-[#262521]' : 'border-stone-200/80'
+          }`}
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
+            <div
+              className={`rounded-2xl border shadow-sm p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${
+                darkMode
+                  ? 'bg-[#121210] border-[#262521]'
+                  : 'bg-white border-stone-200/80'
+              }`}
+            >
+              <div className="lg:col-span-4">
+                <div
+                  className={`relative rounded-2xl overflow-hidden bg-[#121210] border aspect-[4/5] shadow-md ${
+                    darkMode ? 'border-[#D4A23E]/30' : 'border-stone-200'
+                  }`}
+                >
+                  <SmartImage
+                    src="/fotos/rafael-2r.png"
+                    fallbacks={[
+                      '/fotos/rafael-2r.jpg',
+                      '/fotos/rafael-2r.jpeg',
+                      '/fotos/rafael-2r.webp'
+                    ]}
+                    alt="Rafael — 2R Turismo Foz"
+                    className="w-full h-full object-cover object-top"
+                  />
+                  <div
+                    className={`absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-xl backdrop-blur-xs text-[11px] font-bold flex items-center gap-1.5 ${
+                      darkMode
+                        ? 'bg-[#0C0C0B]/90 text-[#F5F4F0] border border-[#D4A23E]/25'
+                        : 'bg-[#162847]/90 text-white'
+                    }`}
+                  >
+                    <BadgeCheck className="w-4 h-4 text-[#E5B54F] shrink-0" />
+                    <span>Cadastur & COOP-IGU</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-8 space-y-5">
+                <div>
+                  <p
+                    className={`text-xs font-extrabold tracking-[0.22em] uppercase mb-1.5 ${
+                      darkMode ? 'text-[#D4A23E]' : 'text-[#B8864B]'
+                    }`}
+                  >
+                    {extraT.aboutEyebrow}
+                  </p>
+                  <h2
+                    className={`font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight ${
+                      darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
+                    }`}
+                  >
+                    {extraT.aboutTitle}
+                  </h2>
+                  <p
+                    className={`text-sm sm:text-base mt-3 leading-relaxed ${
+                      darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
+                    }`}
+                  >
+                    {extraT.aboutBodyPrefix}
+                    <strong
+                      className={darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'}
+                    >
+                      {extraT.aboutBodyBrand}
+                    </strong>
+                    {extraT.aboutBodySuffix}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {extraT.aboutBadges.map((badge, idx) => {
+                    const Icon = badge.icon;
+                    return (
+                      <div
+                        key={idx}
+                        className={`rounded-xl p-4 border flex items-start gap-3 ${
+                          darkMode
+                            ? 'bg-[#1A1A18] border-[#2B2A26]'
+                            : 'bg-[#FAF7F2] border-stone-200/80'
+                        }`}
+                      >
+                        <div
+                          className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                            darkMode
+                              ? 'bg-[#D4A23E]/12 text-[#D4A23E]'
+                              : 'bg-[#F59331]/15 text-[#F59331]'
+                          }`}
+                        >
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <div
+                            className={`text-xs sm:text-sm font-extrabold ${
+                              darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
+                            }`}
+                          >
+                            {badge.title}
+                          </div>
+                          <p
+                            className={`text-xs mt-0.5 ${
+                              darkMode ? 'text-[#8C8980]' : 'text-stone-600'
+                            }`}
+                          >
+                            {badge.desc}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <p
+                  className={`font-script text-2xl sm:text-3xl font-bold pt-1 ${
+                    darkMode ? 'text-[#E5B54F]' : 'text-[#B8864B]'
+                  }`}
+                >
+                  {extraT.aboutScriptQuote}
+                </p>
+              </div>
+            </div>
+
+            {/* FORMAS DE PAGAMENTO */}
+            <div>
+              <div className="mb-6">
+                <p
+                  className={`text-xs font-extrabold tracking-[0.22em] uppercase mb-1.5 ${
+                    darkMode ? 'text-[#D4A23E]' : 'text-[#B8864B]'
+                  }`}
+                >
+                  {extraT.paymentEyebrow}
+                </p>
+                <h2
+                  className={`font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight ${
+                    darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
+                  }`}
+                >
+                  {extraT.paymentTitle}
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {extraT.paymentMethods.map((method, idx) => {
+                  const Icon = method.icon;
                   return (
-                    <article
-                      key={item.id}
-                      className={`rounded-2xl overflow-hidden border shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group ${
+                    <div
+                      key={idx}
+                      className={`rounded-2xl p-6 border shadow-xs flex items-start gap-4 ${
                         darkMode
-                          ? 'bg-[#1A1A18] border-[#2B2A26] hover:border-[#D4A23E]/40'
+                          ? 'bg-[#1A1A18] border-[#2B2A26]'
                           : 'bg-white border-stone-200/80'
                       }`}
                     >
                       <div
-                        className={`relative h-56 overflow-hidden ${
-                          darkMode ? 'bg-[#121210]' : 'bg-stone-200'
+                        className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${
+                          darkMode
+                            ? 'bg-[#121210] text-[#E5B54F] border border-[#D4A23E]/30'
+                            : 'bg-[#162847] text-[#F3C669]'
                         }`}
                       >
-                        <SmartImage
-                          src={item.image}
-                          fallbacks={item.fallbackImages}
-                          alt={item.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
-
-                        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-1.5">
-                          <div className="flex items-center gap-1.5">
-                            <span
-                              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider shadow-xs ${
-                                darkMode
-                                  ? 'bg-[#121210]/90 text-[#F5F4F0] border border-[#2E2D29]'
-                                  : 'bg-white/95 text-[#162847]'
-                              }`}
-                            >
-                              <span>{item.countryFlag}</span>
-                              {item.countryLabel}
-                            </span>
-                            <span
-                              className={`px-2.5 py-1 rounded-full backdrop-blur-xs text-[10px] font-extrabold tracking-wider ${
-                                darkMode
-                                  ? 'bg-[#1A1A18]/90 text-[#E5B54F] border border-[#D4A23E]/30'
-                                  : 'bg-[#162847]/85 text-white'
-                              }`}
-                            >
-                              {item.tag}
-                            </span>
-                          </div>
-
-                          <button
-                            onClick={() => {
-                              setSelectedTourId(item.id);
-                              setModalVehicleType(selectedType);
-                            }}
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider shadow-xs transition cursor-pointer ${
-                              darkMode
-                                ? 'bg-[#121210]/90 hover:bg-[#D4A23E] text-[#F5F4F0] hover:text-[#121210] border border-[#2E2D29]'
-                                : 'bg-white/95 hover:bg-[#F59331] text-[#162847] hover:text-white'
-                            }`}
-                          >
-                            <Search className="w-3 h-3" />
-                            {t.catalog.detailsBtn}
-                          </button>
-                        </div>
-
-                        <h3 className="absolute bottom-3 left-4 right-4 font-display text-lg sm:text-xl font-bold text-white uppercase tracking-tight leading-snug drop-shadow">
-                          {item.title}
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h3
+                          className={`text-base font-extrabold ${
+                            darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
+                          }`}
+                        >
+                          {method.title}
                         </h3>
+                        <p
+                          className={`text-xs sm:text-sm mt-1.5 leading-relaxed ${
+                            darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
+                          }`}
+                        >
+                          {method.desc}
+                        </p>
                       </div>
-
-                      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                          <p
-                            className={`text-xs line-clamp-2 mb-3 leading-relaxed ${
-                              darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
-                            }`}
-                          >
-                            {item.shortDesc}
-                          </p>
-
-                          {item.id === 'cataratas-argentinas' && (
-                            <div
-                              className={`mb-3 rounded-xl border px-3 py-2 text-[11px] flex items-start gap-1.5 leading-snug ${
-                                darkMode
-                                  ? 'bg-[#221D12] border-[#D4A23E]/30 text-[#E5C98B]'
-                                  : 'bg-amber-50 border-amber-200/90 text-amber-900'
-                              }`}
-                            >
-                              <AlertTriangle
-                                className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                                  darkMode ? 'text-[#E5B54F]' : 'text-[#F59331]'
-                                }`}
-                              />
-                              <span>{extraT.gargantaNotice}</span>
-                            </div>
-                          )}
-
-                          {hasVanPrice && (
-                            <div
-                              className={`grid grid-cols-2 gap-1.5 p-1 rounded-xl border mb-3 ${
-                                darkMode
-                                  ? 'bg-[#121210] border-[#2B2A26]'
-                                  : 'bg-[#FAF7F2] border-stone-200/80'
-                              }`}
-                            >
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setCardVehicles((prev) => ({
-                                    ...prev,
-                                    [item.id]: 'car'
-                                  }))
-                                }
-                                className={`py-1.5 px-2 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${
-                                  selectedType === 'car'
-                                    ? darkMode
-                                      ? 'bg-[#D4A23E] text-[#121210] shadow-2xs'
-                                      : 'bg-[#162847] text-white shadow-2xs'
-                                    : darkMode
-                                    ? 'text-[#8C8980] hover:text-[#F5F4F0]'
-                                    : 'text-stone-600 hover:text-[#162847]'
-                                }`}
-                              >
-                                {t.catalog.carPill}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setCardVehicles((prev) => ({
-                                    ...prev,
-                                    [item.id]: 'van'
-                                  }))
-                                }
-                                className={`py-1.5 px-2 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${
-                                  selectedType === 'van'
-                                    ? darkMode
-                                      ? 'bg-[#D4A23E] text-[#121210] shadow-2xs'
-                                      : 'bg-[#162847] text-white shadow-2xs'
-                                    : darkMode
-                                    ? 'text-[#8C8980] hover:text-[#F5F4F0]'
-                                    : 'text-stone-600 hover:text-[#162847]'
-                                }`}
-                              >
-                                {t.catalog.vanPill}
-                              </button>
-                            </div>
-                          )}
-
-                          <div
-                            className={`flex items-end justify-between border-t border-b py-3 mb-3.5 ${
-                              darkMode
-                                ? 'border-[#2B2A26]'
-                                : 'border-stone-100'
-                            }`}
-                          >
-                            <div>
-                              {item.consultPrice ? (
-                                <>
-                                  <span
-                                    className={`block text-[10px] font-bold tracking-wider uppercase ${
-                                      darkMode
-                                        ? 'text-[#8C8980]'
-                                        : 'text-stone-400'
-                                    }`}
-                                  >
-                                    {t.catalog.vehicleRateLabel}
-                                  </span>
-                                  <span
-                                    className={`text-xl font-extrabold ${
-                                      darkMode
-                                        ? 'text-[#E5B54F]'
-                                        : 'text-[#162847]'
-                                    }`}
-                                  >
-                                    {t.catalog.consultPrice}
-                                  </span>
-                                </>
-                              ) : (
-                                <>
-                                  <span
-                                    className={`block text-[10px] font-bold tracking-wider uppercase ${
-                                      darkMode
-                                        ? 'text-[#8C8980]'
-                                        : 'text-stone-400'
-                                    }`}
-                                  >
-                                    {item.perPerson
-                                      ? t.catalog.ticketPerPersonLabel
-                                      : selectedType === 'van' && hasVanPrice
-                                      ? t.catalog.vanUpTo10Label
-                                      : t.catalog.carUpTo6Label}
-                                  </span>
-                                  <span
-                                    className={`text-xl sm:text-2xl font-extrabold ${
-                                      darkMode
-                                        ? 'text-[#E5B54F]'
-                                        : 'text-[#162847]'
-                                    }`}
-                                  >
-                                    {formatBRL(activePrice)}
-                                  </span>
-                                </>
-                              )}
-                            </div>
-
-                            <div
-                              className={`text-right text-[11px] leading-tight ${
-                                darkMode ? 'text-[#8C8980]' : 'text-stone-500'
-                              }`}
-                            >
-                              {item.consultPrice ? (
-                                <>
-                                  <span
-                                    className={`block font-semibold ${
-                                      darkMode
-                                        ? 'text-[#D6D3CB]'
-                                        : 'text-stone-700'
-                                    }`}
-                                  >
-                                    {t.catalog.seats6or10}
-                                  </span>
-                                  <span>{t.catalog.noPerPersonCharge}</span>
-                                </>
-                              ) : item.perPerson ? (
-                                <>
-                                  <span
-                                    className={`block font-semibold ${
-                                      darkMode
-                                        ? 'text-[#D6D3CB]'
-                                        : 'text-stone-700'
-                                    }`}
-                                  >
-                                    {t.catalog.ticketIncluded}
-                                  </span>
-                                  <span>{t.catalog.parkHoursShort}</span>
-                                </>
-                              ) : (
-                                <>
-                                  <span
-                                    className={`block font-semibold ${
-                                      darkMode
-                                        ? 'text-[#D6D3CB]'
-                                        : 'text-stone-700'
-                                    }`}
-                                  >
-                                    {t.catalog.vehicleFlatNote}
-                                  </span>
-                                  <span>{t.catalog.upTo10xShort}</span>
-                                </>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="space-y-2">
-                          <div className="flex items-center gap-2">
-                            <button
-                              onClick={() =>
-                                handleShare(
-                                  `${item.title} - ${BRAND_CONFIG.name}`,
-                                  item.consultPrice
-                                    ? `${item.title} · ${BRAND_CONFIG.name}`
-                                    : `${item.title} (${formatBRL(
-                                        activePrice
-                                      )}) · ${BRAND_CONFIG.name}`
-                                )
-                              }
-                              title={t.catalog.shareTourTitle}
-                              className={`w-10 h-10 rounded-full border flex items-center justify-center transition shrink-0 cursor-pointer ${
-                                darkMode
-                                  ? 'border-[#2E2D29] hover:border-[#D4A23E] text-[#D6D3CB] hover:text-[#E5B54F]'
-                                  : 'border-stone-200 hover:border-[#162847] text-[#162847]'
-                              }`}
-                            >
-                              <Share2 className="w-4 h-4" />
-                            </button>
-
-                            <button
-                              onClick={() => {
-                                const vehicleText = item.consultPrice
-                                  ? ''
-                                  : item.perPerson
-                                  ? ` (${t.cart.vehicleLabels.perPerson})`
-                                  : selectedType === 'van' && hasVanPrice
-                                  ? ` (${
-                                      t.cart.vehicleLabels.vanWithPrice
-                                    } - ${formatBRL(activePrice)})`
-                                  : ` (${
-                                      t.cart.vehicleLabels.car
-                                    } - ${formatBRL(activePrice)})`;
-                                openWhatsApp(
-                                  t.whatsapp.cardBook(item.title, vehicleText)
-                                );
-                              }}
-                              className={`flex-1 h-10 px-4 rounded-full text-[11px] font-extrabold tracking-wider uppercase inline-flex items-center justify-center gap-1.5 shadow-xs transition cursor-pointer ${
-                                darkMode
-                                  ? 'bg-[#D4A23E] hover:bg-[#E5B54F] text-[#121210]'
-                                  : 'bg-[#F59331] hover:bg-[#E07E1E] text-white'
-                              }`}
-                            >
-                              <MessageCircle className="w-3.5 h-3.5" />
-                              {item.consultPrice
-                                ? t.catalog.consultValuesBtn
-                                : t.catalog.bookWhatsappBtn}
-                            </button>
-                          </div>
-
-                          <button
-                            onClick={() => addToCart(item, selectedType)}
-                            className={`w-full h-9 rounded-full border text-[11px] font-extrabold tracking-wider uppercase inline-flex items-center justify-center gap-1 transition cursor-pointer ${
-                              darkMode
-                                ? 'border-[#2E2D29] hover:border-[#D4A23E] hover:bg-[#22221F] text-[#F5F4F0]'
-                                : 'border-stone-200 hover:border-[#162847] hover:bg-stone-50 text-[#162847]'
-                            }`}
-                          >
-                            <Plus className="w-3.5 h-3.5" />
-                            {t.catalog.addToCartBtn}
-                          </button>
-                        </div>
-                      </div>
-                    </article>
+                    </div>
                   );
                 })}
               </div>
-            )}
-
-            <div
-              className={`mt-8 border rounded-xl px-5 py-3.5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs ${
-                darkMode
-                  ? 'bg-[#1A1A18] border-[#2B2A26] text-[#B8B5AD]'
-                  : 'bg-white/90 border-stone-200/90 text-stone-600'
-              }`}
-            >
-              <span>
-                <strong className={darkMode ? 'text-[#F5F4F0]' : ''}>
-                  {t.catalog.bannerBold}
-                </strong>
-                {t.catalog.bannerText}
-              </span>
-              <span
-                className={`font-bold shrink-0 ${
-                  darkMode ? 'text-[#E5B54F]' : 'text-[#162847]'
-                }`}
-              >
-                {t.catalog.bannerInstallments}
-              </span>
             </div>
           </div>
-        )}
-      </section>
+        </section>
 
-      {/* FROTA PRIVATIVA */}
-      <section
-        id="frota"
-        className={`w-full py-16 sm:py-20 border-t border-b transition-colors ${
-          darkMode
-            ? 'bg-[#0E0E0D] border-[#262521]'
-            : 'bg-white border-stone-200/80'
-        }`}
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-            <div>
+        {/* PERGUNTAS FREQUENTES (FAQ) */}
+        <section
+          id="faq"
+          className={`w-full py-16 sm:py-20 border-b transition-colors ${
+            darkMode
+              ? 'bg-[#0E0E0D] border-[#262521]'
+              : 'bg-white border-stone-200/80'
+          }`}
+        >
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <div className="text-center mb-10">
               <p
                 className={`text-xs font-extrabold tracking-[0.22em] uppercase mb-1.5 ${
                   darkMode ? 'text-[#D4A23E]' : 'text-[#B8864B]'
                 }`}
               >
-                {t.fleet.eyebrow}
+                {extraT.faqEyebrow}
               </p>
               <h2
                 className={`font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight ${
                   darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
                 }`}
               >
-                {t.fleet.title}
-              </h2>
-              <p
-                className={`text-sm sm:text-base max-w-2xl mt-2 ${
-                  darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
-                }`}
-              >
-                {t.fleet.desc}
-              </p>
-            </div>
-
-            <div
-              className={`inline-flex p-1.5 rounded-full border self-start ${
-                darkMode
-                  ? 'bg-[#1A1A18] border-[#2B2A26]'
-                  : 'bg-[#FAF7F2] border-stone-200'
-              }`}
-            >
-              {localizedFleet.map((vehicle) => {
-                const active = vehicle.id === selectedVehicleId;
-                return (
-                  <button
-                    key={vehicle.id}
-                    onClick={() => {
-                      setSelectedVehicleId(vehicle.id);
-                      setSelectedPhotoIdx(0);
-                      setActiveHotspot(1);
-                    }}
-                    className={`px-4 py-2 rounded-full text-xs font-extrabold transition cursor-pointer ${
-                      active
-                        ? darkMode
-                          ? 'bg-[#D4A23E] text-[#121210] shadow-sm'
-                          : 'bg-[#162847] text-white shadow-sm'
-                        : darkMode
-                        ? 'text-[#B8B5AD] hover:text-[#F5F4F0]'
-                        : 'text-stone-600 hover:text-[#162847]'
-                    }`}
-                  >
-                    {vehicle.name}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 space-y-4">
-              <div
-                className={`relative rounded-2xl overflow-hidden bg-[#121210] border shadow-lg aspect-[4/3] group ${
-                  darkMode ? 'border-[#2B2A26]' : 'border-stone-200'
-                }`}
-              >
-                {!imgErrors[currentPhoto.src] ? (
-                  <img
-                    src={currentPhoto.src}
-                    alt={currentPhoto.alt}
-                    onError={() =>
-                      setImgErrors((prev) => ({
-                        ...prev,
-                        [currentPhoto.src]: true
-                      }))
-                    }
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center text-white bg-gradient-to-br from-[#1A1A18] to-[#0C0C0B]">
-                    <Car className="w-14 h-14 text-[#E5B54F] mb-3" />
-                    <p className="font-display text-2xl uppercase text-[#F5F4F0]">
-                      {currentVehicle.name}
-                    </p>
-                    <p className="text-xs text-[#B8B5AD] max-w-md mt-2">
-                      {t.fleet.missingPhotoHint}{' '}
-                      <code className="px-2 py-0.5 rounded bg-black/50 text-[#E5B54F] font-mono">
-                        public{currentPhoto.src}
-                      </code>
-                    </p>
-                  </div>
-                )}
-
-                <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#121210]/90 backdrop-blur-xs text-[#F5F4F0] border border-[#D4A23E]/30 text-[11px] font-extrabold tracking-wider">
-                  {currentVehicle.badge} · {currentPhoto.angleLabel}
-                </div>
-
-                <button
-                  onClick={() => setLightboxPhoto(currentPhoto)}
-                  title={t.fleet.zoomTitle}
-                  className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 hover:bg-[#D4A23E] text-[#121210] flex items-center justify-center shadow transition cursor-pointer"
-                >
-                  <Maximize2 className="w-4 h-4" />
-                </button>
-
-                {currentPhoto.hotspots.map((spot) => {
-                  const isSelected = activeHotspot === spot.id;
-                  return (
-                    <button
-                      key={spot.id}
-                      onClick={() => setActiveHotspot(spot.id)}
-                      style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-                      className={`-translate-x-1/2 -translate-y-1/2 absolute w-8 h-8 rounded-full font-extrabold text-xs flex items-center justify-center transition-all cursor-pointer shadow-lg ${
-                        isSelected
-                          ? darkMode
-                            ? 'bg-[#D4A23E] text-[#121210] scale-115 ring-4 ring-white'
-                            : 'bg-[#F59331] text-white scale-115 ring-4 ring-white'
-                          : 'bg-[#121210]/90 text-white hover:bg-[#D4A23E] hover:text-[#121210] ring-2 ring-white/80'
-                      }`}
-                    >
-                      {spot.id}
-                    </button>
-                  );
-                })}
-
-                <div className="absolute bottom-3.5 right-3.5 flex items-center gap-1.5">
-                  <button
-                    onClick={() => {
-                      setSelectedPhotoIdx((prev) =>
-                        prev === 0
-                          ? currentVehicle.photos.length - 1
-                          : prev - 1
-                      );
-                      setActiveHotspot(1);
-                    }}
-                    className="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#121210] flex items-center justify-center shadow cursor-pointer"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => {
-                      setSelectedPhotoIdx((prev) =>
-                        prev === currentVehicle.photos.length - 1
-                          ? 0
-                          : prev + 1
-                      );
-                      setActiveHotspot(1);
-                    }}
-                    className="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#121210] flex items-center justify-center shadow cursor-pointer"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-
-              <div
-                className={`flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-2xl border ${
-                  darkMode
-                    ? 'bg-[#1A1A18] border-[#2B2A26]'
-                    : 'bg-[#FAF7F2] border-stone-200/80'
-                }`}
-              >
-                <div className="flex-1">
-                  {(() => {
-                    const spot =
-                      currentPhoto.hotspots.find(
-                        (h) => h.id === activeHotspot
-                      ) || currentPhoto.hotspots[0];
-                    return (
-                      <div>
-                        <div
-                          className={`inline-flex items-center gap-1.5 text-xs font-extrabold uppercase ${
-                            darkMode ? 'text-[#E5B54F]' : 'text-[#F59331]'
-                          }`}
-                        >
-                          <span
-                            className={`w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px] ${
-                              darkMode
-                                ? 'bg-[#D4A23E] text-[#121210]'
-                                : 'bg-[#F59331] text-white'
-                            }`}
-                          >
-                            {spot.id}
-                          </span>
-                          {spot.title}
-                        </div>
-                        <p
-                          className={`text-xs sm:text-sm mt-1 ${
-                            darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
-                          }`}
-                        >
-                          {spot.desc}
-                        </p>
-                      </div>
-                    );
-                  })()}
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  {currentVehicle.photos.map((photo, idx) => (
-                    <button
-                      key={photo.src}
-                      onClick={() => {
-                        setSelectedPhotoIdx(idx);
-                        setActiveHotspot(1);
-                      }}
-                      className={`px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                        selectedPhotoIdx === idx
-                          ? darkMode
-                            ? 'bg-[#D4A23E] text-[#121210] border-[#D4A23E]'
-                            : 'bg-[#162847] text-white border-[#162847]'
-                          : darkMode
-                          ? 'bg-[#121210] text-[#D6D3CB] border-[#2B2A26] hover:border-[#D4A23E]'
-                          : 'bg-white text-[#162847] border-stone-200 hover:border-[#F59331]'
-                      }`}
-                    >
-                      {t.fleet.photoLabel} {idx + 1}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div
-              className={`lg:col-span-5 rounded-2xl p-6 border space-y-6 ${
-                darkMode
-                  ? 'bg-[#1A1A18] border-[#2B2A26]'
-                  : 'bg-[#FAF7F2] border-stone-200/90'
-              }`}
-            >
-              <div>
-                <span
-                  className={`inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider uppercase ${
-                    darkMode
-                      ? 'bg-[#D4A23E]/15 text-[#E5B54F]'
-                      : 'bg-[#F59331]/15 text-[#D96B14]'
-                  }`}
-                >
-                  {currentVehicle.badge}
-                </span>
-                <h3
-                  className={`font-display text-2xl sm:text-3xl font-bold uppercase mt-2 ${
-                    darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
-                  }`}
-                >
-                  {currentVehicle.name}
-                </h3>
-                <p
-                  className={`text-xs sm:text-sm mt-1 ${
-                    darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
-                  }`}
-                >
-                  {currentVehicle.subtitle}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {currentVehicle.specs.map((spec, idx) => {
-                  const Icon = spec.icon;
-                  return (
-                    <div
-                      key={idx}
-                      className={`flex items-center gap-2.5 p-3 rounded-xl border ${
-                        darkMode
-                          ? 'bg-[#121210] border-[#262521]'
-                          : 'bg-white border-stone-200/70'
-                      }`}
-                    >
-                      <Icon
-                        className={`w-4 h-4 shrink-0 ${
-                          darkMode ? 'text-[#D4A23E]' : 'text-[#F59331]'
-                        }`}
-                      />
-                      <span
-                        className={`text-xs font-semibold ${
-                          darkMode ? 'text-[#D6D3CB]' : 'text-[#162847]'
-                        }`}
-                      >
-                        {spec.label}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div
-                className={`p-4 rounded-xl border space-y-3 ${
-                  darkMode
-                    ? 'bg-[#121210] border-[#262521]'
-                    : 'bg-white border-stone-200'
-                }`}
-              >
-                <div className="flex items-center justify-between text-xs">
-                  <span
-                    className={`font-bold ${
-                      darkMode ? 'text-[#D6D3CB]' : 'text-[#162847]'
-                    }`}
-                  >
-                    {t.fleet.simulatorLabel}
-                  </span>
-                  <span
-                    className={`font-extrabold ${
-                      darkMode ? 'text-[#E5B54F]' : 'text-[#F59331]'
-                    }`}
-                  >
-                    {groupSize}{' '}
-                    {groupSize === 1
-                      ? t.fleet.personSingular
-                      : t.fleet.personPlural}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min="1"
-                  max="10"
-                  value={groupSize}
-                  onChange={(e) => handleGroupSliderChange(e.target.value)}
-                  className={`w-full cursor-pointer ${
-                    darkMode ? 'accent-[#D4A23E]' : 'accent-[#F59331]'
-                  }`}
-                />
-                <div
-                  className={`flex justify-between text-[10px] font-semibold ${
-                    darkMode ? 'text-[#8C8980]' : 'text-stone-400'
-                  }`}
-                >
-                  <span>1</span>
-                  <span>{t.fleet.sliderMid}</span>
-                  <span>{t.fleet.sliderMax}</span>
-                </div>
-                <div
-                  className={`pt-2 border-t flex items-center justify-between text-xs ${
-                    darkMode ? 'border-[#262521]' : 'border-stone-100'
-                  }`}
-                >
-                  <span
-                    className={darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'}
-                  >
-                    {t.fleet.estimatedSplit(
-                      formatBRL(currentVehicle.basePrice)
-                    )}
-                  </span>
-                  <span
-                    className={`font-extrabold text-sm ${
-                      darkMode ? 'text-[#E5B54F]' : 'text-[#162847]'
-                    }`}
-                  >
-                    {formatBRL(currentVehicle.basePrice / groupSize)}
-                  </span>
-                </div>
-              </div>
-
-              <button
-                onClick={() =>
-                  openWhatsApp(
-                    t.whatsapp.quoteFleet(groupSize, currentVehicle.name)
-                  )
-                }
-                className={`w-full py-3.5 px-5 rounded-full text-xs font-extrabold tracking-wider uppercase inline-flex items-center justify-center gap-2 shadow-md transition cursor-pointer ${
-                  darkMode
-                    ? 'bg-[#D4A23E] hover:bg-[#E5B54F] text-[#121210]'
-                    : 'bg-[#F59331] hover:bg-[#E07E1E] text-white'
-                }`}
-              >
-                <MessageCircle className="w-4 h-4" />
-                {t.fleet.quoteBtn(currentVehicle.name, groupSize)}
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* QUEM RECEBE VOCÊ + FORMAS DE PAGAMENTO */}
-      <section
-        id="sobre"
-        className={`w-full py-16 sm:py-20 bg-topo-pattern border-b ${
-          darkMode ? 'border-[#262521]' : 'border-stone-200/80'
-        }`}
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
-          <div
-            className={`rounded-2xl border shadow-sm p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${
-              darkMode
-                ? 'bg-[#121210] border-[#262521]'
-                : 'bg-white border-stone-200/80'
-            }`}
-          >
-            <div className="lg:col-span-4">
-              <div
-                className={`relative rounded-2xl overflow-hidden bg-[#121210] border aspect-[4/5] shadow-md ${
-                  darkMode ? 'border-[#D4A23E]/30' : 'border-stone-200'
-                }`}
-              >
-                <SmartImage
-                  src="/fotos/rafael-2r.png"
-                  fallbacks={[
-                    '/fotos/rafael-2r.jpg',
-                    '/fotos/rafael-2r.jpeg',
-                    '/fotos/rafael-2r.webp'
-                  ]}
-                  alt="Rafael — 2R Turismo Foz"
-                  className="w-full h-full object-cover object-top"
-                />
-                <div
-                  className={`absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-xl backdrop-blur-xs text-[11px] font-bold flex items-center gap-1.5 ${
-                    darkMode
-                      ? 'bg-[#0C0C0B]/90 text-[#F5F4F0] border border-[#D4A23E]/25'
-                      : 'bg-[#162847]/90 text-white'
-                  }`}
-                >
-                  <BadgeCheck className="w-4 h-4 text-[#E5B54F] shrink-0" />
-                  <span>Cadastur & COOP-IGU</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-8 space-y-5">
-              <div>
-                <p
-                  className={`text-xs font-extrabold tracking-[0.22em] uppercase mb-1.5 ${
-                    darkMode ? 'text-[#D4A23E]' : 'text-[#B8864B]'
-                  }`}
-                >
-                  {extraT.aboutEyebrow}
-                </p>
-                <h2
-                  className={`font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight ${
-                    darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
-                  }`}
-                >
-                  {extraT.aboutTitle}
-                </h2>
-                <p
-                  className={`text-sm sm:text-base mt-3 leading-relaxed ${
-                    darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
-                  }`}
-                >
-                  {extraT.aboutBodyPrefix}
-                  <strong
-                    className={darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'}
-                  >
-                    {extraT.aboutBodyBrand}
-                  </strong>
-                  {extraT.aboutBodySuffix}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {extraT.aboutBadges.map((badge, idx) => {
-                  const Icon = badge.icon;
-                  return (
-                    <div
-                      key={idx}
-                      className={`rounded-xl p-4 border flex items-start gap-3 ${
-                        darkMode
-                          ? 'bg-[#1A1A18] border-[#2B2A26]'
-                          : 'bg-[#FAF7F2] border-stone-200/80'
-                      }`}
-                    >
-                      <div
-                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                          darkMode
-                            ? 'bg-[#D4A23E]/12 text-[#D4A23E]'
-                            : 'bg-[#F59331]/15 text-[#F59331]'
-                        }`}
-                      >
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div
-                          className={`text-xs sm:text-sm font-extrabold ${
-                            darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
-                          }`}
-                        >
-                          {badge.title}
-                        </div>
-                        <p
-                          className={`text-xs mt-0.5 ${
-                            darkMode ? 'text-[#8C8980]' : 'text-stone-600'
-                          }`}
-                        >
-                          {badge.desc}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <p
-                className={`font-script text-2xl sm:text-3xl font-bold pt-1 ${
-                  darkMode ? 'text-[#E5B54F]' : 'text-[#B8864B]'
-                }`}
-              >
-                {extraT.aboutScriptQuote}
-              </p>
-            </div>
-          </div>
-
-          {/* FORMAS DE PAGAMENTO */}
-          <div>
-            <div className="mb-6">
-              <p
-                className={`text-xs font-extrabold tracking-[0.22em] uppercase mb-1.5 ${
-                  darkMode ? 'text-[#D4A23E]' : 'text-[#B8864B]'
-                }`}
-              >
-                {extraT.paymentEyebrow}
-              </p>
-              <h2
-                className={`font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight ${
-                  darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
-                }`}
-              >
-                {extraT.paymentTitle}
+                {extraT.faqTitle}
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {extraT.paymentMethods.map((method, idx) => {
-                const Icon = method.icon;
+            <div className="space-y-3">
+              {extraT.faqs.map((faq) => {
+                const isOpen = Boolean(openFaqIds[faq.id]);
+                const btnId = `faq-btn-${faq.id}`;
+                const panelId = `faq-panel-${faq.id}`;
                 return (
                   <div
-                    key={idx}
-                    className={`rounded-2xl p-6 border shadow-xs flex items-start gap-4 ${
+                    key={faq.id}
+                    className={`rounded-2xl border overflow-hidden transition-all ${
                       darkMode
                         ? 'bg-[#1A1A18] border-[#2B2A26]'
-                        : 'bg-white border-stone-200/80'
+                        : 'bg-[#FAF7F2] border-stone-200/80'
                     }`}
                   >
-                    <div
-                      className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${
-                        darkMode
-                          ? 'bg-[#121210] text-[#E5B54F] border border-[#D4A23E]/30'
-                          : 'bg-[#162847] text-[#F3C669]'
+                    <button
+                      id={btnId}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => toggleFaq(faq.id)}
+                      className={`w-full px-5 py-4 text-left flex items-center justify-between gap-4 transition cursor-pointer ${
+                        darkMode ? 'hover:bg-[#22221F]' : 'hover:bg-stone-100/70'
                       }`}
                     >
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3
-                        className={`text-base font-extrabold ${
+                      <span
+                        className={`inline-flex items-center gap-2.5 text-xs sm:text-sm font-extrabold ${
                           darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
                         }`}
                       >
-                        {method.title}
-                      </h3>
-                      <p
-                        className={`text-xs sm:text-sm mt-1.5 leading-relaxed ${
-                          darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
-                        }`}
-                      >
-                        {method.desc}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PERGUNTAS FREQUENTES (FAQ) */}
-      <section
-        id="faq"
-        className={`w-full py-16 sm:py-20 border-b transition-colors ${
-          darkMode
-            ? 'bg-[#0E0E0D] border-[#262521]'
-            : 'bg-white border-stone-200/80'
-        }`}
-      >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-10">
-            <p
-              className={`text-xs font-extrabold tracking-[0.22em] uppercase mb-1.5 ${
-                darkMode ? 'text-[#D4A23E]' : 'text-[#B8864B]'
-              }`}
-            >
-              {extraT.faqEyebrow}
-            </p>
-            <h2
-              className={`font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight ${
-                darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
-              }`}
-            >
-              {extraT.faqTitle}
-            </h2>
-          </div>
-
-          <div className="space-y-3">
-            {extraT.faqs.map((faq) => {
-              const isOpen = Boolean(openFaqIds[faq.id]);
-              return (
-                <div
-                  key={faq.id}
-                  className={`rounded-2xl border overflow-hidden transition-all ${
-                    darkMode
-                      ? 'bg-[#1A1A18] border-[#2B2A26]'
-                      : 'bg-[#FAF7F2] border-stone-200/80'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggleFaq(faq.id)}
-                    className={`w-full px-5 py-4 text-left flex items-center justify-between gap-4 transition cursor-pointer ${
-                      darkMode ? 'hover:bg-[#22221F]' : 'hover:bg-stone-100/70'
-                    }`}
-                  >
-                    <span
-                      className={`inline-flex items-center gap-2.5 text-xs sm:text-sm font-extrabold ${
-                        darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
-                      }`}
-                    >
-                      <HelpCircle
-                        className={`w-4 h-4 shrink-0 ${
-                          darkMode ? 'text-[#D4A23E]' : 'text-[#F59331]'
-                        }`}
-                      />
-                      <span>{faq.q}</span>
-                    </span>
-                    {isOpen ? (
-                      <ChevronUp
-                        className={`w-4 h-4 shrink-0 ${
-                          darkMode ? 'text-[#E5B54F]' : 'text-[#F59331]'
-                        }`}
-                      />
-                    ) : (
-                      <ChevronDown
-                        className={`w-4 h-4 shrink-0 ${
-                          darkMode ? 'text-[#8C8980]' : 'text-stone-400'
-                        }`}
-                      />
-                    )}
-                  </button>
-                  {isOpen && (
+                        <HelpCircle
+                          className={`w-4 h-4 shrink-0 ${
+                            darkMode ? 'text-[#D4A23E]' : 'text-[#F59331]'
+                          }`}
+                        />
+                        <span>{faq.q}</span>
+                      </span>
+                      {isOpen ? (
+                        <ChevronUp
+                          className={`w-4 h-4 shrink-0 ${
+                            darkMode ? 'text-[#E5B54F]' : 'text-[#F59331]'
+                          }`}
+                        />
+                      ) : (
+                        <ChevronDown
+                          className={`w-4 h-4 shrink-0 ${
+                            darkMode ? 'text-[#8C8980]' : 'text-stone-400'
+                          }`}
+                        />
+                      )}
+                    </button>
                     <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={btnId}
+                      hidden={!isOpen}
                       className={`px-5 pb-4 pt-2 border-t text-xs sm:text-sm leading-relaxed ${
                         darkMode
                           ? 'border-[#2B2A26] text-[#B8B5AD] bg-[#141412]'
@@ -2402,70 +2656,70 @@ function AppContent() {
                     >
                       {faq.a}
                     </div>
-                  )}
-                </div>
-              );
-            })}
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ATENDIMENTO PERSONALIZADO */}
-      <section
-        className={`w-full py-16 sm:py-20 transition-colors ${
-          darkMode ? 'bg-[#121210]' : 'bg-[#FAF7F2]'
-        }`}
-      >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <p
-            className={`text-xs font-extrabold tracking-[0.24em] uppercase mb-2 ${
-              darkMode ? 'text-[#D4A23E]' : 'text-[#B8864B]'
-            }`}
-          >
-            {t.customService.eyebrow}
-          </p>
-          <h2
-            className={`font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight ${
-              darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
-            }`}
-          >
-            {t.customService.title}
-          </h2>
-          <p
-            className={`text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed ${
-              darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
-            }`}
-          >
-            {t.customService.desc}
-          </p>
-
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <button
-              onClick={() => openWhatsApp(t.whatsapp.planGreeting)}
-              className={`px-6 py-3.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wider uppercase inline-flex items-center gap-2 shadow-md transition cursor-pointer ${
-                darkMode
-                  ? 'bg-[#25D366] hover:bg-[#1EBE5D] text-[#0B140E]'
-                  : 'bg-[#F59331] hover:bg-[#E07E1E] text-white'
+        {/* ATENDIMENTO PERSONALIZADO */}
+        <section
+          className={`w-full py-16 sm:py-20 transition-colors ${
+            darkMode ? 'bg-[#121210]' : 'bg-[#FAF7F2]'
+          }`}
+        >
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <p
+              className={`text-xs font-extrabold tracking-[0.24em] uppercase mb-2 ${
+                darkMode ? 'text-[#D4A23E]' : 'text-[#B8864B]'
               }`}
             >
-              <MessageCircle className="w-4 h-4" />
-              WHATSAPP · {BRAND_CONFIG.whatsappDisplay}
-            </button>
-
-            <button
-              onClick={() => handleShare(BRAND_CONFIG.name, t.shareCardText)}
-              className={`px-6 py-3.5 rounded-full border text-xs sm:text-sm font-extrabold tracking-wider uppercase inline-flex items-center gap-2 transition cursor-pointer ${
-                darkMode
-                  ? 'bg-[#1A1A18] hover:bg-[#22221F] border-[#2E2D29] text-[#F5F4F0]'
-                  : 'bg-white hover:bg-stone-50 border-stone-300 text-[#162847]'
+              {t.customService.eyebrow}
+            </p>
+            <h2
+              className={`font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight ${
+                darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
               }`}
             >
-              <Share2 className="w-4 h-4" />
-              {t.customService.shareCardBtn}
-            </button>
+              {t.customService.title}
+            </h2>
+            <p
+              className={`text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed ${
+                darkMode ? 'text-[#B8B5AD]' : 'text-stone-600'
+              }`}
+            >
+              {t.customService.desc}
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <button
+                onClick={() => openWhatsApp(t.whatsapp.planGreeting)}
+                className={`px-6 py-3.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wider uppercase inline-flex items-center gap-2 shadow-md transition cursor-pointer ${
+                  darkMode
+                    ? 'bg-[#25D366] hover:bg-[#1EBE5D] text-[#0B140E]'
+                    : 'bg-[#F59331] hover:bg-[#E07E1E] text-white'
+                }`}
+              >
+                <MessageCircle className="w-4 h-4" />
+                WHATSAPP · {BRAND_CONFIG.whatsappDisplay}
+              </button>
+
+              <button
+                onClick={() => handleShare(BRAND_CONFIG.name, t.shareCardText)}
+                className={`px-6 py-3.5 rounded-full border text-xs sm:text-sm font-extrabold tracking-wider uppercase inline-flex items-center gap-2 transition cursor-pointer ${
+                  darkMode
+                    ? 'bg-[#1A1A18] hover:bg-[#22221F] border-[#2E2D29] text-[#F5F4F0]'
+                    : 'bg-white hover:bg-stone-50 border-stone-300 text-[#162847]'
+                }`}
+              >
+                <Share2 className="w-4 h-4" />
+                {t.customService.shareCardBtn}
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       {/* FOOTER */}
       <footer
@@ -2639,6 +2893,7 @@ function AppContent() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
               <button
                 onClick={() => setSelectedTourId(null)}
+                aria-label={seo.closeAria}
                 className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/65 hover:bg-black text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -2892,6 +3147,7 @@ function AppContent() {
               </div>
               <button
                 onClick={() => setIsCartOpen(false)}
+                aria-label={seo.closeAria}
                 className={`w-8 h-8 rounded-full flex items-center justify-center cursor-pointer ${
                   darkMode
                     ? 'hover:bg-[#22221F] text-[#8C8980]'
@@ -2962,6 +3218,7 @@ function AppContent() {
                       <button
                         onClick={() => removeFromCart(item.cartKey)}
                         title={t.cart.removeItemTitle}
+                        aria-label={t.cart.removeItemTitle}
                         className="text-stone-400 hover:text-red-500 p-1 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -2978,6 +3235,7 @@ function AppContent() {
                       >
                         <button
                           onClick={() => updateCartQty(item.cartKey, -1)}
+                          aria-label={seo.decreaseQtyAria}
                           className={`w-5 h-5 flex items-center justify-center cursor-pointer ${
                             darkMode
                               ? 'text-[#B8B5AD] hover:text-[#F5F4F0]'
@@ -2995,6 +3253,7 @@ function AppContent() {
                         </span>
                         <button
                           onClick={() => updateCartQty(item.cartKey, 1)}
+                          aria-label={seo.increaseQtyAria}
                           className={`w-5 h-5 flex items-center justify-center cursor-pointer ${
                             darkMode
                               ? 'text-[#B8B5AD] hover:text-[#F5F4F0]'
@@ -3173,6 +3432,7 @@ function AppContent() {
               </div>
               <button
                 onClick={() => setShowReviewsModal(false)}
+                aria-label={seo.closeAria}
                 className={`w-8 h-8 rounded-full flex items-center justify-center cursor-pointer ${
                   darkMode ? 'hover:bg-[#22221F]' : 'hover:bg-stone-100'
                 }`}
@@ -3248,6 +3508,7 @@ function AppContent() {
           >
             <button
               onClick={() => setLightboxPhoto(null)}
+              aria-label={seo.closeAria}
               className="absolute -top-10 right-0 text-white hover:text-[#E5B54F] flex items-center gap-1 text-xs font-bold uppercase cursor-pointer"
             >
               <X className="w-5 h-5" /> Fechar
@@ -3255,6 +3516,7 @@ function AppContent() {
             <img
               src={lightboxPhoto.src}
               alt={lightboxPhoto.alt}
+              decoding="async"
               className="w-full max-h-[80vh] object-contain rounded-xl"
             />
           </div>
