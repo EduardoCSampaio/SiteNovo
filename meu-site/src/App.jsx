@@ -2151,12 +2151,14 @@ function AppContent() {
                 }`}
               >
                 <SmartImage
-                  src="/fotos/rafael-2r.jpg"
+                  src="/fotos/rafael-2r.png"
                   fallbacks={[
-                    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80'
+                    '/fotos/rafael-2r.jpg',
+                    '/fotos/rafael-2r.jpeg',
+                    '/fotos/rafael-2r.webp'
                   ]}
                   alt="Rafael — 2R Turismo Foz"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
                 <div
                   className={`absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-xl backdrop-blur-xs text-[11px] font-bold flex items-center gap-1.5 ${
