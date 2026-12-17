@@ -53,7 +53,7 @@ const SEO_I18N = {
     ogLocale: 'pt_BR',
     title: '2R Turismo Foz | Passeios e Transfer Privativo em Foz do Iguaçu',
     description:
-      'Agência de turismo receptivo e transfer privativo em Foz do Iguaçu e na Tríplice Fronteira. Passeios para Cataratas (Brasil e Argentina), Parque das Aves, Itaipu, compras no Paraguai e Puerto Iguazú com valor fechado por veículo.',
+      'Passeios e transfer privativo em Foz do Iguaçu e Tríplice Fronteira: Cataratas, Parque das Aves, Itaipu, Paraguai e Argentina. Valor por veículo.',
     catalogName: 'Passeios Privativos em Foz do Iguaçu e Tríplice Fronteira',
     navAria: 'Navegação principal',
     prevPhotoAria: 'Foto anterior do veículo',
@@ -67,7 +67,7 @@ const SEO_I18N = {
     ogLocale: 'es_AR',
     title: '2R Turismo Foz | Paseos y Transfers Privados en Foz do Iguaçu',
     description:
-      'Agencia de turismo receptivo y transfer privado en Foz do Iguaçu y la Triple Frontera. Cataratas (Brasil y Argentina), Parque das Aves, Itaipú, compras en Paraguay y Puerto Iguazú con tarifa cerrada por vehículo.',
+      'Paseos y transfer privado en Foz do Iguaçu y Triple Frontera: Cataratas, Parque das Aves, Itaipú, Paraguay y Argentina. Tarifa por vehículo.',
     catalogName: 'Paseos Privados en Foz do Iguaçu y Triple Frontera',
     navAria: 'Navegación principal',
     prevPhotoAria: 'Foto anterior del vehículo',
@@ -81,7 +81,7 @@ const SEO_I18N = {
     ogLocale: 'en_US',
     title: '2R Turismo Foz | Private Tours & Transfers in Iguazu Falls',
     description:
-      'Private receptive tourism and transfers in Foz do Iguaçu and the Triple Frontier. Iguazu Falls (Brazil & Argentina), Bird Park, Itaipu Dam, Paraguay shopping, and Puerto Iguazú with flat per-vehicle pricing.',
+      'Private tours and transfers in Foz do Iguaçu and Triple Frontier: Iguazu Falls, Bird Park, Itaipu, Paraguay and Argentina. Flat vehicle rate.',
     catalogName: 'Private Tours in Foz do Iguaçu and Triple Frontier',
     navAria: 'Main navigation',
     prevPhotoAria: 'Previous vehicle photo',
