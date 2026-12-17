@@ -795,8 +795,45 @@ function AppContent() {
         .font-script { font-family: 'Caveat', cursive; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
 
+        #topo {
+          position: relative;
+          width: 100% !important;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+          padding-left: 0 !important;
+          padding-right: 0 !important;
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: center !important;
+          justify-content: center !important;
+        }
+
+        #topo .hero-content {
+          position: relative !important;
+          z-index: 10 !important;
+          box-sizing: border-box !important;
+          width: 100% !important;
+          max-width: 56rem !important;
+          margin-left: auto !important;
+          margin-right: auto !important;
+          left: auto !important;
+          right: auto !important;
+          transform: none !important;
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: center !important;
+          text-align: center !important;
+        }
+
         #topo h1 {
           color: #FFFFFF !important;
+          width: 100% !important;
+          margin-left: auto !important;
+          margin-right: auto !important;
+          left: auto !important;
+          right: auto !important;
+          transform: none !important;
+          text-align: center !important;
         }
         .font-script { font-family: 'Caveat', cursive; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -1118,14 +1155,8 @@ function AppContent() {
       {/* HERO */}
       <section
         id="topo"
-        className="w-full relative pt-32 sm:pt-36 pb-16 min-h-[85vh] sm:min-h-[88vh] flex items-center justify-center overflow-hidden bg-[#0C0C0B]"
+        className="w-full relative pt-32 sm:pt-36 pb-16 min-h-[85vh] sm:min-h-[88vh] flex flex-col items-center justify-center overflow-hidden bg-[#0C0C0B]"
       >
-        <h1
-            style={{ color: '#FFFFFF' }}
-            className="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight uppercase leading-[0.95] drop-shadow-lg !text-white"
-          >
-            {t.hero.title}
-          </h1>
         <SmartImage
           src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=2000&q=85"
           fallbacks={[
@@ -1166,7 +1197,7 @@ function AppContent() {
           ))}
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center text-white flex flex-col items-center">
+        <div className="hero-content relative z-10 w-full max-w-4xl mx-auto px-4 text-center text-white flex flex-col items-center">
           <div className="mb-5 drop-shadow-[0_10px_25px_rgba(0,0,0,0.65)]">
             <BrandLogo
               sizeClass="w-24 h-24 sm:w-28 sm:h-28"
@@ -1179,7 +1210,10 @@ function AppContent() {
             {t.hero.eyebrow}
           </p>
 
-          <h1 className="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight uppercase leading-[0.95] drop-shadow-lg text-[#F5F4F0]">
+          <h1
+            style={{ color: '#FFFFFF' }}
+            className="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight uppercase leading-[0.95] drop-shadow-lg !text-white"
+          >
             {t.hero.title}
           </h1>
 
