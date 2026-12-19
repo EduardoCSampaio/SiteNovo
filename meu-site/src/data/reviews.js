@@ -26,12 +26,12 @@ export const REVIEWS = [
     i18n: {
       PT: {
         origin: 'Curitiba, PR',
-        tour: 'City Tour Paraguai (Compras) + Cultura e Fé',
+        tour: 'Compras Paraguai + City Tour Cultura e Fé',
         text: 'Viajamos em 9 pessoas de van. Fez toda diferença ter um receptivo de confiança indicando as lojas certas em Ciudad del Este e cuidando das nossas compras no carro. Recomendo de olhos fechados!'
       },
       ES: {
         origin: 'Curitiba, Brasil',
-        tour: 'City Tour Paraguay (Compras) + Cultura y Fe',
+        tour: 'Compras Paraguay + City Tour Cultura y Fe',
         text: 'Viajamos 9 personas en van. Marcó toda la diferencia contar con un receptivo de confianza recomendando las tiendas ideales en Ciudad del Este y cuidando nuestras compras en el vehículo. ¡Los recomiendo a ojos cerrados!'
       },
       EN: {

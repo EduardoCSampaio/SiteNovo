@@ -4,7 +4,7 @@ export const FLEET_DATA = [
   {
     id: 'spin',
     capacity: 6,
-    basePrice: 200,
+    basePrice: 250,
     i18n: {
       PT: {
         badge: 'ATÉ 6 PASSAGEIROS',

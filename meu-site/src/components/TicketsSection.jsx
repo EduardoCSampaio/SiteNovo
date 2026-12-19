@@ -8,6 +8,7 @@ import {
   MessageCircle
 } from 'lucide-react';
 import { TICKET_ATTRACTIONS } from '../data/tickets';
+import SmartImage from './SmartImage';
 
 export default function TicketsSection({
   t,
@@ -132,8 +133,9 @@ export default function TicketsSection({
           {t.tickets.title}
         </h2>
         <p className="text-sm sm:text-base text-stone-600 mt-2 leading-relaxed">
-          {t.tickets.subtitleLine1}
-          <br className="hidden sm:inline" /> {t.tickets.subtitleLine2}
+          {t.tickets.subtitleLine1}{' '}
+          <br className="hidden sm:inline" />
+          {t.tickets.subtitleLine2}
         </p>
 
         <div className="mt-4">
@@ -246,8 +248,9 @@ export default function TicketsSection({
                     >
                       {/* Foto + Título */}
                       <div className="relative h-40 overflow-hidden bg-[#0E2439]">
-                        <img
+                        <SmartImage
                           src={attr.image}
+                          fallbacks={['/fotos/cataratas-br-guia.jpg']}
                           alt={attr.title}
                           className="w-full h-full object-cover"
                         />
@@ -286,8 +289,8 @@ export default function TicketsSection({
                                     {attr.priceDisplay}
                                   </span>
                                   {attr.oldPriceDisplay && (
-                                    <span className="text-xs text-stone-400">
-                                      {t.tickets.ofPrice}{' '}
+                                    <span className="text-xs text-stone-400 whitespace-nowrap">
+                                      <span>{t.tickets.ofPrice}</span>{' '}
                                       <span className="line-through">
                                         {attr.oldPriceDisplay}
                                       </span>

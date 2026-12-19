@@ -7,8 +7,7 @@ export const TICKET_ATTRACTIONS = [
     country: 'BRASIL',
     title: 'CATARATAS DO IGUAÇU',
     subtitle: 'PARQUE NACIONAL DO IGUAÇU',
-    image:
-      'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80',
+    image: '/fotos/cataratas-br-guia.jpg',
     priceDisplay: 'R$ 134,00',
     priceCaption: 'Cataratas — Brasileiro/Mercosul',
     options: [
@@ -92,8 +91,7 @@ export const TICKET_ATTRACTIONS = [
     country: 'BRASIL',
     title: 'PARQUE DAS AVES',
     subtitle: '',
-    image:
-      'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=1000&q=80',
+    image: '/fotos/parque-das-aves.jpg',
     priceDisplay: 'R$ 120,00',
     priceCaption: 'Ingresso',
     options: [
@@ -123,8 +121,7 @@ export const TICKET_ATTRACTIONS = [
     country: 'BRASIL',
     title: 'MARCO DAS TRÊS FRONTEIRAS',
     subtitle: '',
-    image:
-      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',
+    image: '/fotos/marco-tres-fronteiras.jpg',
     priceDisplay: 'R$ 73,50',
     priceCaption: 'Ingresso',
     options: [
@@ -215,8 +212,7 @@ export const TICKET_ATTRACTIONS = [
     country: 'BRASIL',
     title: 'ITAIPU BINACIONAL',
     subtitle: '',
-    image:
-      'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80',
+    image: '/fotos/itaipu.jpg',
     priceDisplay: 'R$ 66,00',
     priceCaption: 'Itaipu Panorâmica — Inteira',
     options: [
@@ -306,8 +302,7 @@ export const TICKET_ATTRACTIONS = [
     country: 'BRASIL',
     title: 'MACUCO SAFARI',
     subtitle: 'PARQUE NACIONAL DO IGUAÇU',
-    image:
-      'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80',
+    image: '/fotos/macuco-safari.jpg',
     priceDisplay: 'R$ 386,00',
     priceCaption: 'Ingresso',
     options: [
@@ -418,8 +413,7 @@ export const TICKET_ATTRACTIONS = [
     country: 'ARGENTINA',
     title: 'CATARATAS ARGENTINAS',
     subtitle: 'PARQUE NACIONAL IGUAZÚ',
-    image:
-      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80',
+    image: '/fotos/cataratas-ar.jpg',
     priceDisplay: 'AR$ 60.000',
     approxBrlDisplay: '≈ R$ 193',
     priceCaption: 'Cataratas — Internacional',
@@ -450,8 +444,7 @@ export const TICKET_ATTRACTIONS = [
     country: 'ARGENTINA',
     title: 'IGUAZÚ JUNGLE',
     subtitle: 'PARQUE NACIONAL IGUAZÚ',
-    image:
-      'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80',
+    image: '/fotos/macuco-safari.jpg',
     priceDisplay: 'AR$ 100.000',
     approxBrlDisplay: '≈ R$ 321',
     priceCaption: 'Gran Aventura',
@@ -475,8 +468,7 @@ export const TICKET_ATTRACTIONS = [
     country: 'ARGENTINA',
     title: 'LA ARIPUCA',
     subtitle: 'IGUAZÚ | ARGENTINA',
-    image:
-      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',
+    image: '/fotos/templo-budista.jpg',
     priceDisplay: 'AR$ 10.000',
     approxBrlDisplay: '≈ R$ 32',
     priceCaption: 'Ingresso',
@@ -514,8 +506,7 @@ export const TICKET_ATTRACTIONS = [
     country: 'ARGENTINA',
     title: 'MINAS DE WANDA',
     subtitle: '',
-    image:
-      'https://images.unsplash.com/photo-1551122087-f99a40461414?auto=format&fit=crop&w=1000&q=80',
+    image: '/fotos/cataratas-ar.jpg',
     priceDisplay: 'aprox. R$ 35,00',
     priceCaption: 'Inteira',
     options: [
@@ -532,8 +523,7 @@ export const TICKET_ATTRACTIONS = [
     country: 'ARGENTINA',
     title: 'RUÍNAS DE SAN IGNACIO',
     subtitle: '',
-    image:
-      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',
+    image: '/fotos/marco-tres-fronteiras.jpg',
     priceDisplay: 'aprox. R$ 85,00',
     priceCaption: 'Ingresso',
     options: [

@@ -1,8 +1,13 @@
 export const BRAND_CONFIG = {
-  name: '2R Turismo',
+  name: '2R Turismo Foz',
   logoPath: '/fotos/logo-2r.jpg',
   whatsappNumber: '5545920005513',
   whatsappDisplay: '(45) 92000-5513',
+  phoneNumber: '5521965261777',
+  phoneDisplay: '(21) 96526-1777',
+  email: '', // Pendente: inserir e-mail oficial de contato
+  cadastur: '62.246.417/0001-96',
+  cadasturUrl: 'https://cadastur.turismo.gov.br/hotsite/#!/public/sou-turista/inicio',
   instagramHandle: '@2rturismo_foz',
   instagramUrl: 'https://instagram.com/2rturismo_foz',
   googleReviewUrl:
@@ -10,7 +15,7 @@ export const BRAND_CONFIG = {
 };
 
 export const ARGENTINA_DOC_WARNING = {
-  PT: 'Documento obrigatório para ingressar na Argentina (apenas 1 original físico — NÃO aceita digital): RG com menos de 10 anos, CNH dentro da validade (sem prorrogação) ou Passaporte válido. Menor de idade desacompanhado de um dos pais precisa de autorização registrada em cartório.',
-  ES: 'Documento obligatorio para ingresar a Argentina (solo 1 original físico — NO se acepta digital): documento nacional de identidad vigente (RG con menos de 10 años para brasileños), licencia de conducir vigente (sin prórroga) o Pasaporte válido. Menores de edad que viajen sin uno de sus padres requieren autorización certificada.',
-  EN: 'Mandatory document to enter Argentina (1 physical original only — digital IDs are NOT accepted): valid Passport (or valid Mercosur national ID / Brazilian RG issued under 10 years ago / valid Brazilian CNH). Minors traveling without one or both parents require notarized travel authorization.'
+  PT: 'Documento obrigatório para ingressar na Argentina (apenas 1 original físico — NÃO aceita digital): RG, passaporte ou CNH dentro da validade. Menores de 18 anos desacompanhados de um dos pais precisam de autorização da parte ausente.',
+  ES: 'Documento obligatorio para ingresar a Argentina (solo 1 original físico — NO se acepta digital): RG/DNI, pasaporte o CNH vigente. Menores de 18 años que viajen sin uno de sus padres necesitan autorización de la parte ausente.',
+  EN: 'Mandatory document to enter Argentina (1 physical original only — digital IDs are NOT accepted): valid RG/DNI, passport, or valid CNH. Minors under 18 traveling without one parent require authorization from the absent parent.'
 };

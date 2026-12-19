@@ -53,7 +53,7 @@ const SEO_I18N = {
     ogLocale: 'pt_BR',
     title: '2R Turismo Foz | Passeios e Transfer Privativo em Foz do Iguaçu',
     description:
-      'Passeios e transfer privativo em Foz do Iguaçu e Tríplice Fronteira: Cataratas, Parque das Aves, Itaipu, Paraguai e Argentina. Valor por veículo.',
+      'Passeios e transfer privativo em Foz do Iguaçu e Tríplice Fronteira: Cataratas, Itaipu, Paraguai e Argentina. Spin ou Van, valor por veículo.',
     catalogName: 'Passeios Privativos em Foz do Iguaçu e Tríplice Fronteira',
     navAria: 'Navegação principal',
     prevPhotoAria: 'Foto anterior do veículo',
@@ -123,7 +123,7 @@ const EXTRA_SECTIONS_I18N = {
     darkModeAria: 'Ativar modo escuro',
     lightModeAria: 'Ativar modo claro',
     gargantaNotice:
-      'A passarela da Garganta do Diabo está sujeita às condições operacionais do parque; consulte o status no dia do passeio.',
+      'A passarela da Garganta del Diablo está temporariamente fechada por segurança, sem data oficial de reabertura. O passeio contempla os Circuitos Superior e Inferior.',
     aboutEyebrow: 'QUEM RECEBE VOCÊ',
     aboutTitle: 'Prazer, eu sou o Rafael',
     aboutBodyPrefix: 'A ',
@@ -164,7 +164,7 @@ const EXTRA_SECTIONS_I18N = {
       {
         icon: CreditCard,
         title: 'Cartão de crédito em até 10x',
-        desc: 'Parcelamento em até 10x no cartão de crédito, com juros da maquininha conforme condições combinadas no WhatsApp.'
+        desc: 'Parcelamento em até 10x no cartão de crédito, com juros da máquina conforme condições combinadas no WhatsApp.'
       }
     ],
     faqEyebrow: 'ANTES DE EMBARCAR',
@@ -173,7 +173,7 @@ const EXTRA_SECTIONS_I18N = {
       {
         id: 'docs-fronteira',
         q: 'Quais documentos preciso para ir à Argentina e ao Paraguai?',
-        a: 'É obrigatório apresentar documento oficial físico original e em bom estado com foto (RG com menos de 10 anos, CNH válida ou Passaporte). Para menores de 18 anos desacompanhados ou viajando com apenas um dos responsáveis, aplicam-se regras específicas de autorização.'
+        a: 'Argentina: RG, passaporte ou CNH dentro da validade (documento físico original — não aceita digital); menores de 18 anos desacompanhados de um dos pais precisam de autorização da parte ausente. Paraguai: RG ou passaporte (documento físico original).'
       },
       {
         id: 'criancas-adolescentes',
@@ -210,7 +210,7 @@ const EXTRA_SECTIONS_I18N = {
     darkModeAria: 'Activar modo oscuro',
     lightModeAria: 'Activar modo claro',
     gargantaNotice:
-      'La pasarela de la Garganta del Diablo está sujeta a las condiciones operativas del parque; consulte el estado el día del paseo.',
+      'La pasarela de la Garganta del Diablo está temporalmente cerrada por seguridad, sin fecha oficial de reapertura. El paseo contempla los Circuitos Superior e Inferior.',
     aboutEyebrow: 'QUIÉN TE RECIBE',
     aboutTitle: 'Mucho gusto, soy Rafael',
     aboutBodyPrefix: '',
@@ -260,7 +260,7 @@ const EXTRA_SECTIONS_I18N = {
       {
         id: 'docs-fronteira',
         q: '¿Qué documentos necesito para cruzar a Argentina y Paraguay?',
-        a: 'Es obligatorio presentar documento oficial físico original y en buen estado con foto (DNI/RG vigente o Pasaporte). Para menores de 18 años que viajan sin ambos padres se aplican reglas específicas de autorización.'
+        a: 'Argentina: RG/DNI, pasaporte o CNH vigente (documento físico original — no se acepta digital); menores de 18 años que viajen sin uno de sus padres necesitan autorización de la parte ausente. Paraguay: RG/DNI o pasaporte (documento físico original).'
       },
       {
         id: 'criancas-adolescentes',
@@ -297,7 +297,7 @@ const EXTRA_SECTIONS_I18N = {
     darkModeAria: 'Enable dark mode',
     lightModeAria: 'Enable light mode',
     gargantaNotice:
-      'The Devil’s Throat walkway is subject to park operational conditions; check status on the day of your tour.',
+      'The Devil’s Throat (Garganta del Diablo) walkway is temporarily closed for safety, with no official reopening date. The tour covers the Upper and Lower Circuits.',
     aboutEyebrow: 'YOUR HOST',
     aboutTitle: 'Nice to meet you, I’m Rafael',
     aboutBodyPrefix: '',
@@ -347,7 +347,7 @@ const EXTRA_SECTIONS_I18N = {
       {
         id: 'docs-fronteira',
         q: 'What documents do I need to cross into Argentina and Paraguay?',
-        a: 'You must carry a valid physical government-issued photo ID (Passport or eligible Mercosur ID). Minors under 18 traveling without both parents are subject to specific authorization rules.'
+        a: 'Argentina: valid RG/DNI, passport, or valid CNH (original physical document — digital IDs are not accepted); minors under 18 traveling without one parent require authorization from the absent parent. Paraguay: valid RG/DNI or passport (original physical document).'
       },
       {
         id: 'criancas-adolescentes',
@@ -483,6 +483,7 @@ function AppContent() {
     } catch {
       // Ignora caso storage esteja bloqueado
     }
+    document.documentElement.classList.toggle('dark-theme', darkMode);
   }, [darkMode]);
 
   useEffect(() => {
@@ -579,6 +580,7 @@ function AppContent() {
       currenciesAccepted: 'BRL',
       paymentAccepted: 'Pix, Cartão de Crédito',
       availableLanguage: ['pt-BR', 'es', 'en'],
+      taxID: BRAND_CONFIG.cadastur,
       areaServed: [
         {
           '@type': 'City',
@@ -671,6 +673,19 @@ function AppContent() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelectedTourId(null);
+        setIsCartOpen(false);
+        setShowReviewsModal(false);
+        setLightboxPhoto(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   const triggerToast = (msg) => {
     setToastMsg(String(msg || ''));
     setTimeout(() => setToastMsg(''), 3200);
@@ -693,6 +708,9 @@ function AppContent() {
       countryLabel: t.catalog.countries[item.country] || item.country,
       docWarningText: item.docWarning
         ? item.docWarning[lang] || item.docWarning.PT
+        : null,
+      closureWarningText: item.closureWarning
+        ? item.closureWarning[lang] || item.closureWarning.PT
         : null
     };
   };
@@ -1013,113 +1031,16 @@ function AppContent() {
           : 'bg-[#FAF7F2] text-[#162847]'
       }`}
     >
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
-        html, body, #root {
-          width: 100% !important;
-          max-width: 100% !important;
-          min-height: 100vh;
-          margin: 0 !important;
-          padding: 0 !important;
-          display: block !important;
-          text-align: left !important;
-          background-color: ${darkMode ? '#121210' : '#FAF7F2'} !important;
-          overflow-x: hidden;
-          transition: background-color 0.3s ease;
-        }
-
-        .font-display { font-family: 'Oswald', sans-serif; }
-        .font-script { font-family: 'Caveat', cursive; }
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-
-        #topo {
-          position: relative;
-          width: 100% !important;
-          margin-left: 0 !important;
-          margin-right: 0 !important;
-          padding-left: 0 !important;
-          padding-right: 0 !important;
-          display: flex !important;
-          flex-direction: column !important;
-          align-items: center !important;
-          justify-content: center !important;
-        }
-
-        #topo .hero-content {
-          position: relative !important;
-          z-index: 10 !important;
-          box-sizing: border-box !important;
-          width: 100% !important;
-          max-width: 56rem !important;
-          margin-left: auto !important;
-          margin-right: auto !important;
-          left: auto !important;
-          right: auto !important;
-          transform: none !important;
-          display: flex !important;
-          flex-direction: column !important;
-          align-items: center !important;
-          text-align: center !important;
-        }
-
-        #topo h1 {
-          color: #FFFFFF !important;
-          width: 100% !important;
-          margin-left: auto !important;
-          margin-right: auto !important;
-          left: auto !important;
-          right: auto !important;
-          transform: none !important;
-          text-align: center !important;
-        }
-
-        @keyframes floatParticle {
-          0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.35; }
-          50% { transform: translateY(-18px) translateX(8px); opacity: 0.9; }
-        }
-        .particle {
-          animation: floatParticle var(--dur, 6s) ease-in-out infinite;
-          animation-delay: var(--delay, 0s);
-        }
-        .bg-topo-pattern {
-          background-image: radial-gradient(#D9CEBE 1px, transparent 1px), radial-gradient(#E5DDD0 1px, #FAF7F2 1px);
-          background-size: 40px 40px;
-          background-position: 0 0, 20px 20px;
-        }
-        .theme-dark .bg-topo-pattern {
-          background-color: #121210;
-          background-image: radial-gradient(#23221E 1px, transparent 1px), radial-gradient(#1B1A17 1px, #121210 1px);
-        }
-
-        /* Paleta Preto Carbono & Dourado aplicada aos componentes filhos (ex: Ingressos) */
-        .theme-dark .bg-white { background-color: #1A1A18 !important; }
-        .theme-dark .bg-white\/95 { background-color: rgba(12, 12, 11, 0.95) !important; }
-        .theme-dark .bg-white\/90 { background-color: rgba(26, 26, 24, 0.94) !important; }
-        .theme-dark .bg-\[\#FAF7F2\] { background-color: #141412 !important; }
-        .theme-dark .bg-\[\#F59331\] { background-color: #D4A23E !important; color: #121210 !important; }
-        .theme-dark .hover\:bg-\[\#E07E1E\]:hover { background-color: #E5B54F !important; color: #121210 !important; }
-        .theme-dark .text-\[\#162847\] { color: #F5F4F0 !important; }
-        .theme-dark .text-stone-700 { color: #D6D3CB !important; }
-        .theme-dark .text-stone-600 { color: #B8B5AD !important; }
-        .theme-dark .text-stone-500 { color: #8C8980 !important; }
-        .theme-dark .border-stone-200,
-        .theme-dark .border-stone-200\/80,
-        .theme-dark .border-stone-200\/90,
-        .theme-dark .border-stone-300,
-        .theme-dark .border-stone-100 { border-color: #2B2A26 !important; }
-      `}</style>
-
       {/* HEADER FIXO */}
       <header
         className={`fixed top-0 left-0 right-0 w-full z-40 transition-all duration-300 ${
           darkMode
             ? scrolled
-              ? 'bg-[#0C0C0B]/95 backdrop-blur-md shadow-lg shadow-black/50 border-b border-[#D4A23E]/25 py-2'
-              : 'bg-[#0C0C0B]/95 backdrop-blur-sm border-b border-[#D4A23E]/20 py-2.5'
+              ? 'bg-[#0C0C0B] shadow-lg shadow-black/50 border-b border-[#D4A23E]/25 py-2'
+              : 'bg-[#0C0C0B] border-b border-[#D4A23E]/20 py-2.5'
             : scrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-md py-2'
-            : 'bg-white/95 backdrop-blur-sm py-2.5 shadow-sm'
+            ? 'bg-white shadow-md border-b border-stone-200/80 py-2'
+            : 'bg-white border-b border-stone-200/70 py-2.5 shadow-sm'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
@@ -1225,6 +1146,7 @@ function AppContent() {
               href={BRAND_CONFIG.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Instagram 2R Turismo Foz"
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold tracking-wider transition ${
                 darkMode
                   ? 'bg-[#1A1A18] text-[#F5F4F0] border border-[#2E2D29] hover:border-[#D4A23E]/40 hover:bg-[#22221F]'
@@ -1278,10 +1200,10 @@ function AppContent() {
           </div>
         </div>
 
-        <div className="max-w-fit mx-auto mt-2 px-2">
+        <div className="relative max-w-fit mx-auto mt-2 px-2">
           <nav
             aria-label={seo.navAria}
-            className={`flex items-center gap-1 border shadow-md rounded-full p-1 overflow-x-auto max-w-[95vw] transition-colors ${
+            className={`no-scrollbar flex items-center gap-0.5 sm:gap-1 border shadow-md rounded-full p-1 overflow-x-auto max-w-[95vw] transition-colors ${
               darkMode
                 ? 'bg-[#161614] border-[#2B2A26]'
                 : 'bg-white border-stone-200/80'
@@ -1299,7 +1221,7 @@ function AppContent() {
                 <button
                   key={tab.id}
                   onClick={() => scrollToSection('catalogo', tab.id)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                     isActive
                       ? darkMode
                         ? 'bg-[#D4A23E] text-[#121210] shadow-sm font-extrabold'
@@ -1361,7 +1283,7 @@ function AppContent() {
 
             <button
               onClick={() => setIsCartOpen(true)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer relative ${
+              className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 transition cursor-pointer relative ${
                 darkMode
                   ? 'text-[#F5F4F0] hover:bg-[#22221F]'
                   : 'text-[#162847] hover:bg-amber-50'
@@ -1386,6 +1308,14 @@ function AppContent() {
               )}
             </button>
           </nav>
+          <div
+            aria-hidden="true"
+            className={`sm:hidden pointer-events-none absolute top-0 bottom-0 right-2 w-8 rounded-r-full bg-gradient-to-l ${
+              darkMode
+                ? 'from-[#161614]/90 to-transparent'
+                : 'from-white/90 to-transparent'
+            }`}
+          />
         </div>
       </header>
 
@@ -1396,11 +1326,8 @@ function AppContent() {
           className="w-full relative pt-32 sm:pt-36 pb-16 min-h-[85vh] sm:min-h-[88vh] flex flex-col items-center justify-center overflow-hidden bg-[#0C0C0B]"
         >
           <SmartImage
-            src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=2000&q=85"
-            fallbacks={[
-              'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2000&q=85',
-              'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=85'
-            ]}
+            src="/fotos/cataratas-br-guia.jpg"
+            fallbacks={['/fotos/cataratas-ar.jpg']}
             alt={t.hero.alt}
             className="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
           />
@@ -1450,7 +1377,7 @@ function AppContent() {
 
             <h1
               style={{ color: '#FFFFFF' }}
-              className="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight uppercase leading-[0.95] drop-shadow-lg !text-white"
+              className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight uppercase leading-[1.05] drop-shadow-lg !text-white max-w-3xl"
             >
               {t.hero.title}
             </h1>
@@ -1498,7 +1425,7 @@ function AppContent() {
         {/* CATÁLOGO / INGRESSOS */}
         <section
           id="catalogo"
-          className="w-full py-16 sm:py-20 bg-topo-pattern relative"
+          className="w-full py-16 sm:py-20 bg-topo-pattern relative scroll-mt-36 sm:scroll-mt-40"
         >
           {activeCategory === 'ingressos' ? (
             <TicketsSection
@@ -1714,7 +1641,7 @@ function AppContent() {
                               {item.shortDesc}
                             </p>
 
-                            {item.id === 'cataratas-argentinas' && (
+                            {item.closureWarningText && (
                               <div
                                 className={`mb-3 rounded-xl border px-3 py-2 text-[11px] flex items-start gap-1.5 leading-snug ${
                                   darkMode
@@ -1727,7 +1654,7 @@ function AppContent() {
                                     darkMode ? 'text-[#E5B54F]' : 'text-[#F59331]'
                                   }`}
                                 />
-                                <span>{extraT.gargantaNotice}</span>
+                                <span>{item.closureWarningText}</span>
                               </div>
                             )}
 
@@ -1917,7 +1844,9 @@ function AppContent() {
                                   const vehicleText = item.consultPrice
                                     ? ''
                                     : item.perPerson
-                                    ? ` (${t.cart.vehicleLabels.perPerson})`
+                                    ? ` (${t.cart.vehicleLabels.perPerson} - ${formatBRL(
+                                        activePrice
+                                      )})`
                                     : selectedType === 'van' && hasVanPrice
                                     ? ` (${
                                         t.cart.vehicleLabels.vanWithPrice
@@ -1989,7 +1918,7 @@ function AppContent() {
         {/* FROTA PRIVATIVA */}
         <section
           id="frota"
-          className={`w-full py-16 sm:py-20 border-t border-b transition-colors ${
+          className={`w-full py-16 sm:py-20 border-t border-b transition-colors scroll-mt-36 sm:scroll-mt-40 ${
             darkMode
               ? 'bg-[#0E0E0D] border-[#262521]'
               : 'bg-white border-stone-200/80'
@@ -2030,22 +1959,30 @@ function AppContent() {
               >
                 {localizedFleet.map((vehicle) => {
                   const active = vehicle.id === selectedVehicleId;
+                  const spinDisabled = vehicle.id === 'spin' && groupSize > 6;
                   return (
                     <button
                       key={vehicle.id}
+                      type="button"
+                      disabled={spinDisabled}
+                      aria-disabled={spinDisabled}
+                      title={spinDisabled ? t.fleet.spinDisabledNote : undefined}
                       onClick={() => {
+                        if (spinDisabled) return;
                         setSelectedVehicleId(vehicle.id);
                         setSelectedPhotoIdx(0);
                         setActiveHotspot(1);
                       }}
-                      className={`px-4 py-2 rounded-full text-xs font-extrabold transition cursor-pointer ${
-                        active
+                      className={`px-4 py-2 rounded-full text-xs font-extrabold transition ${
+                        spinDisabled
+                          ? 'opacity-40 cursor-not-allowed text-stone-400'
+                          : active
                           ? darkMode
-                            ? 'bg-[#D4A23E] text-[#121210] shadow-sm'
-                            : 'bg-[#162847] text-white shadow-sm'
+                            ? 'bg-[#D4A23E] text-[#121210] shadow-sm cursor-pointer'
+                            : 'bg-[#162847] text-white shadow-sm cursor-pointer'
                           : darkMode
-                          ? 'text-[#B8B5AD] hover:text-[#F5F4F0]'
-                          : 'text-stone-600 hover:text-[#162847]'
+                          ? 'text-[#B8B5AD] hover:text-[#F5F4F0] cursor-pointer'
+                          : 'text-stone-600 hover:text-[#162847] cursor-pointer'
                       }`}
                     >
                       {vehicle.name}
@@ -2353,6 +2290,15 @@ function AppContent() {
                       {formatBRL(currentVehicle.basePrice / groupSize)}
                     </span>
                   </div>
+                  {groupSize > 6 && (
+                    <p
+                      className={`text-[11px] font-semibold ${
+                        darkMode ? 'text-[#E5B54F]' : 'text-[#B45309]'
+                      }`}
+                    >
+                      {t.fleet.spinDisabledNote}
+                    </p>
+                  )}
                 </div>
 
                 <button
@@ -2378,7 +2324,7 @@ function AppContent() {
         {/* QUEM RECEBE VOCÊ + FORMAS DE PAGAMENTO */}
         <section
           id="sobre"
-          className={`w-full py-16 sm:py-20 bg-topo-pattern border-b ${
+          className={`w-full py-16 sm:py-20 bg-topo-pattern border-b scroll-mt-36 sm:scroll-mt-40 ${
             darkMode ? 'border-[#262521]' : 'border-stone-200/80'
           }`}
         >
@@ -2397,12 +2343,8 @@ function AppContent() {
                   }`}
                 >
                   <SmartImage
-                    src="/fotos/rafael-2r.png"
-                    fallbacks={[
-                      '/fotos/rafael-2r.jpg',
-                      '/fotos/rafael-2r.jpeg',
-                      '/fotos/rafael-2r.webp'
-                    ]}
+                    src="/fotos/rafael-2r.jpg"
+                    fallbacks={['/fotos/rafael-2r.png', '/fotos/logo-2r.jpg']}
                     alt="Rafael — 2R Turismo Foz"
                     className="w-full h-full object-cover object-top"
                   />
@@ -2569,7 +2511,7 @@ function AppContent() {
         {/* PERGUNTAS FREQUENTES (FAQ) */}
         <section
           id="faq"
-          className={`w-full py-16 sm:py-20 border-b transition-colors ${
+          className={`w-full py-16 sm:py-20 border-b transition-colors scroll-mt-36 sm:scroll-mt-40 ${
             darkMode
               ? 'bg-[#0E0E0D] border-[#262521]'
               : 'bg-white border-stone-200/80'
@@ -2825,33 +2767,71 @@ function AppContent() {
                 : 'border-stone-300/70 text-stone-600'
             }`}
           >
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
               <BrandLogo
                 sizeClass="w-9 h-9"
                 imgError={logoError}
                 onImgError={() => setLogoError(true)}
               />
-              <div>
-                <span
-                  className={`font-extrabold ${
-                    darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
-                  }`}
-                >
-                  {BRAND_CONFIG.name}
-                </span>
-                <span className="mx-1.5">·</span>
-                <a
-                  href="https://cadastur.turismo.gov.br/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`underline ${
-                    darkMode ? 'hover:text-[#E5B54F]' : 'hover:text-[#162847]'
-                  }`}
-                >
-                  {t.footer.checkCadastur}
-                </a>
-                <span className="mx-1.5">·</span>
-                <span>{t.footer.location}</span>
+              <div className="leading-relaxed text-center sm:text-left">
+                <div>
+                  <span
+                    className={`font-extrabold ${
+                      darkMode ? 'text-[#F5F4F0]' : 'text-[#162847]'
+                    }`}
+                  >
+                    {BRAND_CONFIG.name}
+                  </span>
+                  <span className="mx-1.5">·</span>
+                  <span>Cadastur: {BRAND_CONFIG.cadastur}</span>
+                  <span className="mx-1.5">·</span>
+                  <a
+                    href={BRAND_CONFIG.cadasturUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`underline ${
+                      darkMode ? 'hover:text-[#E5B54F]' : 'hover:text-[#162847]'
+                    }`}
+                  >
+                    {t.footer.checkCadastur}
+                  </a>
+                </div>
+                <div className="text-[11px]">
+                  <a
+                    href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`underline ${
+                      darkMode ? 'hover:text-[#E5B54F]' : 'hover:text-[#162847]'
+                    }`}
+                  >
+                    WhatsApp: {BRAND_CONFIG.whatsappDisplay}
+                  </a>
+                  <span className="mx-1.5">·</span>
+                  <a
+                    href={`tel:+${BRAND_CONFIG.phoneNumber}`}
+                    className={`underline ${
+                      darkMode ? 'hover:text-[#E5B54F]' : 'hover:text-[#162847]'
+                    }`}
+                  >
+                    Tel: {BRAND_CONFIG.phoneDisplay}
+                  </a>
+                  {BRAND_CONFIG.email && (
+                    <>
+                      <span className="mx-1.5">·</span>
+                      <a
+                        href={`mailto:${BRAND_CONFIG.email}`}
+                        className={`underline ${
+                          darkMode ? 'hover:text-[#E5B54F]' : 'hover:text-[#162847]'
+                        }`}
+                      >
+                        {BRAND_CONFIG.email}
+                      </a>
+                    </>
+                  )}
+                  <span className="mx-1.5">·</span>
+                  <span>{t.footer.location}</span>
+                </div>
               </div>
             </div>
 
@@ -2929,6 +2909,23 @@ function AppContent() {
                 {selectedTour.shortDesc}
               </p>
 
+              {selectedTour.closureWarningText && (
+                <div
+                  className={`p-3.5 rounded-xl border flex items-start gap-2.5 text-xs ${
+                    darkMode
+                      ? 'bg-[#221D12] border-[#D4A23E]/40 text-[#E5C98B]'
+                      : 'bg-amber-50 border-amber-300 text-amber-950'
+                  }`}
+                >
+                  <AlertTriangle
+                    className={`w-4 h-4 shrink-0 mt-0.5 ${
+                      darkMode ? 'text-[#E5B54F]' : 'text-[#F59331]'
+                    }`}
+                  />
+                  <span>{selectedTour.closureWarningText}</span>
+                </div>
+              )}
+
               {selectedTour.docWarningText && (
                 <div
                   className={`p-3.5 rounded-xl border flex items-start gap-2.5 text-xs ${
@@ -2948,7 +2945,9 @@ function AppContent() {
                         darkMode ? 'text-red-300' : 'text-red-700'
                       }`}
                     >
-                      {t.tourModal.docHeading}
+                      {selectedTour.country === 'PARAGUAI'
+                        ? t.tourModal.docHeadingParaguay
+                        : t.tourModal.docHeadingArgentina}
                     </strong>
                     <span>{selectedTour.docWarningText}</span>
                   </div>
@@ -3491,6 +3490,21 @@ function AppContent() {
                   </p>
                 </div>
               ))}
+            </div>
+
+            <div className="pt-2 flex justify-center">
+              <a
+                href={BRAND_CONFIG.googleReviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`px-5 py-2.5 rounded-full text-xs font-extrabold tracking-wider uppercase transition ${
+                  darkMode
+                    ? 'bg-[#D4A23E] hover:bg-[#E5B54F] text-[#121210]'
+                    : 'bg-[#162847] hover:bg-[#1F3761] text-white'
+                }`}
+              >
+                {t.footer.rateGoogleBtn}
+              </a>
             </div>
           </div>
         </div>
